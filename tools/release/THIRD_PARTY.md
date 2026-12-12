@@ -13,7 +13,7 @@
 | 游戏裁剪模板和provenance/manifest | MaaUma/assets/templates、resource/image | 来源记录不等于授权；核隐私、裁剪必要性、游戏素材使用条件 |
 | 外部研究代码、个人完整截图 | _research、_shots、_debug | 不列候选、不复制；排除不代表测试已解除这些依赖 |
 
-依赖包保留在本机py_libs，不列入候选发布内容。本地audit-observed.json包含METADATA/许可SHA256、wheel标签及静态导入位置，本审计快照本身不列入发布allowlist。
+依赖包保留在本机py_libs，不列入候选发布内容。本地audit-observed.json包含METADATA/许可SHA256、wheel标签及静态导入位置；它现在作为检查器回执列入allowlist并钉sha，但内容仍只是本机依赖快照，换机器不复现。
 
 这里只核许可文本类型、元数据和文件存在，没有联网确认上游来源或取得授权，不把关键词命中当完整合规结论。公开前还需审查项目代码来源、模型/模板权限及许可兼容性；不能把某个依赖的许可证自动赋给整个项目。
 

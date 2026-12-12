@@ -14,7 +14,7 @@ Windows 上的《赛马娘》繁中服（`com.komoe.umamusumeofficial`，竖屏 
 | Python | 3.15，路径 `F:\Python-3.15\python.exe`（`启动控制台.bat` 内固定） |
 | 框架 | MaaFramework `maafw 5.14.3`（Python 绑定，随仓库 `py_libs/` 携带） |
 | 识别/动作扩展 | 自研 MaaFramework Agent（`MaaUma/assets/agent`，自定义识别器与动作） |
-| 模拟器 | MuMu 12，ADB 目标 `127.0.0.1:16416`，`adb.exe` 取自 `F:\MuMu\nx_main\adb.exe` |
+| 模拟器 | MuMu 12，ADB 目标 `127.0.0.1:16416`，`adb.exe` 取自 `<盘符>:\MuMu\nx_main\adb.exe` |
 | 游戏 | 繁中服 `com.komoe.umamusumeofficial`，竖屏 720×1280 |
 | 控制台 | `http://127.0.0.1:8765`（仅回环，标准库 `ThreadingHTTPServer`，无 Web 框架） |
 | 设备配置 | `device.local.json`（实例 ADB 地址等；缺失时任务停在「设备配置拒绝」） |

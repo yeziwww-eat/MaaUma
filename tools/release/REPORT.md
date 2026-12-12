@@ -24,7 +24,7 @@
 - check-first.json、check-first-command.json：首次真实检查及失败证据。
 - tests-final.txt、check-final.json、commands-final.json：最终工具测试与检查结果。
 - evidence-summary.json：并发差异、私有目录排除统计及后续漂移记录。
-- REPORT.md：本报告。报告/日志/审计快照不在候选allowlist内。
+- REPORT.md：本报告。报告与各份检查回执均已列入候选allowlist并钉sha；日志、截图仍不在内。
 
 ## 命令与退出码
 
