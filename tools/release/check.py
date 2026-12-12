@@ -99,20 +99,11 @@ def permitted(value):
     if value in {"README.md", ".gitignore", "启动控制台.bat", "启动控制台.vbs",
                  "停止控制台.bat", "LICENSE", "THIRD_PARTY.md", DEVICE_EXAMPLE}:
         return True
-    if p.parts[0] == "docs":
-        # 二层是常驻文档；三层是单批次实机证据目录（docs/<批次>/），md 正文连同
-        # 截图、日志样本和录屏一起走。只开这一层批次目录，不放开任意深度。
-        if len(p.parts) == 2:
-            return p.suffix == ".md"
-        return len(p.parts) == 3 and p.suffix in {".md", ".txt", ".png", ".mp4"}
+    if len(p.parts) == 2 and p.parts[0] == "docs" and p.suffix == ".md":
+        return True
     if p.parts[0] == "tools":
         if len(p.parts) == 2:
-            # tools/ 根只放源码；两份根级 JSON 是与源码同批审阅的数据登记，
-            # 按固定名点名，不开整类 .json，免得临时导出混进来也算已审。
-            return p.suffix in {".py", ".js", ".cjs", ".mjs"} or (
-                p.suffix == ".json"
-                and (p.name.startswith("shop_catalog")
-                     or p.name == "story_character_protection_registry.json"))
+            return p.suffix in {".py", ".js", ".cjs", ".mjs"}
         if p.parts[1] in {"nav", "webui"}:
             # .ico：/favicon.ico 是浏览器无条件来取的东西，网页静态资源跟着页面一起发，
             # 免掉控制台里那条与页面无关的 404（服务端只认这个文件名，不做目录列举）。
@@ -122,15 +113,11 @@ def permitted(value):
             return (p.parts[2:3] == ("vendor",) and p.name.startswith(("LICENSE", "NOTICE"))
                     and p.suffix in {".txt", ".md"})
         if p.parts[1] == "release":
-            # 整层都是发布侧材料：脚本、支持文档和 manifest 快照之外，还有检查器
-            # 回执（json/txt）与人工报告。只认这几种后缀，图片等仍挡在外面。
-            if len(p.parts) != 3:
-                return False
-            return (p.suffix in {".py", ".json", ".txt"} or p.name in RELEASE_SUPPORT_FILES
-                    or p.name == "REPORT.md")
-    if p.parts[:2] == ("MaaUma", "docs"):
-        # 随包文档只放 md；与下面的 assets 分支分开点名，不借道别的后缀规则。
-        return len(p.parts) == 3 and p.suffix == ".md"
+            return len(p.parts) == 3 and (
+                p.suffix == ".py" or p.name in RELEASE_SUPPORT_FILES
+                or p.name == "manifest.json"
+                or (p.name.startswith("manifest-") and p.suffix == ".json")
+            )
     if p.parts[:3] == ("MaaUma", "assets", "agent"):
         return p.suffix in {".py", ".md"}
     if value == "MaaUma/assets/interface.json":
@@ -392,10 +379,7 @@ def check(root, manifest_name="tools/release/manifest.json"):
                 # 上限只用于拦“整帧/超大图”，不是“适合 NCC 的尺寸”。要留的余量来自
                 # 钉死的判定裁剪：daily_normal_layout 的目录带是全宽 720x413 = 297,360 px，
                 # 仍不到 720x1280 整帧(921,600)的三分之一，且裁剪几何被 sha 钉住不能缩。
-                # docs/ 下的证据截图是控制台整窗抓的（1440x900 = 1,296,000 px），本就是
-                # 整帧，按模板上限会全被拒；只给这一档放宽，模板仍走 1024/320000。
-                ceiling, area = (1920, 2200000) if name.startswith("docs/") else (1024, 320000)
-                if not w or not h or max(w, h) > ceiling or w * h > area:
+                if not w or not h or max(w, h) > 1024 or w * h > 320000:
                     raise Unsafe("full-frame-or-oversized-image")
             if suffix in TEXT_SUFFIXES or name == ".gitignore":
                 raw_findings = findings(name, data)
