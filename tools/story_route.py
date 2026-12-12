@@ -1,6 +1,5 @@
 """原剧情队列到串行脚本的请求绑定；不发现、入队或重置内容。"""
 from dataclasses import dataclass
-from pathlib import Path
 import hashlib
 import json
 import re
@@ -9,10 +8,14 @@ try:
     from .story_queue import StoryQueue, _text
     from .story_submit import StorySubmitError
     from .story_run import run_story, MAX_STEPS
+    from .route_spec import (RouteSpec, select_state_request as _select_state_request,
+                             verify_state_request as _verify_state_request)
 except ImportError:
     from story_queue import StoryQueue, _text
     from story_submit import StorySubmitError
     from story_run import run_story, MAX_STEPS
+    from route_spec import (RouteSpec, select_state_request as _select_state_request,
+                            verify_state_request as _verify_state_request)
 
 
 @dataclass(frozen=True)
@@ -97,9 +100,12 @@ def run_story_request_script(queue,request,*,emit=print,**kwargs):
     return 0
 
 
+STATE_SPEC = RouteSpec("story.sqlite3", StoryQueue, select_story_request, verify_story_request)
+
+
 def select_story_state_request(root):
-    return select_story_request(StoryQueue(Path(root)/"story.sqlite3"))
+    return _select_state_request(STATE_SPEC, root)
 
 
 def verify_story_state_request(root,request):
-    return verify_story_request(StoryQueue(Path(root)/"story.sqlite3"),request)
+    return _verify_state_request(STATE_SPEC, root, request)

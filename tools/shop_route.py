@@ -7,10 +7,14 @@ try:
     from .shop_ledger import ShopLedger, _text
     from .shop_submit import ShopSubmitError
     from .shop_run import run_shop
+    from .route_spec import (RouteSpec, select_state_request as _select_state_request,
+                             verify_state_request as _verify_state_request)
 except ImportError:
     from shop_ledger import ShopLedger, _text
     from shop_submit import ShopSubmitError
     from shop_run import run_shop
+    from route_spec import (RouteSpec, select_state_request as _select_state_request,
+                            verify_state_request as _verify_state_request)
 
 
 @dataclass(frozen=True)
@@ -79,9 +83,12 @@ def run_shop_request(ledger,request,*,adapters,read_settings,clock=None,max_step
     return result
 
 
+STATE_SPEC = RouteSpec("shop.sqlite3", ShopLedger, select_shop_request, verify_shop_request)
+
+
 def select_state_request(root):
-    return select_shop_request(ShopLedger(root / "shop.sqlite3"))
+    return _select_state_request(STATE_SPEC, root)
 
 
 def verify_state_request(root,request):
-    return verify_shop_request(ShopLedger(root / "shop.sqlite3"),request)
+    return _verify_state_request(STATE_SPEC, root, request)

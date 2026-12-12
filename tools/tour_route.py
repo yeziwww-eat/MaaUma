@@ -13,11 +13,15 @@ try:
     from .tour_venue_start import TourVenueStartStore
     from .tour_submit import TourSubmitError
     from .tour_run import run_tour
+    from .route_spec import (RouteSpec, select_state_request as _select_state_request,
+                             verify_state_request as _verify_state_request)
 except ImportError:
     from nationwide_tour import TourStore, _text, _plan_json
     from tour_venue_start import TourVenueStartStore
     from tour_submit import TourSubmitError
     from tour_run import run_tour
+    from route_spec import (RouteSpec, select_state_request as _select_state_request,
+                            verify_state_request as _verify_state_request)
 
 TOUR_WAITING = 10
 
@@ -109,16 +113,19 @@ def run_tour_request_script(store,request,*,emit=print,**kwargs):
     return 0 if result["status"]=="completed" else TOUR_WAITING
 
 
+STATE_SPEC = RouteSpec("tour.sqlite3", TourStore, select_tour_request, verify_tour_request)
+
+
 def select_tour_state_request(root):
-    return select_tour_request(TourStore(Path(root)/"tour.sqlite3"))
+    return _select_state_request(STATE_SPEC, root)
 
 
 def verify_tour_state_request(root,request):
-    return verify_tour_request(TourStore(Path(root)/"tour.sqlite3"),request)
+    return _verify_state_request(STATE_SPEC, root, request)
 
 
 def tour_state_outcome(root,request,*,now):
-    return request_outcome(TourStore(Path(root)/"tour.sqlite3"),request,now=now)
+    return request_outcome(STATE_SPEC.ledger(root),request,now=now)
 
 
 def verify_tour_execution_source(root, request):
@@ -127,7 +134,7 @@ def verify_tour_execution_source(root, request):
         from .tour_verified_source import source_path, load_tour_source, publish_rotation_source
     except ImportError:
         from tour_verified_source import source_path, load_tour_source, publish_rotation_source
-    store = TourStore(Path(root) / "tour.sqlite3")
+    store = STATE_SPEC.ledger(root)
     progress = verify_tour_request(store, request)
     if progress.job.version == 1 and progress.job.request_key.startswith("rotation-"):
         publish_rotation_source(root, store, request)
@@ -146,7 +153,7 @@ def bind_execution_route(root, request, progress, *, live_directory):
         from .tour_verified_source import source_path
     except ImportError:
         from tour_verified_source import source_path
-    store = TourStore(Path(root) / "tour.sqlite3")
+    store = STATE_SPEC.ledger(root)
     if verify_tour_request(store, request) != progress:
         raise TourSubmitError("绑定路线前原巡演变化")
     sf = source_path(root, request)
