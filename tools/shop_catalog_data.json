@@ -1,0 +1,1984 @@
+{
+  "schema_version": 1,
+  "source_sha256": "68624a703cf81fd14a32ab9c6c778b17504d837d1615aedb3757dee53509a71c",
+  "source": "_research\\feature-evidence\\live375\\six-shop-candidates.json",
+  "display_only": true,
+  "shops": {
+    "friend": {
+      "title": "好友Pt兌換",
+      "items": [
+        {
+          "id": "support_winning_dream",
+          "title": "[WINNING DREAM] 無聲鈴鹿",
+          "category": "support_card",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png",
+              "unit_price": 2000,
+              "price_verified": true,
+              "limit_kind": "remaining_unspecified",
+              "limit_value": 5
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "support_special_dreamers",
+          "title": "[SPECIAL DREAMERS!!] 里見光鑽",
+          "category": "support_card",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png",
+              "unit_price": 2000,
+              "price_verified": true,
+              "limit_kind": "remaining_unspecified",
+              "limit_value": 5
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_62ce4909b566f08f2513",
+          "title": "[Unyielding resolve] 克莉斯耶絲象徵",
+          "category": "support_card",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png",
+              "unit_price": 2000,
+              "price_verified": true,
+              "limit_kind": "remaining_unspecified",
+              "limit_value": 5
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_9ee3e44ce962b18fa3d6",
+          "title": "[Precious☆Moments] 愛慕織姬",
+          "category": "support_card",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png",
+              "unit_price": 2000,
+              "price_verified": true,
+              "limit_kind": "remaining_unspecified",
+              "limit_value": 5
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "support_balliamo",
+          "title": "[Balliamo?] 貴婦人",
+          "category": "support_card",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png",
+              "unit_price": 2000,
+              "price_verified": true,
+              "limit_kind": "remaining_unspecified",
+              "limit_value": 5
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "support_meisho_doto_school",
+          "title": "[致我學堂,滿懷愛意] 迷人景致",
+          "category": "support_card",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png",
+              "unit_price": 2000,
+              "price_verified": true,
+              "limit_kind": "remaining_unspecified",
+              "limit_value": 5
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "follow_slot_expansion",
+          "title": "追蹤欄位增加",
+          "category": "account_upgrade",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png",
+              "unit_price": 1000,
+              "price_verified": true,
+              "limit_kind": "remaining_unspecified",
+              "limit_value": 40
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_077806832f3e1f21ed7f",
+          "title": "鑑賞室鑰匙",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png",
+              "unit_price": 500,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 9999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_4d6e1c48fa12e0996b1b",
+          "title": "靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png",
+              "unit_price": 250,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "hint_book_advanced",
+          "title": "靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png",
+              "unit_price": 500,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "rare_hint_book",
+          "title": "稀有靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png",
+              "unit_price": 1000,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "rare_hint_book_advanced",
+          "title": "稀有靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png",
+              "unit_price": 1500,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "support_points",
+          "title": "支援Pt",
+          "category": "currency_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png",
+              "unit_price": 1000,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 30
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "character_gacha_ticket",
+          "title": "培育賽馬娘轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "support_gacha_ticket",
+          "title": "支援卡片轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png",
+              "unit_price": 20000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "support_u_and_me",
+          "title": "[U & Me] 美浦波旁",
+          "category": "support_card",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png",
+              "frame_sha256": "7386dd0e0b1461f0a70b0c65a0cd624b028aa9a4e7eff51929c01dd4cab89887",
+              "source_row_ref": "friend/0/2",
+              "unit_price": 2000,
+              "price_verified": true,
+              "limit_kind": "remaining_unspecified",
+              "limit_value": 5,
+              "title_recheck": true
+            }
+          ],
+          "display_only": true
+        }
+      ],
+      "complete": false,
+      "catalog_complete": false,
+      "coverage_note": "已核候选商品；遮罩或待补商品尚未列齐。价格和剩余次数为历史观察，兑换前须重新核实。",
+      "evidence": [
+        "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png"
+      ]
+    },
+    "trainer": {
+      "title": "訓練員獎章兌換",
+      "items": [
+        {
+          "id": "observed_47febf722bd92cfdc990",
+          "title": "稀有靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p3-ffff13ce53.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p3-ffff13ce53.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_acf04d22544c9c9ed10f",
+          "title": "稀有靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png",
+              "unit_price": 800,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_4c2038476413dddca34c",
+          "title": "靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png",
+              "unit_price": 400,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_6bfd41884f3010923725",
+          "title": "靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png",
+              "unit_price": 200,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_9d32cf87fbf2cbaab621",
+          "title": "能量飲料30",
+          "category": "recovery_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 10
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_e952bef6d21496d11018",
+          "title": "胡蘿蔔果凍(小)",
+          "category": "recovery_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 10
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_9d677bc6862af0a19e00",
+          "title": "鬧鐘",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 250
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_930a24c163886ae9c55d",
+          "title": "金幣",
+          "category": "currency_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png",
+              "unit_price": 250,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 50
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_9d2393c61ba8ffd30c50",
+          "title": "支援Pt",
+          "category": "currency_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png",
+              "unit_price": 250,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 50
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_7ebcf82fdb7bed3d1e45",
+          "title": "★3閃耀出道轉蛋第5R",
+          "category": "ticket",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p5-3a1d6b6108.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p5-3a1d6b6108.png",
+              "unit_price": 15000,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_d5b1662185273f6bf7b2",
+          "title": "彩虹結晶片",
+          "category": "crystal_fragment",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png",
+              "unit_price": 8000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_790f889dbe28a907e17d",
+          "title": "黃金結晶片",
+          "category": "crystal_fragment",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png",
+              "unit_price": 2000,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_de3dbc799cb640080a1c",
+          "title": "★2以上閃耀出道轉蛋第5R",
+          "category": "ticket",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "sold_out",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_98a257dd337dcbffad77",
+          "title": "SR以上閃耀出道轉蛋第5R",
+          "category": "ticket",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png",
+              "unit_price": 1200,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_4197503fd1624aa8ff39",
+          "title": "女神像",
+          "category": "goddess_statue",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        }
+      ],
+      "complete": false,
+      "catalog_complete": false,
+      "coverage_note": "已核候选商品；遮罩或待补商品尚未列齐。价格和剩余次数为历史观察，兑换前须重新核实。",
+      "evidence": [
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p3-ffff13ce53.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p5-3a1d6b6108.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png"
+      ]
+    },
+    "clover": {
+      "title": "四葉草兌換",
+      "items": [
+        {
+          "id": "support_gacha_ticket",
+          "title": "支援卡片轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+              "unit_price": 200,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+              "unit_price": 200,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "coins",
+          "title": "金幣",
+          "category": "currency_item",
+          "quantity_per_unit": 5000,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+              "unit_price": 30,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 999999
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+              "unit_price": 30,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 999999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "alarm_clock",
+          "title": "鬧鐘",
+          "category": "consumable_item",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+              "unit_price": 30,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 9999
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+              "unit_price": 30,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 9999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_7fe218ee75e632e9653b",
+          "title": "乾勁UP甜點",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+              "unit_price": 20,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 9999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_846c549ba3f34606aa58",
+          "title": "晴天娃娃",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+              "unit_price": 20,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 9999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_7c860c0f4598fa3739da",
+          "title": "雨天娃娃",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+              "unit_price": 20,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 9999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_71cf061215588402956c",
+          "title": "內側閘位抽籤球",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png",
+              "unit_price": 20,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 9999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_491e6099c8989a5b9daa",
+          "title": "外側閘位抽籤球",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png",
+              "unit_price": 20,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 9999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "character_gacha_ticket",
+          "title": "培育赛馬娘轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+              "frame_sha256": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+              "source_row_ref": "clover/0/0",
+              "unit_price": 200,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2,
+              "title_recheck": true
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+              "frame_sha256": "81a5e1eb1fa64bd5b9a5577726a7632476ac77f3542d1345ef0fcac32fab61f1",
+              "source_row_ref": "clover/1/0",
+              "unit_price": 200,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2,
+              "title_recheck": true
+            }
+          ],
+          "display_only": true
+        }
+      ],
+      "complete": false,
+      "catalog_complete": false,
+      "coverage_note": "已核候选商品；遮罩或待补商品尚未列齐。价格和剩余次数为历史观察，兑换前须重新核实。",
+      "evidence": [
+        "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png"
+      ]
+    },
+    "rainbow": {
+      "title": "彩虹蹄鐵",
+      "items": [
+        {
+          "id": "support_gacha_ticket",
+          "title": "支援卡片轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_4550385de2be5b4a2cae",
+          "title": "靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+              "unit_price": null,
+              "price_verified": false,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_f85a8d685f87fbf5ed5c",
+          "title": "稀有靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_75d3cf77f5b20b8c2f62",
+          "title": "稀有靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+              "unit_price": 3,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_d9a810543bb0bef38fd3",
+          "title": "鬧鐘",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png",
+              "unit_price": null,
+              "price_verified": false,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 15
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_0dadf33cd3340e2f9ec1",
+          "title": "SR以上閃耀出道轉蛋第5R",
+          "category": "ticket",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "character_gacha_ticket",
+          "title": "培育赛馬娘轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png",
+              "frame_sha256": "87335505f39ae6bb09d6d94f7693bed6340f0d98dd13e14eff571ae29d6884c4",
+              "source_row_ref": "rainbow/0/0",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2,
+              "title_recheck": true
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png",
+              "frame_sha256": "c66e34a4484cf71c1240aba70b4335c76c242fff2ac0ff47761b054270ee2ac4",
+              "source_row_ref": "rainbow/1/0",
+              "unit_price": 2,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2,
+              "title_recheck": true
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "hint_book",
+          "title": "靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live373\\rainbow\\008-bottom.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live373\\rainbow\\008-bottom.png",
+              "unit_price": 1,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        }
+      ],
+      "complete": false,
+      "catalog_complete": false,
+      "coverage_note": "已核候选商品；遮罩或待补商品尚未列齐。价格和剩余次数为历史观察，兑换前须重新核实。",
+      "evidence": [
+        "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png",
+        "<项目根>\\_research\\feature-evidence\\live373\\rainbow\\008-bottom.png"
+      ]
+    },
+    "gold": {
+      "title": "黃金蹄鐵",
+      "items": [
+        {
+          "id": "character_gacha_ticket",
+          "title": "培育赛馬娘轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "hint_book",
+          "title": "靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png",
+              "unit_price": 5,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png",
+              "unit_price": 5,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_380f89d5fe9b866a29af",
+          "title": "稀有靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+              "unit_price": 20,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_f2407aed621da91af2c2",
+          "title": "稀有靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+              "unit_price": 30,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_5a97cfb92eb280e4bf5d",
+          "title": "鬧鐘",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+              "unit_price": 5,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 25
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_71dc6c41df0721a161a2",
+          "title": "SR以上閃耀出道轉蛋第5R",
+          "category": "ticket",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_8ccdf9870ed3b103ba58",
+          "title": "支援卡片轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "hint_book_advanced",
+          "title": "靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live374\\gold\\005-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live374\\gold\\006-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live374\\gold\\007-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live374\\gold\\008-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live374\\gold\\009-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live374\\gold\\010-bottom.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live374\\gold\\005-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "8df16c3f2ffc2f2d9088e02dd06393d32ef9b3e1609edc5ec342f17aa978346f",
+                "mtime_ns": 1796538257320449300
+              },
+              "source_frame_index": 5,
+              "source_row_index": 2,
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live374\\gold\\006-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "a90dc1e1b0fb2e05df6aeff5479d4fe9dd6eec8d09e1dccb6276f1aa8b406d6a",
+                "mtime_ns": 1796538268301448500
+              },
+              "source_frame_index": 6,
+              "source_row_index": 2,
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live374\\gold\\007-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "ea661d62b12ddcb04696cfb642627de88993cd9478fb33da9814ce9f419d74f5",
+                "mtime_ns": 1796538279385497300
+              },
+              "source_frame_index": 7,
+              "source_row_index": 2,
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live374\\gold\\008-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "95e59d144fa87ef4ab14cebed4104e8fcf1cccffc04754960eef71c188b6ec2a",
+                "mtime_ns": 1796538290256424200
+              },
+              "source_frame_index": 8,
+              "source_row_index": 1,
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live374\\gold\\009-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "6d4e697f6b3bc6286916ca46110804553ac3315d4cce367ed61f9ed71cd70137",
+                "mtime_ns": 1796538301338396300
+              },
+              "source_frame_index": 9,
+              "source_row_index": 1,
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live374\\gold\\010-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "38989364391b58e110afcf1913f4c5cc5c403b1a595977456a7749ce37e09f3b",
+                "mtime_ns": 1796538312171545900
+              },
+              "source_frame_index": 10,
+              "source_row_index": 0,
+              "unit_price": 10,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 2
+            }
+          ],
+          "display_only": true
+        }
+      ],
+      "complete": false,
+      "catalog_complete": false,
+      "coverage_note": "已核候选商品；遮罩或待补商品尚未列齐。价格和剩余次数为历史观察，兑换前须重新核实。",
+      "evidence": [
+        "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+        "<项目根>\\_research\\feature-evidence\\live374\\gold\\005-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live374\\gold\\006-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live374\\gold\\007-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live374\\gold\\008-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live374\\gold\\009-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live374\\gold\\010-bottom.png"
+      ]
+    },
+    "silver": {
+      "title": "白銀蹄鐵",
+      "items": [
+        {
+          "id": "character_gacha_ticket",
+          "title": "培育赛馬娘轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 1
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 1
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "hint_book",
+          "title": "靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": 1,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png",
+              "unit_price": 25,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png",
+              "unit_price": 25,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_55383428bd1a4b8b362f",
+          "title": "稀有靈感書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+              "unit_price": 100,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 16
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_cba820843184eb68a3ba",
+          "title": "稀有靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+              "unit_price": 150,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_d83cd7380f844ad6bb7a",
+          "title": "鬧鐘",
+          "category": "consumable_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+              "unit_price": 25,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 50
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_5fc6aa91549e22544311",
+          "title": "支援Pt",
+          "category": "currency_item",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png",
+              "unit_price": 5,
+              "price_verified": true,
+              "limit_kind": "per_exchange_max",
+              "limit_value": 999999
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_225eaac8ad0f38265eb9",
+          "title": "SR以上閃耀出道轉蛋第5R",
+          "category": "ticket",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "observed_66e4b3df505b1b99d989",
+          "title": "支援卡片轉蛋券",
+          "category": "ticket",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+            "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "unknown",
+              "limit_value": null
+            }
+          ],
+          "display_only": true
+        },
+        {
+          "id": "hint_book_advanced",
+          "title": "靈感專業書籍",
+          "category": "hint_book",
+          "quantity_per_unit": null,
+          "evidence": [
+            "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\005-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\006-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\007-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\008-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\009-bottom.png",
+            "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\010-bottom.png"
+          ],
+          "historical_observations": [
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\005-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "5dd3c171ade8089eb17f21e64f92786812e0c955ded2d2628b44815ebf9aa4e5",
+                "mtime_ns": 1796541215554129400
+              },
+              "source_frame_index": 5,
+              "source_row_index": 2,
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\006-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "03346433ed5e46525e45798455ea17354b0907a5127ebdceb7e167a4d68df36d",
+                "mtime_ns": 1796541227260433000
+              },
+              "source_frame_index": 6,
+              "source_row_index": 2,
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\007-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "2c50a7d69a40e6e9e7d073ee8e32f71bf7e1ebbbbcefad46eaa9d695d5daa884",
+                "mtime_ns": 1796541238735425600
+              },
+              "source_frame_index": 7,
+              "source_row_index": 2,
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\008-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "ecc0db4d3dea21afc2d9c4b595363878e16256396ba1e0c559c30c305554be8d",
+                "mtime_ns": 1796541250088161800
+              },
+              "source_frame_index": 8,
+              "source_row_index": 1,
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\009-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "3ff913fdc348c6320be795cad953a0922472ce66c76b35adaff1b41d0f56bf36",
+                "mtime_ns": 1796541261405093300
+              },
+              "source_frame_index": 9,
+              "source_row_index": 1,
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            },
+            {
+              "frame": "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\010-bottom.png",
+              "frame_fingerprint": {
+                "sha256": "1edb2d65411ecf05c6774ee17ac9c90dd14990c8afc6ee86f437dd1b037726a9",
+                "mtime_ns": 1796541272717569100
+              },
+              "source_frame_index": 10,
+              "source_row_index": 0,
+              "unit_price": 50,
+              "price_verified": true,
+              "limit_kind": "monthly_remaining",
+              "limit_value": 8
+            }
+          ],
+          "display_only": true
+        }
+      ],
+      "complete": false,
+      "catalog_complete": false,
+      "coverage_note": "已核候选商品；遮罩或待补商品尚未列齐。价格和剩余次数为历史观察，兑换前须重新核实。",
+      "evidence": [
+        "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+        "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+        "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\005-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\006-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\007-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\008-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\009-bottom.png",
+        "<项目根>\\_research\\feature-evidence\\live375\\silver-bound\\010-bottom.png"
+      ]
+    }
+  }
+}

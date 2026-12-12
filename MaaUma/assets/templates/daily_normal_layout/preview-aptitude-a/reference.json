@@ -1,0 +1,32 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "535,194,45,40": {
+      "bytes": 2974,
+      "crop": "535-194-45-40.png",
+      "sha256": "489faa18787151899b445f7c9666c7c0e602522e17a3cb71a87a0e155073f401",
+      "shape": [
+        40,
+        45,
+        3
+      ]
+    },
+    "535,240,45,40": {
+      "bytes": 2878,
+      "crop": "535-240-45-40.png",
+      "sha256": "54b5ca964ef789f41f87ad67c8442e51dd7fdbff31aebeafb42182c3109a08fd",
+      "shape": [
+        40,
+        45,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_debug/daily-normal-detail/2026-12-07/0cab2bbd838944378a0d00cea5e7d5dd/5a3f2379b1234f529b17b80d9ceda071/entry-successor.png",
+  "source_sha256": "e368f01b91224acfd2551274b421a0482db6a0444d2348088802bf48dfa81987"
+}

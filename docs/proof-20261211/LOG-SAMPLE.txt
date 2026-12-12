@@ -1,0 +1,45 @@
+# 日志样本（已脱敏）
+#
+# 来源与区间：
+#   A 段 = _debug\webui.log 全文件（18 行，控制台自身日志，覆盖启动握手与调度器启动）
+#   B 段 = _debug\maa_log\maafw.log 连续 12 行（框架层日志，覆盖 adb 抓帧循环，长行已截断到关键字段）
+#   合计 30 行。两段都是原始文件逐行摘录，未改动语义，只做下表的路径替换。
+#
+# 脱敏：
+#   F:\工作区2           -> <工作区>
+#   F:/MuMu              -> <MuMu>
+#   （本样本无用户名路径；实例地址 127.0.0.1:16416 是回环端口，保留）
+#
+# ---- A 段：_debug\webui.log（全 18 行）----
+[webui] L10 可信目录来源未装载：传奇账本身份缺失（只读，不初始化）
+[17:02:26] 连接模拟器…
+启动失败：adb_executable: required; provide local configuration or explicit override
+🌐 MaaUma 控制台: http://127.0.0.1:8899
+[17:02:27] 🪟 控制台已打开（服务已运行 0 分 0 秒）· 游戏未运行 · TP 100/100、RP 5/5
+[17:03:04] 🪟 控制台已打开（服务已运行 0 分 38 秒）· 游戏未运行 · TP 100/100、RP 5/5
+设备配置：<工作区>\device.local.json
+[webui] L10 可信目录来源未装载：传奇账本身份缺失（只读，不初始化）
+[17:40:21] 连接模拟器…
+[17:40:24] 启动 Agent（自定义识别/动作）…
+agent 已连接（identifier='14555'），等待任务…
+[17:40:24] ✅ 就绪
+[17:40:28] 🔄 服务重启后恢复已保存的调度开关与排期
+[17:40:28] ⏸ 「育成」此前已因失败暂停，需手动重新排期
+[17:40:28] 调度器启动（0 个任务已排期）
+🌐 MaaUma 控制台: http://127.0.0.1:8765
+[17:40:29] 🪟 控制台已打开（服务已运行 0 分 7 秒）· 游戏未运行 · TP 100/100、RP 5/5
+[17:40:34] 📒 启动时读不到 TP/RP，沿用上次记录 （TP 100/100、RP 5/5）；可在设置里校准
+
+# ---- B 段：_debug\maa_log\maafw.log（连续 12 行，已截断）----
+2026-12-11 18:07:45.351  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=13988]
+2026-12-11 18:07:45.624  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=47308]
+2026-12-11 18:07:46.098  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=24340]
+2026-12-11 18:07:46.420  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=35420]
+2026-12-11 18:07:47.109  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=3868]
+2026-12-11 18:07:47.358  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=26060]
+2026-12-11 18:07:48.402  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=19916]
+2026-12-11 18:07:48.707  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=24784]
+2026-12-11 18:07:49.705  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=13824]
+2026-12-11 18:07:50.011  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=42456]
+2026-12-11 18:07:51.003  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=7716]
+2026-12-11 18:07:51.333  <MuMu>/nx_main/adb.exe] [args_=["-s","127.0.0.1:16416","exec-out","screencap | gzip -1"]] [child_.id()=45016]

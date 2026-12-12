@@ -1,0 +1,200 @@
+[
+  {
+    "template": "play_title.png",
+    "source": "_research\\feature-evidence\\live291\\episode-current.png",
+    "crop_xywh": [
+      264,
+      398,
+      193,
+      35
+    ],
+    "source_sha256": "de7a1098b6815edaba322f9523b0e3f11708c4b24047a15c1a201c8b002f2cf8"
+  },
+  {
+    "template": "voice_heading.png",
+    "source": "_research\\feature-evidence\\live291\\episode-current.png",
+    "crop_xywh": [
+      32,
+      618,
+      94,
+      29
+    ],
+    "source_sha256": "de7a1098b6815edaba322f9523b0e3f11708c4b24047a15c1a201c8b002f2cf8"
+  },
+  {
+    "template": "play_ok.png",
+    "source": "_research\\feature-evidence\\live291\\episode-current.png",
+    "crop_xywh": [
+      481,
+      815,
+      75,
+      38
+    ],
+    "source_sha256": "de7a1098b6815edaba322f9523b0e3f11708c4b24047a15c1a201c8b002f2cf8"
+  },
+  {
+    "template": "connection_title.png",
+    "source": "_research\\feature-evidence\\live291\\story-playing.png",
+    "crop_xywh": [
+      295,
+      398,
+      132,
+      34
+    ],
+    "source_sha256": "7d6fdf9e61d1767c16c7ae996a85c3080ca37653bcdbe6462ea514e6585acf7a"
+  },
+  {
+    "template": "connection_message.png",
+    "source": "_research\\feature-evidence\\live291\\story-playing.png",
+    "crop_xywh": [
+      230,
+      597,
+      251,
+      28
+    ],
+    "source_sha256": "7d6fdf9e61d1767c16c7ae996a85c3080ca37653bcdbe6462ea514e6585acf7a"
+  },
+  {
+    "template": "return_title.png",
+    "source": "_research\\feature-evidence\\live291\\story-playing.png",
+    "crop_xywh": [
+      301,
+      816,
+      119,
+      36
+    ],
+    "source_sha256": "7d6fdf9e61d1767c16c7ae996a85c3080ca37653bcdbe6462ea514e6585acf7a"
+  },
+  {
+    "template": "category_heading.png",
+    "source": "_research\\feature-evidence\\live291\\story-categories.png",
+    "crop_xywh": [
+      52,
+      164,
+      79,
+      45
+    ],
+    "source_sha256": "f15ceb357272125910ea95790e67bbb502ab98dab47b7b4f9d0576e43c580609"
+  },
+  {
+    "template": "category_main.png",
+    "source": "_research\\feature-evidence\\live291\\story-categories.png",
+    "crop_xywh": [
+      151,
+      908,
+      122,
+      29
+    ],
+    "source_sha256": "f15ceb357272125910ea95790e67bbb502ab98dab47b7b4f9d0576e43c580609"
+  },
+  {
+    "template": "category_character.png",
+    "source": "_research\\feature-evidence\\live291\\story-categories.png",
+    "crop_xywh": [
+      430,
+      908,
+      157,
+      30
+    ],
+    "source_sha256": "f15ceb357272125910ea95790e67bbb502ab98dab47b7b4f9d0576e43c580609"
+  },
+  {
+    "template": "parts_heading.png",
+    "source": "_research\\feature-evidence\\live291\\main-parts-stable.png",
+    "crop_xywh": [
+      22,
+      17,
+      86,
+      24
+    ],
+    "source_sha256": "798cde114de4bc3715b59f22cb4d1e16bef531983a500be44ecd03f462a24f49"
+  },
+  {
+    "template": "parts_first.png",
+    "source": "_research\\feature-evidence\\live291\\main-parts-stable.png",
+    "crop_xywh": [
+      35,
+      537,
+      148,
+      52
+    ],
+    "source_sha256": "798cde114de4bc3715b59f22cb4d1e16bef531983a500be44ecd03f462a24f49"
+  },
+  {
+    "template": "parts_second.png",
+    "source": "_research\\feature-evidence\\live291\\main-parts-stable.png",
+    "crop_xywh": [
+      375,
+      536,
+      130,
+      54
+    ],
+    "source_sha256": "798cde114de4bc3715b59f22cb4d1e16bef531983a500be44ecd03f462a24f49"
+  },
+  {
+    "template": "chapter_part_heading.png",
+    "source": "_research\\feature-evidence\\live291\\part1-chapters.png",
+    "crop_xywh": [
+      15,
+      12,
+      82,
+      33
+    ],
+    "source_sha256": "f7806b5fc13286a22e15db7efda457756c487ff660215c24466c732e16df72a5"
+  },
+  {
+    "template": "chapter_first.png",
+    "source": "_research\\feature-evidence\\live291\\part1-chapters.png",
+    "crop_xywh": [
+      477,
+      441,
+      168,
+      41
+    ],
+    "source_sha256": "f7806b5fc13286a22e15db7efda457756c487ff660215c24466c732e16df72a5"
+  },
+  {
+    "template": "chapter_first_title.png",
+    "source": "_research\\feature-evidence\\live291\\part1-chapters.png",
+    "crop_xywh": [
+      468,
+      497,
+      176,
+      27
+    ],
+    "source_sha256": "f7806b5fc13286a22e15db7efda457756c487ff660215c24466c732e16df72a5"
+  },
+  {
+    "template": "episodes_heading.png",
+    "source": "_research\\feature-evidence\\live291\\chapter1-episodes.png",
+    "crop_xywh": [
+      21,
+      17,
+      128,
+      27
+    ],
+    "source_sha256": "1058301471c7fc73e7164953b0915be619325f1a2fe355d7e6687d81e33a79fe"
+  },
+  {
+    "template": "episodes_back.png",
+    "source": "_research\\feature-evidence\\live291\\chapter1-episodes.png",
+    "crop_xywh": [
+      51,
+      1066,
+      62,
+      28
+    ],
+    "source_sha256": "1058301471c7fc73e7164953b0915be619325f1a2fe355d7e6687d81e33a79fe"
+  },
+  {
+    "template": "episodes_book_settings.png",
+    "source": "_research\\feature-evidence\\live291\\chapter1-episodes.png",
+    "crop_xywh": [
+      570,
+      1068,
+      102,
+      27
+    ],
+    "source_sha256": "1058301471c7fc73e7164953b0915be619325f1a2fe355d7e6687d81e33a79fe"
+  }
+]

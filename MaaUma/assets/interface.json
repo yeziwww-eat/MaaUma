@@ -1,0 +1,81 @@
+{
+    "interface_version": 2,
+    "name": "MaaUma",
+    "label": "赛马娘小助手（繁中服）",
+    "title": "MaaUma · 赛马娘繁中服助手",
+    "version": "0.2.0",
+    "description": "基于 MaaFramework 的赛马娘繁中服自动化助手：日常收菜、队伍竞技场、自主訓練育成与育成结算。\n\n- 设备：MuMu 模拟器 / Android，竖屏 720x1280\n- 资源消耗动作（抽卡 / 购买 / 报名 / 开始育成）均需手动确认，助手不会自动花费资源",
+    "contact": "本地项目",
+    "license": "MIT",
+    "controller": [
+        {
+            "name": "MuMu",
+            "label": "MuMu 模拟器",
+            "type": "Adb",
+            "display_short_side": 720,
+            "adb": {}
+        }
+    ],
+    "resource": [
+        {
+            "name": "繁中服",
+            "label": "繁中服",
+            "path": ["resource"]
+        }
+    ],
+    "agent": {
+        "child_exec": "python",
+        "child_args": ["./agent/main.py"]
+    },
+    "group": [
+        { "name": "daily", "label": "日常", "default_expand": true },
+        { "name": "battle", "label": "竞技场", "default_expand": true },
+        { "name": "train", "label": "育成", "default_expand": true }
+    ],
+    "task": [
+        {
+            "name": "回到主页面",
+            "label": "回到主页面",
+            "entry": "回到主页面",
+            "description": "任意界面导航回主页面（关弹窗 / 返回 / 等待加载）",
+            "group": ["daily"]
+        },
+        {
+            "name": "领取礼物",
+            "label": "领取礼物",
+            "entry": "日常_领取礼物",
+            "default_check": true,
+            "description": "礼物盒一併領取（无礼物时自动跳过）",
+            "group": ["daily"]
+        },
+        {
+            "name": "领取任务奖励",
+            "label": "领取任务奖励",
+            "entry": "日常_领取任务奖励",
+            "default_check": true,
+            "description": "任務页四个页签（每日 / 主要 / 稱號 / 限定）逐个一併領取",
+            "group": ["daily"]
+        },
+        {
+            "name": "竞技场单场",
+            "label": "队伍竞技场（1 场，消耗 1 RP）",
+            "entry": "竞技场_单场",
+            "description": "进队伍竞技场 → 选最弱对手 → 参赛 → 结算 → 回顶部；RP 不足会自动取消回复弹窗并退出",
+            "group": ["battle"]
+        },
+        {
+            "name": "培育一键",
+            "label": "自主訓練培育（消耗 15 TP）",
+            "entry": "培育_一键",
+            "description": "选剧本→模式→赛马娘→继承自动→编组支援→选自主訓練培育→开始（约 50 分钟自动育成）",
+            "group": ["train"]
+        },
+        {
+            "name": "育成结算",
+            "label": "育成结算（结束后自动收尾回主页）",
+            "entry": "培育_结算",
+            "description": "前往培育→履历OK→结束培育→技能进化→因子→详情→报酬→回主页；不自动花技能Pt",
+            "group": ["train"]
+        }
+    ]
+}

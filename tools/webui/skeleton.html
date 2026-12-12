@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma 助手 · 控制台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23b08a6e'/%3E%3Cpath d='M5 11 8 5l3 6' stroke='%23fff' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M6.5 9h3' stroke='%23fff' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* 主题在首帧前定值：手动选择优先，否则跟系统；避免先亮后暗的闪跳。 */
+(function () {
+  var KEY = 'skeleton.theme.v1';
+  var picked = null;
+  try { picked = localStorage.getItem(KEY); } catch (e) { picked = null; }
+  if (picked !== 'light' && picked !== 'dark') {
+    picked = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', picked);
+})();
+</script>
+<link rel="stylesheet" href="vendor/index.css">
+<style>
+/* ============================================================================
+   1. 语义 Token（唯一允许出现色值的地方；两套值：亮色 / 暗色）
+   ============================================================================
+   亮色沿用暖沙基调；暗色不靠投影抬升，改用描边与明度差分层。
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --ui-bg:        #f0ece6;
+  --ui-surface:   #faf8f5;
+  --ui-surface-2: #f2ede7;
+  --ui-block:     #e8e3dc;
+  --ui-overlay:   #fdfcfa;
+  --ui-edge:      #ddd7cf;
+
+  --ui-line:        #ddd7cf;
+  --ui-line-strong: #c4baaf;
+  --ui-line-heavy:  #8c7b6e;
+
+  --ui-ink:       #2c1f14;
+  --ui-ink-dim:   #5c4a3a;
+  --ui-ink-faint: #7f6c5c;
+  --ui-ink-ghost: #a4917f;
+  --ui-ink-inv:   #fdfaf7;
+
+  --ui-accent:        #7c5c3f;
+  --ui-accent-light:  #c49a74;
+  --ui-accent-bg:     #f5ede4;
+  --ui-accent-hover:  #5e4530;
+  --ui-accent-l3:     #a07858;
+  --ui-accent-l5:     #b89070;
+  --ui-accent-l7:     #d0a888;
+  --ui-accent-l8:     #ddbba0;
+
+  --ui-ok:            #3d8a5f;
+  --ui-ok-bg:         #e8f5ee;
+  --ui-ok-border:     #a3d4b8;
+  --ui-warn:          #8c6316;
+  --ui-warn-bg:       #fdf4e3;
+  --ui-warn-border:   #e2c27a;
+  --ui-danger:        #b03535;
+  --ui-danger-bg:     #fceaea;
+  --ui-danger-border: #e8aaaa;
+  --ui-info:          #3a6fa8;
+  --ui-info-bg:       #e8f1fa;
+  --ui-info-border:   #9ec0e8;
+  --ui-review:        #7a4a9e;
+  --ui-review-bg:     #f3edf8;
+  --ui-review-border: #c4a0e0;
+
+  /* 顶栏是深色块，自带一套前景 */
+  --ui-top-bg:        #7c5c3f;
+  --ui-top-ink:       #fdfaf7;
+  --ui-on-top-dim:    #e8dfd6;
+  --ui-on-top-line:   rgba(253,250,247,.24);
+  --ui-on-top-wash:   rgba(253,250,247,.12);
+  --ui-on-top-wash-2: rgba(253,250,247,.24);
+  --ui-on-top-badge:  rgba(0,0,0,.14);
+  --ui-on-top-bad:    #ffd7d7;
+  --ui-on-top-bad-line: rgba(255,150,150,.42);
+  --ui-on-top-bad-bg:   rgba(176,53,53,.26);
+  --ui-top-shadow:    0 2px 8px rgba(44,31,20,.20);
+
+  /* 通用淡色叠加（描边按钮、关闭键） */
+  --ui-wash:        rgba(44,31,20,.06);
+  --ui-wash-strong: rgba(44,31,20,.13);
+  --ui-wash-hard:   rgba(44,31,20,.20);
+
+  --ui-r-xs: 4px;
+  --ui-r-sm: 6px;
+  --ui-r-md: 10px;
+  --ui-r-lg: 16px;
+  --ui-r-xl: 24px;
+  --ui-gap-1: 4px;
+  --ui-gap-2: 8px;
+  --ui-gap-3: 14px;
+  --ui-gap-4: 20px;
+  --ui-gap-5: 28px;
+  --ui-rail-w: 78px;
+  --ui-grp-w:  264px;
+  --ui-font: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC",
+             "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  --ui-mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  --ui-shadow-xs:  0 1px 3px rgba(44,31,20,.08);
+  --ui-shadow-sm:  0 2px 6px rgba(44,31,20,.10), 0 0 0 1px rgba(44,31,20,.04);
+  --ui-shadow-md:  0 4px 12px rgba(44,31,20,.12), 0 0 0 1px rgba(44,31,20,.05);
+  --ui-shadow-float: 0 8px 24px rgba(44,31,20,.16);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ui-bg:        #171310;
+  --ui-surface:   #1f1a16;
+  --ui-surface-2: #262019;
+  --ui-block:     #2b241d;
+  --ui-overlay:   #241e19;
+  --ui-edge:      #4a3f35;
+
+  --ui-line:        #3a322a;
+  --ui-line-strong: #4f4438;
+  --ui-line-heavy:  #736554;
+
+  --ui-ink:       #f4ece1;
+  --ui-ink-dim:   #d3c6b7;
+  --ui-ink-faint: #a89a8a;
+  --ui-ink-ghost: #8b7d6e;
+  --ui-ink-inv:   #1b1511;
+
+  --ui-accent:        #d0a173;
+  --ui-accent-light:  #b98a5f;
+  --ui-accent-bg:     #3a2d21;
+  --ui-accent-hover:  #e2b98f;
+  --ui-accent-l3:     #b98a5f;
+  --ui-accent-l5:     #a87a52;
+  --ui-accent-l7:     #6d5237;
+  --ui-accent-l8:     #57412c;
+
+  --ui-ok:            #79d3a3;
+  --ui-ok-bg:         #1d2f24;
+  --ui-ok-border:     #36604a;
+  --ui-warn:          #e6b862;
+  --ui-warn-bg:       #33280f;
+  --ui-warn-border:   #6d5424;
+  --ui-danger:        #f49292;
+  --ui-danger-bg:     #3a1d1d;
+  --ui-danger-border: #6f3535;
+  --ui-info:          #8dbdea;
+  --ui-info-bg:       #1b2a3a;
+  --ui-info-border:   #3a5878;
+  --ui-review:        #cda8ea;
+  --ui-review-bg:     #2b2036;
+  --ui-review-border: #553d6a;
+
+  --ui-top-bg:        #2a2119;
+  --ui-top-ink:       #f2e9dd;
+  --ui-on-top-dim:    #c8bbac;
+  --ui-on-top-line:   rgba(242,233,221,.24);
+  --ui-on-top-wash:   rgba(242,233,221,.09);
+  --ui-on-top-wash-2: rgba(242,233,221,.17);
+  --ui-on-top-badge:  rgba(0,0,0,.34);
+  --ui-on-top-bad:    #ffcfcf;
+  --ui-on-top-bad-line: rgba(255,150,150,.46);
+  --ui-on-top-bad-bg:   rgba(176,53,53,.34);
+  --ui-top-shadow:    none;
+
+  --ui-wash:        rgba(242,233,221,.07);
+  --ui-wash-strong: rgba(242,233,221,.15);
+  --ui-wash-hard:   rgba(242,233,221,.24);
+
+  --ui-shadow-xs:   none;
+  --ui-shadow-sm:   none;
+  --ui-shadow-md:   none;
+  --ui-shadow-float: 0 10px 26px rgba(0,0,0,.46);
+}
+
+/* 1.1 桥接节：Element Plus 内部变量 → 我们的 Token（本文件唯一允许 --el-* 的地方）*/
+:root {
+  --el-color-primary:         var(--ui-accent);
+  --el-color-primary-light-3: var(--ui-accent-l3);
+  --el-color-primary-light-5: var(--ui-accent-l5);
+  --el-color-primary-light-7: var(--ui-accent-l7);
+  --el-color-primary-light-8: var(--ui-accent-l8);
+  --el-color-primary-light-9: var(--ui-accent-bg);
+  --el-color-primary-dark-2:  var(--ui-accent-hover);
+  --el-color-success:  var(--ui-ok);
+  --el-color-warning:  var(--ui-warn);
+  --el-color-danger:   var(--ui-danger);
+  --el-color-error:    var(--ui-danger);
+  --el-color-info:     var(--ui-info);
+  --el-text-color-primary:     var(--ui-ink);
+  --el-text-color-regular:     var(--ui-ink-dim);
+  --el-text-color-secondary:   var(--ui-ink-faint);
+  --el-text-color-placeholder: var(--ui-ink-faint);
+  --el-text-color-disabled:    var(--ui-ink-ghost);
+  --el-border-color:            var(--ui-line);
+  --el-border-color-light:      var(--ui-line);
+  --el-border-color-lighter:    var(--ui-line);
+  --el-border-color-extra-light:var(--ui-line);
+  --el-border-color-dark:       var(--ui-line-strong);
+  --el-fill-color:         var(--ui-surface-2);
+  --el-fill-color-light:   var(--ui-surface-2);
+  --el-fill-color-lighter: var(--ui-surface);
+  --el-fill-color-blank:   var(--ui-overlay);
+  --el-bg-color:           var(--ui-surface);
+  --el-bg-color-overlay:   var(--ui-overlay);
+  --el-bg-color-page:      var(--ui-bg);
+  --el-border-radius-base: var(--ui-r-sm);
+  --el-border-radius-small: var(--ui-r-xs);
+  --el-font-family:   var(--ui-font);
+  --el-font-size-base: 13px;
+  --el-disabled-bg-color: var(--ui-surface-2);
+  --el-box-shadow:        var(--ui-shadow-sm);
+  --el-box-shadow-light:  var(--ui-shadow-xs);
+  --el-box-shadow-lighter:var(--ui-shadow-xs);
+  --el-box-shadow-dark:   var(--ui-shadow-float);
+  --el-switch-on-color:  var(--ui-accent);
+  --el-switch-off-color: var(--ui-line-strong);
+  --el-button-text-color:         var(--ui-ink-inv);
+  --el-button-bg-color:           var(--ui-accent);
+  --el-button-border-color:       var(--ui-accent);
+  --el-button-hover-bg-color:     var(--ui-accent-hover);
+  --el-button-hover-border-color: var(--ui-accent-hover);
+}
+
+/* ============================================================================
+   2. 骨架
+   ============================================================================ */
+* { box-sizing: border-box; }
+[v-cloak] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ui-ink);
+  background: var(--ui-bg);
+  overflow: hidden;
+}
+.shell { display: flex; flex-direction: column; height: 100dvh; }
+/* 标记挂在 .cols 上：.shell 是挂载根，根元素自己的 :data-view 不会被编译成绑定，会留成字面属性。 */
+.cols[data-view="task"] { --ui-grp-w: 232px; }
+
+/* 2.1 顶栏 */
+.top {
+  display: flex; align-items: center; gap: var(--ui-gap-3);
+  padding: 0 var(--ui-gap-3);
+  height: 48px;
+  background: var(--ui-top-bg);
+  color: var(--ui-top-ink);
+  flex: none;
+  box-shadow: var(--ui-top-shadow);
+}
+.brand { display: flex; align-items: center; gap: var(--ui-gap-2); }
+.brand svg { color: var(--ui-accent-light); }
+.brand strong { font-size: 15px; letter-spacing: .04em; color: var(--ui-top-ink); font-weight: 700; }
+.tag {
+  font-size: 11px; color: var(--ui-on-top-dim);
+  border: 1px solid var(--ui-on-top-line);
+  border-radius: var(--ui-r-xl);
+  padding: 1px 8px;
+}
+.spacer { flex: 1; }
+.top-right { display: flex; align-items: center; gap: var(--ui-gap-2); }
+.live {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; color: var(--ui-on-top-dim);
+  border: 1px solid var(--ui-on-top-line);
+  border-radius: var(--ui-r-xl);
+  padding: 3px 10px;
+  background: var(--ui-on-top-badge);
+  transition: border-color .2s, color .2s;
+}
+.live[data-tone="bad"] {
+  color: var(--ui-on-top-bad);
+  border-color: var(--ui-on-top-bad-line);
+  background: var(--ui-on-top-bad-bg);
+}
+/* 顶栏按钮反色 */
+.top .el-button--default {
+  background: var(--ui-on-top-wash) !important;
+  border-color: var(--ui-on-top-line) !important;
+  color: var(--ui-top-ink) !important;
+}
+.top .el-button--default:hover {
+  background: var(--ui-on-top-wash-2) !important;
+  border-color: var(--ui-on-top-line) !important;
+}
+/* 主题开关 */
+.theme-btn {
+  width: 28px; height: 28px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ui-on-top-wash); color: var(--ui-top-ink);
+  border: 1px solid var(--ui-on-top-line);
+  border-radius: var(--ui-r-sm); cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.theme-btn:hover { background: var(--ui-on-top-wash-2); }
+.theme-btn svg { color: currentColor; }
+
+/* 2.2 横幅区 */
+.banners {
+  display: flex; flex-direction: column; gap: var(--ui-gap-1);
+  padding: var(--ui-gap-2) var(--ui-gap-3);
+  background: var(--ui-block);
+  border-bottom: 1px solid var(--ui-line-strong);
+  max-height: 34dvh; overflow: auto;
+  flex: none;
+}
+.banner {
+  display: flex; align-items: flex-start; gap: var(--ui-gap-2);
+  border-radius: var(--ui-r-md);
+  padding: var(--ui-gap-2) var(--ui-gap-3);
+}
+.banner[data-kind="error"] {
+  background: var(--ui-danger-bg);
+  border: 1px solid var(--ui-danger-border);
+  border-left: 4px solid var(--ui-danger);
+}
+.banner[data-kind="review"] {
+  background: var(--ui-review-bg);
+  border: 1px solid var(--ui-review-border);
+  border-left: 4px solid var(--ui-review);
+}
+.banner .shape { margin-top: 2px; color: var(--ui-danger); }
+.banner[data-kind="review"] .shape { color: var(--ui-review); }
+.banner-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.banner-body b { font-size: 12.5px; color: var(--ui-ink); }
+.banner-body span { font-size: 12px; color: var(--ui-ink-dim); overflow-wrap: anywhere; }
+.banner-x {
+  background: var(--ui-wash); border: 1px solid var(--ui-wash-strong);
+  border-radius: var(--ui-r-xs); cursor: pointer; color: var(--ui-ink-dim);
+  width: 22px; height: 22px; line-height: 1; font-size: 14px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.banner-x:hover { background: var(--ui-wash-strong); color: var(--ui-ink); }
+.banner-clear {
+  align-self: flex-start; font-size: 11px; cursor: pointer;
+  background: transparent; border: 1px solid var(--ui-line-strong);
+  border-radius: var(--ui-r-xs); color: var(--ui-ink-dim); padding: 2px 8px;
+  transition: background .15s;
+}
+.banner-clear:hover { background: var(--ui-surface-2); }
+
+/* 2.3 三栏 */
+.cols {
+  display: grid;
+  /* 左窄轨固定；右栏留 320px 下限，空间不够时先挤窄中列（minmax 下限 0） */
+  grid-template-columns: var(--ui-rail-w) minmax(0, var(--ui-grp-w)) minmax(320px, 1fr);
+  flex: 1; min-height: 0;
+  background: var(--ui-bg);
+  transition: grid-template-columns .18s ease;
+}
+/* 三栏都是 grid 项：一律 min-width:0，窗口变窄时先让中列，别把整页撑破 */
+.cols > * { min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .cols { transition: none; } }
+
+/* 2.3.1 左窄轨：只放全局视图 */
+.rail {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: var(--ui-gap-3) var(--ui-gap-1);
+  background: var(--ui-surface);
+  border-right: 1px solid var(--ui-line);
+  overflow: auto;
+}
+.nav {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 9px 2px;
+  border: 1px solid transparent; border-radius: var(--ui-r-md);
+  background: transparent; color: var(--ui-ink-dim); cursor: pointer;
+  font-size: 11px; width: 100%; font-family: inherit; line-height: 1.2;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.nav:hover { background: var(--ui-surface-2); color: var(--ui-ink); border-color: var(--ui-line); }
+.nav[aria-current="page"] {
+  background: var(--ui-accent-bg);
+  color: var(--ui-accent);
+  border-color: var(--ui-accent-light);
+  font-weight: 600;
+}
+.nav svg { color: var(--ui-ink-faint); flex: none; transition: color .15s; }
+.nav:hover svg { color: var(--ui-ink-dim); }
+.nav[aria-current="page"] svg { color: var(--ui-accent); }
+.rail-foot {
+  margin-top: auto; font-size: 10.5px; color: var(--ui-ink-faint);
+  padding: var(--ui-gap-3) 2px 0; line-height: 1.5; text-align: center;
+  border-top: 1px solid var(--ui-line);
+}
+
+/* 2.3.2 第二列：任务组 */
+.groups {
+  display: flex; flex-direction: column; min-height: 0;
+  border-right: 1px solid var(--ui-line);
+  background: var(--ui-bg);
+}
+.grp-head {
+  display: flex; align-items: center; gap: var(--ui-gap-2);
+  padding: 10px var(--ui-gap-3);
+  border-bottom: 1px solid var(--ui-line);
+  background: var(--ui-surface); flex: none;
+}
+.grp-head b { font-size: 12.5px; color: var(--ui-ink); }
+.grp-head span {
+  font-size: 11px; color: var(--ui-ink-faint);
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line);
+  border-radius: 999px; padding: 0 7px; font-variant-numeric: tabular-nums;
+}
+.grp-scroll { overflow: auto; padding: var(--ui-gap-2); display: flex; flex-direction: column; gap: var(--ui-gap-2); min-height: 0; }
+/* 列表项别被 flex 压扁，装不下就滚 */
+.grp-scroll > * { flex: none; }
+.grp { border: 1px solid var(--ui-line); border-radius: var(--ui-r-md); background: var(--ui-surface); overflow: hidden; }
+.grp-btn {
+  display: flex; align-items: center; gap: var(--ui-gap-2);
+  width: 100%; padding: 8px var(--ui-gap-2);
+  background: transparent; border: none; cursor: pointer;
+  font-family: inherit; font-size: 12px; color: var(--ui-ink-dim);
+  text-align: left;
+}
+.grp-btn:hover { background: var(--ui-surface-2); color: var(--ui-ink); }
+.grp-btn .caret { transition: transform .16s; color: var(--ui-ink-faint); flex: none; }
+.grp[data-open="1"] .grp-btn .caret { transform: rotate(90deg); }
+.grp-btn .gt { flex: 1; font-weight: 600; }
+.grp-btn .gn {
+  font-size: 10.5px; color: var(--ui-ink-faint); font-variant-numeric: tabular-nums;
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line);
+  border-radius: 999px; padding: 0 6px; min-width: 20px; text-align: center;
+}
+.grp-items { display: flex; flex-direction: column; gap: 2px; padding: 0 var(--ui-gap-1) var(--ui-gap-1); }
+.item {
+  display: flex; align-items: center; gap: var(--ui-gap-2);
+  width: 100%; padding: 6px var(--ui-gap-2);
+  background: transparent; border: 1px solid transparent;
+  border-radius: var(--ui-r-sm); cursor: pointer;
+  font-family: inherit; font-size: 12.5px; color: var(--ui-ink-dim); text-align: left;
+  transition: background .13s, border-color .13s, color .13s;
+}
+.item:hover { background: var(--ui-surface-2); color: var(--ui-ink); border-color: var(--ui-line); }
+.item .in { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item[data-selected="1"] {
+  background: var(--ui-accent-bg);
+  border-color: var(--ui-accent-light);
+  color: var(--ui-ink); font-weight: 600;
+}
+.item[data-status="off"] .in { color: var(--ui-ink-faint); }
+/* 跑不了的项在左侧压一条实边，缩略列表里也能一眼扫出来 */
+.item[data-flag="hard"] { border-left: 2px solid var(--ui-warn); }
+.item[data-flag="soft"] { border-left: 2px solid var(--ui-line-strong); }
+.item[data-flag="none"] { border-left: 2px solid transparent; }
+.item .flag { flex: none; color: var(--ui-warn); }
+.item[data-flag="soft"] .flag { color: var(--ui-ink-faint); }
+.item[data-flag="none"] .flag { visibility: hidden; }
+
+/* 2.3.3 右栏 */
+.right {
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--ui-surface); overflow: hidden;
+}
+.page { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.page-body {
+  overflow: auto; padding: var(--ui-gap-2) var(--ui-gap-3);
+  display: flex; flex-direction: column; gap: var(--ui-gap-2);
+}
+/* 铺满：正文块不再限宽 820px，跟着栏宽走，右侧不留空白 */
+.page-body > * { width: 100%; max-width: none; min-width: 0; flex-shrink: 0; }
+/* 总览：外层自己滚（纵向空间不够时），三列仍有下限，不塌成一条 */
+.page-body.ov { overflow-y: auto; overflow-x: hidden; flex: 1 1 auto; min-height: 0; }
+/* 底部信息块两栏并排，别一个人吃掉纵向空间 */
+.ov-lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ui-gap-2); align-items: start; flex: none; }
+.ov-stack { display: flex; flex-direction: column; gap: var(--ui-gap-2); min-width: 0; }
+/* 这两块只是速览，排紧一点，把纵向空间留给上面三列 */
+.ov-lower .box { padding: var(--ui-gap-2) var(--ui-gap-3); gap: var(--ui-gap-1); }
+.ov-lower .kv { font-size: 12px; gap: 2px var(--ui-gap-2); }
+@media (max-width: 1100px) { .ov-lower { grid-template-columns: 1fr; } }
+.page-title { display: flex; align-items: baseline; gap: var(--ui-gap-2); padding: var(--ui-gap-2) var(--ui-gap-3) 0; flex: none; }
+.page-title h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--ui-ink); }
+.page-title span { font-size: 11.5px; color: var(--ui-ink-faint); font-variant-numeric: tabular-nums; }
+.page-lead { margin: 0; font-size: 12.5px; color: var(--ui-ink-dim); }
+h4 {
+  margin: 0; font-size: 10.5px; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--ui-ink-faint); font-weight: 600;
+}
+h4 .sec-n { color: var(--ui-ink-faint); font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* 任务页页首（固定，不随正文滚动）*/
+.head {
+  flex: none; display: flex; flex-direction: column; gap: var(--ui-gap-2);
+  padding: var(--ui-gap-2) var(--ui-gap-3);
+  background: var(--ui-overlay);
+  border-bottom: 1px solid var(--ui-line-strong);
+  border-top: 3px solid var(--ui-line-strong);
+}
+.head[data-status="running"] { border-top-color: var(--ui-info); }
+.head[data-status="review"]  { border-top-color: var(--ui-review); }
+.head[data-status="failed"]  { border-top-color: var(--ui-danger); }
+.head[data-status="blocked"] { border-top-color: var(--ui-warn); }
+.head[data-status="done"]    { border-top-color: var(--ui-ok); }
+.head[data-status="armed"]   { border-top-color: var(--ui-accent); }
+.head-top { display: flex; align-items: center; gap: var(--ui-gap-2); }
+.head-top .big { color: var(--ui-ink-faint); flex: none; }
+.head[data-status="running"] .head-top .big { color: var(--ui-info); }
+.head[data-status="review"] .head-top .big  { color: var(--ui-review); }
+.head[data-status="failed"] .head-top .big  { color: var(--ui-danger); }
+.head[data-status="blocked"] .head-top .big { color: var(--ui-warn); }
+.head[data-status="done"] .head-top .big    { color: var(--ui-ok); }
+.head[data-status="armed"] .head-top .big   { color: var(--ui-accent); }
+.head-top h2 { margin: 0; font-size: 16px; font-weight: 700; flex: 1; min-width: 0; }
+.head-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ui-gap-2) var(--ui-gap-3); font-size: 12px; color: var(--ui-ink-faint); }
+.head-meta b { color: var(--ui-ink-dim); font-variant-numeric: tabular-nums; font-weight: 500; }
+.head-act { display: flex; align-items: center; gap: var(--ui-gap-2); flex-wrap: wrap; }
+.head-act .last { margin-left: auto; font-size: 11px; color: var(--ui-ink-faint); }
+
+/* 状态徽章 */
+.st {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 500;
+  border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line); color: var(--ui-ink-dim);
+}
+.st[data-status="running"] { background: var(--ui-info-bg); border-color: var(--ui-info-border); color: var(--ui-info); }
+.st[data-status="done"]    { background: var(--ui-ok-bg); border-color: var(--ui-ok-border); color: var(--ui-ok); }
+.st[data-status="armed"]   { background: var(--ui-accent-bg); border-color: var(--ui-accent-light); color: var(--ui-accent); }
+.st[data-status="review"]  { background: var(--ui-review-bg); border-color: var(--ui-review-border); color: var(--ui-review); }
+.st[data-status="failed"]  { background: var(--ui-danger-bg); border-color: var(--ui-danger-border); color: var(--ui-danger); }
+.st[data-status="blocked"] { background: var(--ui-warn-bg); border-color: var(--ui-warn-border); color: var(--ui-warn); }
+.st[data-status="off"]     { color: var(--ui-ink-faint); }
+
+/* 不能跑的原因：后端硬原因实线告警，自撰原因虚线轻声 */
+.why {
+  margin: 0; display: flex; gap: 6px; align-items: flex-start;
+  font-size: 12px; color: var(--ui-ink-faint);
+  background: var(--ui-surface-2);
+  border: 1px dashed var(--ui-line-strong);
+  border-radius: var(--ui-r-sm); padding: 5px 8px;
+}
+.why[data-hard="1"] {
+  color: var(--ui-warn); background: var(--ui-warn-bg);
+  border: 1px solid var(--ui-warn-border); font-weight: 500;
+}
+.why svg { flex: none; margin-top: 1px; }
+.why .src { margin-left: auto; font-size: 10.5px; opacity: .85; white-space: nowrap; }
+
+/* 2.4 分节与参数 */
+.sec {
+  display: flex; flex-direction: column; gap: var(--ui-gap-2);
+  background: var(--ui-overlay);
+  border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-r-lg);
+  padding: var(--ui-gap-2) var(--ui-gap-3);
+  box-shadow: var(--ui-shadow-xs);
+}
+.fields { display: flex; flex-direction: column; }
+.frow {
+  display: grid; grid-template-columns: 168px 1fr;
+  gap: var(--ui-gap-2); align-items: center; font-size: 12.5px;
+  padding: 6px 0; border-bottom: 1px solid var(--ui-line); min-height: 36px;
+}
+.frow:last-child { border-bottom: none; }
+.frow > label { color: var(--ui-ink-dim); }
+.frow .fhint { font-size: 11px; color: var(--ui-ink-faint); }
+.frow .ctl { display: flex; align-items: center; gap: var(--ui-gap-2); flex-wrap: wrap; }
+
+/* 键值对 */
+.kv { display: grid; grid-template-columns: 150px 1fr; gap: 4px var(--ui-gap-3); font-size: 12.5px; }
+.kv dt { color: var(--ui-ink-faint); }
+.kv dd { margin: 0; color: var(--ui-ink-dim); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.kv.tight { gap: 2px var(--ui-gap-2); font-size: 12px; }
+.mono { font-family: var(--ui-mono); font-size: 11.5px; }
+.entries { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+.entries li {
+  font-family: var(--ui-mono); font-size: 10.5px; color: var(--ui-ink-dim);
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-xs); padding: 1px 5px;
+}
+pre.raw {
+  margin: 0; white-space: pre-wrap; font-family: var(--ui-mono);
+  font-size: 11.5px; color: var(--ui-ink-dim); overflow-wrap: anywhere;
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm); padding: var(--ui-gap-2);
+}
+
+/* 2.5 总览三列：面板高度受限，栏内各自上下滚，栏头钉住 */
+.board {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ui-gap-2);
+  flex: 1 1 auto; min-height: 240px;
+}
+@media (max-width: 1100px) {
+  /* 窄屏：三列改上下堆叠，交给外层滚，别再套一层滚动条 */
+  .board { grid-template-columns: 1fr; grid-auto-rows: min-content; min-height: 0; overflow: visible; }
+  .board .col { max-height: none; }
+}
+.col {
+  display: flex; flex-direction: column; gap: var(--ui-gap-2);
+  min-width: 0; min-height: 0;
+  overflow-x: hidden; overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ui-line-heavy) var(--ui-surface-2);
+  outline: none;
+  border-radius: var(--ui-r-md);
+  padding-bottom: var(--ui-gap-1);
+}
+/* 聚焦：明显 outline，键盘也能滚 */
+.col:focus { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+.col:focus-visible { outline: 2px solid var(--ui-accent); outline-offset: 2px; }
+/* 滚动条常显、不隐藏；细但有对比，亮/暗都能看见 */
+.col::-webkit-scrollbar { width: 10px; }
+.col::-webkit-scrollbar-track { background: var(--ui-surface-2); border-radius: 999px; }
+.col::-webkit-scrollbar-thumb {
+  background: var(--ui-line-heavy); border-radius: 999px;
+  border: 2px solid var(--ui-surface); min-height: 34px;
+}
+.col::-webkit-scrollbar-thumb:hover { background: var(--ui-ink-faint); }
+.col-head {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; align-items: center; gap: var(--ui-gap-2);
+  flex: none;
+  padding: var(--ui-gap-2) 0 var(--ui-gap-1);
+  background: var(--ui-surface);
+  border-bottom: 2px solid var(--ui-line);
+}
+.col-head h4 { text-transform: none; letter-spacing: 0; font-size: 12px; color: var(--ui-ink-dim); }
+.col-head .n {
+  font-size: 11px; color: var(--ui-ink-faint); font-variant-numeric: tabular-nums;
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line);
+  border-radius: 999px; padding: 0 7px; margin-left: auto;
+}
+.col[data-col="running"] .col-head { border-bottom-color: var(--ui-info); }
+.col[data-col="queue"]   .col-head { border-bottom-color: var(--ui-warn); }
+.col[data-col="waiting"] .col-head { border-bottom-color: var(--ui-line-strong); }
+.bcard {
+  display: flex; flex-direction: column; gap: 3px;
+  text-align: left; font-family: inherit; cursor: pointer;
+  background: var(--ui-overlay); border: 1px solid var(--ui-edge);
+  border-left: 3px solid var(--ui-line-strong);
+  border-radius: var(--ui-r-md); padding: 7px var(--ui-gap-2);
+  box-shadow: var(--ui-shadow-xs);
+}
+.bcard:hover { border-color: var(--ui-line-strong); border-left-color: var(--ui-accent); }
+.bcard b { font-size: 12.5px; color: var(--ui-ink); }
+.bcard span { font-size: 11px; color: var(--ui-ink-faint); font-variant-numeric: tabular-nums; }
+.bcard[data-status="running"] { border-left-color: var(--ui-info); }
+.bcard[data-status="review"]  { border-left-color: var(--ui-review); }
+.bcard[data-status="failed"]  { border-left-color: var(--ui-danger); }
+.bcard[data-status="blocked"] { border-left-color: var(--ui-warn); }
+.bcard[data-status="done"]    { border-left-color: var(--ui-ok); }
+.bcard[data-status="armed"]   { border-left-color: var(--ui-accent); }
+.blank {
+  padding: var(--ui-gap-3) var(--ui-gap-2);
+  font-size: 12px; color: var(--ui-ink-faint); text-align: center;
+  border: 1.5px dashed var(--ui-line); border-radius: var(--ui-r-md);
+}
+/* 空态在栏里居中，且不会被钉住的栏头压住 */
+.col > .blank { margin: auto 0; width: 100%; }
+
+/* 2.6 其它块 */
+.box {
+  display: flex; flex-direction: column; gap: var(--ui-gap-2);
+  background: var(--ui-overlay); border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-r-lg); padding: var(--ui-gap-2) var(--ui-gap-3);
+  box-shadow: var(--ui-shadow-xs);
+}
+.queue { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.queue li {
+  display: flex; align-items: center; gap: var(--ui-gap-2);
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-md); padding: 7px var(--ui-gap-3); font-size: 12.5px;
+}
+.queue li b { flex: 1; color: var(--ui-ink); }
+.queue li span { font-size: 11px; color: var(--ui-ink-faint); font-variant-numeric: tabular-nums; }
+.queue li[data-tone="review"] { border-left: 3px solid var(--ui-review); }
+
+.logbar { display: flex; gap: var(--ui-gap-2); align-items: center; flex-wrap: wrap; }
+.logs { display: flex; flex-direction: column; gap: 1px; font-family: var(--ui-mono); font-size: 11.5px; max-height: 62dvh; overflow: auto; }
+.logs div { display: flex; gap: var(--ui-gap-2); padding: 2px 4px; border-radius: 3px; }
+.logs div:hover { background: var(--ui-surface-2); }
+.logs time { color: var(--ui-ink-faint); flex: none; }
+.logs .t { overflow-wrap: anywhere; }
+.logs div[data-lvl="warn"] { background: var(--ui-warn-bg); }
+.logs div[data-lvl="warn"] .t { font-weight: 600; color: var(--ui-warn); }
+.logs div[data-lvl="error"] { background: var(--ui-danger-bg); }
+.logs div[data-lvl="error"] .t { font-weight: 700; color: var(--ui-danger); }
+
+.savebar { display: flex; align-items: center; gap: var(--ui-gap-2); flex-wrap: wrap; }
+.saveerr {
+  font-size: 12px; color: var(--ui-danger); background: var(--ui-danger-bg);
+  border: 1px solid var(--ui-danger-border); border-radius: var(--ui-r-sm); padding: 6px 10px;
+}
+.saved { font-size: 11.5px; color: var(--ui-ok); }
+.muted { font-size: 12px; color: var(--ui-ink-faint); margin: 0; }
+
+/* 2.7 状态形状 */
+.shape { display: inline-block; vertical-align: -2px; flex: none; }
+.shape[data-kind="running"] { animation: spin 1.6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .shape[data-kind="running"] { animation: none; } }
+
+/* 2.8 EP 组件贴合（只用我们的 Token） */
+.el-button { font-family: inherit; border-radius: var(--ui-r-sm) !important; }
+.el-switch { flex: none; }
+.el-select, .el-input-number, .el-input { flex: none; }
+.el-input__wrapper,
+.el-select__wrapper {
+  box-shadow: 0 0 0 1px var(--ui-line) inset !important;
+  background: var(--ui-overlay) !important;
+  border-radius: var(--ui-r-sm) !important;
+}
+.el-input__wrapper:hover,
+.el-select__wrapper:hover { box-shadow: 0 0 0 1px var(--ui-line-strong) inset !important; }
+.el-input__wrapper.is-focus,
+.el-select__wrapper.is-focused { box-shadow: 0 0 0 2px var(--ui-accent-light) inset !important; }
+.el-popper { border-color: var(--ui-edge) !important; }
+.el-select-dropdown__item.is-selected { color: var(--ui-accent) !important; }
+
+/* 2.9 首次启动向导（整页接管；底下主界面照样轮询，但点不到） */
+.wiz {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; flex-direction: column;
+  background: var(--ui-bg); color: var(--ui-ink);
+  overflow: auto;
+}
+.wiz-head {
+  display: flex; align-items: center; gap: var(--ui-gap-3); flex: none;
+  padding: var(--ui-gap-2) var(--ui-gap-4);
+  background: var(--ui-surface); border-bottom: 1px solid var(--ui-line);
+  position: sticky; top: 0; z-index: 2;
+}
+.wiz-head h2 { margin: 0; font-size: 14.5px; font-weight: 700; letter-spacing: .02em; }
+.wiz-head svg { color: var(--ui-accent); }
+.wiz-count { font-size: 11.5px; color: var(--ui-ink-faint); font-variant-numeric: tabular-nums; }
+.wiz-dots { display: flex; gap: 5px; align-items: center; margin-left: auto; }
+.wiz-dot { width: 16px; height: 4px; border-radius: 2px; background: var(--ui-line-strong); }
+.wiz-dot[data-done="1"] { background: var(--ui-accent-l3); }
+.wiz-dot[data-on="1"] { background: var(--ui-accent); }
+.wiz-skip {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  font-size: 12px; font-family: inherit; cursor: pointer;
+  color: var(--ui-ink-dim); background: transparent;
+  border: 1px solid var(--ui-line-strong); border-radius: var(--ui-r-sm);
+  padding: 4px 10px; transition: background .15s, color .15s;
+}
+.wiz-skip:hover { background: var(--ui-surface-2); color: var(--ui-ink); }
+
+.wiz-main { flex: 1; display: flex; justify-content: center; align-items: center; padding: var(--ui-gap-5) var(--ui-gap-4); }
+.wiz-card { width: 100%; max-width: 700px; display: flex; flex-direction: column; gap: var(--ui-gap-3); }
+.wiz-card h3 { margin: 0; font-size: 19px; line-height: 1.35; }
+.wiz-card .lead { margin: 0; font-size: 13px; line-height: 1.75; color: var(--ui-ink-dim); max-width: 62ch; }
+.wiz-box {
+  display: flex; flex-direction: column; gap: var(--ui-gap-2);
+  background: var(--ui-overlay); border: 1px solid var(--ui-edge);
+  border-radius: var(--ui-r-lg); padding: var(--ui-gap-3) var(--ui-gap-4);
+  box-shadow: var(--ui-shadow-xs);
+}
+.wiz-box h4 { margin: 0; }
+.wiz-req { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.wiz-req li, .wiz-row { display: flex; gap: var(--ui-gap-2); align-items: flex-start; font-size: 13px; color: var(--ui-ink-dim); }
+.wiz-req li { line-height: 1.6; }
+.wiz-req svg { margin-top: 3px; color: var(--ui-accent); }
+.wiz-row { padding: 5px 0; border-bottom: 1px dashed var(--ui-line); }
+.wiz-row:last-child { border-bottom: none; }
+.wiz-row svg { margin-top: 2px; color: var(--ui-danger); }
+.wiz-row[data-ok="1"] svg { color: var(--ui-ok); }
+.wiz-row .k { flex: none; width: 92px; color: var(--ui-ink-faint); font-size: 12px; }
+.wiz-row .v { min-width: 0; overflow-wrap: anywhere; color: var(--ui-ink); font-family: var(--ui-mono); font-size: 12px; }
+.wiz-row .v small { display: block; margin-top: 2px; color: var(--ui-ink-faint); font-family: var(--ui-font); font-size: 11.5px; }
+.wiz-why { margin: 0; font-size: 12px; color: var(--ui-danger); overflow-wrap: anywhere; }
+.wiz-detail {
+  margin: 0; font-family: var(--ui-mono); font-size: 11.5px; white-space: pre-wrap;
+  color: var(--ui-ink-dim); background: var(--ui-surface-2);
+  border: 1px solid var(--ui-line); border-radius: var(--ui-r-sm);
+  padding: var(--ui-gap-2); max-height: 190px; overflow: auto;
+}
+.wiz-table { display: flex; flex-direction: column; }
+.wiz-tr {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr) 84px 84px;
+  gap: var(--ui-gap-2); align-items: center;
+  padding: 4px 6px; border-radius: var(--ui-r-sm); font-size: 12.5px;
+  border-bottom: 1px solid var(--ui-line);
+}
+.wiz-tr:last-child { border-bottom: none; }
+.wiz-tr[data-head="1"] { color: var(--ui-ink-faint); font-size: 11px; letter-spacing: .04em; }
+.wiz-tr[data-live="1"] { color: var(--ui-ok); }
+.wiz-tr[data-live="0"] { color: var(--ui-ink-ghost); }
+.wiz-tr .num { font-variant-numeric: tabular-nums; color: var(--ui-ink); }
+.wiz-tr .est { color: var(--ui-warn); }
+.wiz-tr[data-head="1"] .num, .wiz-tr[data-head="1"] .est { color: inherit; }
+
+.wiz-pick {
+  display: flex; gap: var(--ui-gap-2); align-items: flex-start; text-align: left;
+  width: 100%; font: inherit; cursor: pointer;
+  background: var(--ui-surface); border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-md); padding: var(--ui-gap-2) var(--ui-gap-3);
+  color: var(--ui-ink); transition: border-color .15s, background .15s;
+}
+.wiz-pick:hover { border-color: var(--ui-line-strong); background: var(--ui-surface-2); }
+.wiz-pick[data-on="1"] { border-color: var(--ui-accent); background: var(--ui-accent-bg); }
+.wiz-pick .dot {
+  flex: none; width: 14px; height: 14px; margin-top: 2px; border-radius: 50%;
+  border: 1.6px solid var(--ui-line-heavy); background: transparent;
+}
+.wiz-pick[data-on="1"] .dot { border-color: var(--ui-accent); box-shadow: inset 0 0 0 3px var(--ui-accent); }
+.wiz-pick .body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wiz-pick .body b { font-size: 13px; }
+.wiz-pick .body span { font-size: 11.5px; color: var(--ui-ink-faint); }
+.wiz-badge {
+  margin-left: auto; flex: none;
+  font-size: 10.5px; padding: 1px 6px; border-radius: var(--ui-r-xl);
+  border: 1px solid var(--ui-accent-light); color: var(--ui-accent); background: var(--ui-accent-bg);
+}
+.wiz-badge[data-kind="warn"] { border-color: var(--ui-warn-border); color: var(--ui-warn); background: var(--ui-warn-bg); }
+
+.wiz-alert {
+  display: flex; gap: var(--ui-gap-2); align-items: flex-start;
+  flex-direction: column; border-radius: var(--ui-r-md); padding: var(--ui-gap-3);
+  background: var(--ui-warn-bg); border: 1px solid var(--ui-warn-border);
+  border-left: 4px solid var(--ui-warn);
+}
+.wiz-alert[data-kind="danger"] {
+  background: var(--ui-danger-bg); border-color: var(--ui-danger-border);
+  border-left-color: var(--ui-danger);
+}
+.wiz-alert .hd { display: flex; gap: var(--ui-gap-2); align-items: flex-start; }
+.wiz-alert .hd svg { margin-top: 2px; color: var(--ui-warn); }
+.wiz-alert[data-kind="danger"] .hd svg { color: var(--ui-danger); }
+.wiz-alert b { font-size: 13px; color: var(--ui-ink); }
+.wiz-alert p { margin: 0; font-size: 12px; color: var(--ui-ink-dim); }
+.wiz-alert .acts { display: flex; gap: var(--ui-gap-2); flex-wrap: wrap; }
+.wiz-cmd {
+  margin: 0; padding: var(--ui-gap-2); font-family: var(--ui-mono); font-size: 11.5px;
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm); color: var(--ui-ink); white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.wiz-ok { display: flex; gap: var(--ui-gap-2); align-items: center; font-size: 13px; color: var(--ui-ok); }
+.wiz-ok svg { color: var(--ui-ok); }
+.wiz-saved { margin: 0; font-family: var(--ui-mono); font-size: 12px;
+  background: var(--ui-surface-2); border: 1px solid var(--ui-line);
+  border-radius: var(--ui-r-sm); padding: var(--ui-gap-2); overflow-wrap: anywhere; }
+.wiz-foot {
+  display: flex; align-items: center; gap: var(--ui-gap-2); flex-wrap: wrap;
+  padding-top: var(--ui-gap-3); border-top: 1px solid var(--ui-line);
+}
+.wiz-foot .spacer { flex: 1; }
+.wiz-note { font-size: 11.5px; color: var(--ui-ink-faint); }
+.wiz-note[data-kind="warn"] { color: var(--ui-warn); }
+
+/* 弹层：跳过二次确认等 */
+.wiz-modal {
+  position: fixed; inset: 0; z-index: 70; display: flex;
+  align-items: center; justify-content: center; padding: var(--ui-gap-4);
+  background: var(--ui-wash-hard);
+  backdrop-filter: blur(2px);
+}
+.wiz-modal-card {
+  width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: var(--ui-gap-3);
+  background: var(--ui-overlay); color: var(--ui-ink);
+  border: 1px solid var(--ui-edge); border-radius: var(--ui-r-lg);
+  padding: var(--ui-gap-4); box-shadow: var(--ui-shadow-float);
+}
+.wiz-modal-card h4 { margin: 0; font-size: 14px; color: var(--ui-ink); text-transform: none; letter-spacing: 0; }
+.wiz-modal-card p { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ui-ink-dim); }
+.wiz-modal-foot { display: flex; gap: var(--ui-gap-2); justify-content: flex-end; }
+
+/* 顶栏「未配置设备」 */
+.top-setup {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-family: inherit; cursor: pointer;
+  color: var(--ui-on-top-bad); background: var(--ui-on-top-bad-bg);
+  border: 1px solid var(--ui-on-top-bad-line); border-radius: var(--ui-r-xl);
+  padding: 3px 10px; transition: background .15s;
+}
+.top-setup:hover { background: var(--ui-on-top-wash-2); }
+.top-setup svg { color: currentColor; }
+</style>
+</head>
+<body>
+<div id="app" v-cloak class="shell">
+
+  <!-- 首次启动向导：整页接管，主界面在它下面不可点 -->
+  <div class="wiz" v-if="setup.active" role="dialog" aria-modal="true" aria-labelledby="wiz-title">
+    <div class="wiz-head">
+      <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2 11.4h12M2 8h12M2 4.6h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="6" cy="4.6" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="10.4" cy="11.4" r="1.9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <h2 id="wiz-title">连接向导</h2>
+      <span class="wiz-count">第 {{ setup.step }} / 6 步</span>
+      <div class="wiz-dots" aria-hidden="true">
+        <span class="wiz-dot" v-for="n in 6" :key="n"
+              :data-on="n === setup.step ? '1' : '0'" :data-done="n < setup.step ? '1' : '0'"></span>
+      </div>
+      <button class="wiz-skip" @click="askSkip()">跳过</button>
+    </div>
+
+    <div class="wiz-main">
+      <div class="wiz-card">
+
+        <!-- 1 欢迎 -->
+        <template v-if="setup.step === 1">
+          <h3>先把模拟器接上，再开跑</h3>
+          <p class="lead">
+            这一页管的是「这台机器上的哪台模拟器归助手用」：探一遍本机的模拟器安装，选中一台实例，试连，
+            再体检分辨率和游戏包。配完才能在主界面排任务；以后想换实例，从设置里再跑一次这个向导。
+          </p>
+          <div class="wiz-box">
+            <h4>开跑前请确认</h4>
+            <ul class="wiz-req">
+              <li><shape kind="check" :size="14"></shape>
+                <span>已经打开一台 MuMu 模拟器，并让它停在模拟器桌面（不是游戏里也行，向导只连 ADB）。</span></li>
+              <li><shape kind="check" :size="14"></shape>
+                <span>这台实例是竖屏 720×1280；分辨率不对的话，第 5 步会提示你切换。</span></li>
+              <li><shape kind="check" :size="14"></shape>
+                <span>只开这一台，别开多开。另外的实例会抢 5037 端口，容易连错。</span></li>
+            </ul>
+          </div>
+          <p class="lead">准备好就点「下一步」，向导会先自动探测一遍本机。</p>
+          <div class="wiz-foot">
+            <span class="spacer"></span>
+            <el-button type="primary" @click="goStep(2)">下一步</el-button>
+          </div>
+        </template>
+
+        <!-- 2 自动探测 -->
+        <template v-else-if="setup.step === 2">
+          <h3>自动探测本机</h3>
+          <p class="lead">先实测安装根、adb、管理器和实例清单。探不到的项会给出原因，改好本机环境后可以重试。</p>
+
+          <div class="wiz-box" v-if="setup.probing">
+            <p class="lead">正在探测…</p>
+          </div>
+
+          <template v-else>
+            <div class="wiz-box" v-if="setup.probe">
+              <div class="wiz-row" :data-ok="setup.probe.root ? '1' : '0'">
+                <shape :kind="setup.probe.root ? 'check' : 'cross'" :size="14"></shape>
+                <span class="k">安装根</span>
+                <span class="v">{{ setup.probe.root || '没探到' }}</span>
+              </div>
+              <div class="wiz-row" :data-ok="setup.probe.adb_ok ? '1' : '0'">
+                <shape :kind="setup.probe.adb_ok ? 'check' : 'cross'" :size="14"></shape>
+                <span class="k">adb</span>
+                <span class="v">{{ setup.probe.adb || '没探到' }}<small>{{ setup.probe.adb_ok ? 'adb version 能跑' : '不可用' }}</small></span>
+              </div>
+              <div class="wiz-row" :data-ok="setup.probe.manager_ok ? '1' : '0'">
+                <shape :kind="setup.probe.manager_ok ? 'check' : 'cross'" :size="14"></shape>
+                <span class="k">管理器</span>
+                <span class="v">{{ setup.probe.manager || '没探到' }}<small>{{ setup.probe.manager_ok ? 'info 能出实例清单' : '不可用' }}</small></span>
+              </div>
+              <div class="wiz-row" :data-ok="setup.probe.instances.length ? '1' : '0'">
+                <shape :kind="setup.probe.instances.length ? 'check' : 'cross'" :size="14"></shape>
+                <span class="k">实例</span>
+                <span class="v">{{ setup.probe.instances.length }} 台<small>清单见下</small></span>
+              </div>
+            </div>
+
+            <p class="wiz-why" v-if="setup.probe && setup.probe.reason">{{ setup.probe.reason }}</p>
+            <p class="wiz-why" v-if="setup.probeError">{{ setup.probeError }}</p>
+
+            <div class="wiz-box" v-if="setup.probe && setup.probe.instances.length">
+              <h4>探到的实例</h4>
+              <div class="wiz-table">
+                <div class="wiz-tr" data-head="1"><span>index</span><span>名称</span><span>运行中</span><span>端口</span></div>
+                <div class="wiz-tr" v-for="it in setup.probe.instances" :key="it.index"
+                     :data-live="it.running ? '1' : '0'">
+                  <span class="num">{{ it.index }}</span>
+                  <span>{{ it.name || '（无名）' }}</span>
+                  <span>{{ it.running ? '是' : '否' }}</span>
+                  <span class="num" :class="{ est: it.port_estimated }">{{ it.port }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wiz-box" v-if="setup.probe && setup.probe.existing_config && setup.probe.existing_config.exists">
+              <h4>现有配置</h4>
+              <p class="wiz-note">
+                {{ setup.probe.existing_config.path }} ·
+                {{ setup.probe.existing_config.valid ? '可读，指向实例 ' + setup.probe.existing_config.instance_index
+                                                     : '读不了：' + (setup.probe.existing_config.error || '未知原因') }}
+              </p>
+            </div>
+          </template>
+
+          <div class="wiz-foot">
+            <el-button @click="goStep(1)">上一步</el-button>
+            <el-button @click="runProbe()" :loading="setup.probing" v-if="!probeReady">重试探测</el-button>
+            <span class="spacer"></span>
+            <span class="wiz-note" v-if="!probeReady">探测项还差：{{ probeMissing }}</span>
+            <el-button type="primary" :disabled="!probeReady" @click="goStep(3)">下一步</el-button>
+          </div>
+        </template>
+
+        <!-- 3 选实例 -->
+        <template v-else-if="setup.step === 3">
+          <h3>选一台实例</h3>
+          <p class="lead">
+            助手只认一台实例。选运行中的那台最省事；窗口标题里带「赛马娘」的通常就是它。
+          </p>
+
+          <div class="wiz-box">
+            <div style="display:flex;flex-direction:column;gap:var(--ui-gap-2)" role="radiogroup" aria-label="实例">
+              <button class="wiz-pick" v-for="it in wizInstances" :key="it.index"
+                      role="radio" :aria-checked="setup.selected === it.index ? 'true' : 'false'"
+                      :data-on="setup.selected === it.index ? '1' : null"
+                      @click="pickInstance(it)">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="body">
+                  <b>实例 {{ it.index }} · {{ it.name || '（无名）' }}</b>
+                  <span>
+                    端口 {{ it.port }}<template v-if="it.port_estimated">（预算值）</template>
+                    <template v-if="it.running"> · 正在运行</template>
+                  </span>
+                </span>
+                <span class="wiz-badge" v-if="it.recommended" :data-kind="it.running ? null : 'warn'">
+                  {{ it.running ? '推荐' : '未运行' }}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="wiz-alert" data-kind="danger" v-if="setup.selected === null">
+            <div class="hd"><shape kind="warn" :size="14"></shape>
+              <b>多台实例都在运行，必须自己挑一台。</b></div>
+            <p>助手不猜：挑错了会连到别人的游戏上。</p>
+          </div>
+          <p class="wiz-note" v-else-if="curInstance && !curInstance.running">
+            <shape kind="warn" :size="12"></shape>
+            这台没在运行：端口 {{ curInstance.port }} 只是按实例号算出来的预算值。
+            先启动它再试连；现在直接下一步会连不上。
+          </p>
+
+          <div class="wiz-foot">
+            <el-button @click="goStep(2)">上一步</el-button>
+            <span class="spacer"></span>
+            <el-button type="primary" :disabled="setup.selected === null" @click="goStep(4)">下一步</el-button>
+          </div>
+        </template>
+
+        <!-- 4 试连 -->
+        <template v-else-if="setup.step === 4">
+          <h3>试连这台设备</h3>
+          <p class="lead">用刚选的实例跑一次真实 ADB 连接。这一步就认后端回的 ok，别的都算没通。</p>
+
+          <div class="wiz-box" v-if="setup.verifying">
+            <p class="lead">正在试连实例 {{ setup.selected }}…</p>
+          </div>
+
+          <template v-else>
+            <div class="wiz-ok" v-if="setup.verify && setup.verify.ok === true">
+              <shape kind="check" :size="15"></shape>
+              <span>{{ setup.verify.message || '连上了' }}（实例 {{ setup.selected }}）</span>
+            </div>
+
+            <div class="wiz-alert" data-kind="danger"
+                 v-else-if="setup.verify && setup.verify.stage === 'static'">
+              <div class="hd"><shape kind="failed" :size="14"></shape>
+                <b>配置这层就没过</b></div>
+              <p>{{ setup.verify.message }}。路径或索引有问题，改好再试；也可以回上一步换实例。</p>
+            </div>
+
+            <div class="wiz-alert" data-kind="danger"
+                 v-else-if="setup.verify && setup.verify.stage === 'connect'">
+              <div class="hd"><shape kind="failed" :size="14"></shape>
+                <b>配置没问题，但连不上</b></div>
+              <p>{{ setup.verify.message }}</p>
+              <p>先看这台模拟器是不是开着、是不是被别的程序占着 ADB；还是不行就回上一步换一台。</p>
+            </div>
+
+            <p class="wiz-why" v-if="setup.verifyError">{{ setup.verifyError }}</p>
+            <pre class="wiz-detail" v-if="setup.verify && setup.verify.detail">{{ setup.verify.detail }}</pre>
+          </template>
+
+          <div class="wiz-foot">
+            <el-button @click="goStep(3)">上一步</el-button>
+            <el-button @click="runVerify()" :loading="setup.verifying">{{ setup.verify ? '重试试连' : '试连' }}</el-button>
+            <span class="spacer"></span>
+            <el-button type="primary" :disabled="!setup.verify || setup.verify.ok !== true" @click="goStep(5)">下一步</el-button>
+          </div>
+        </template>
+
+        <!-- 5 体检 + 分辨率 -->
+        <template v-else-if="setup.step === 5">
+          <h3>体检这台设备</h3>
+          <p class="lead">实测分辨率、游戏包和屏幕朝向。三项都过才算这台能跑。</p>
+
+          <div class="wiz-box" v-if="setup.checking">
+            <p class="lead">正在体检实例 {{ setup.selected }}…</p>
+          </div>
+
+          <template v-else>
+            <div class="wiz-box" v-if="setup.check">
+              <div class="wiz-row" :data-ok="resolutionOk ? '1' : '0'">
+                <shape :kind="resolutionOk ? 'check' : 'cross'" :size="14"></shape>
+                <span class="k">分辨率</span>
+                <span class="v">{{ setup.check.resolution.raw || '读不到' }}
+                  <small v-if="setup.check.resolution.override">覆盖值 {{ setup.check.resolution.override }} · 要求 720×1280 竖屏</small></span>
+              </div>
+              <div class="wiz-row" :data-ok="setup.check.package.found ? '1' : '0'">
+                <shape :kind="setup.check.package.found ? 'check' : 'cross'" :size="14"></shape>
+                <span class="k">游戏包</span>
+                <span class="v">{{ setup.check.package.name }}<small>{{ setup.check.package.found ? '已安装' : '没装上' }}</small></span>
+              </div>
+              <div class="wiz-row" :data-ok="setup.check.orientation.portrait ? '1' : '0'">
+                <shape :kind="setup.check.orientation.portrait ? 'check' : 'cross'" :size="14"></shape>
+                <span class="k">朝向</span>
+                <span class="v">{{ setup.check.orientation.raw || '读不到' }}<small>要竖屏（SurfaceOrientation 0）</small></span>
+              </div>
+              <div class="wiz-row" :data-ok="setup.check.connected ? '1' : '0'">
+                <shape :kind="setup.check.connected ? 'check' : 'cross'" :size="14"></shape>
+                <span class="k">连通</span>
+                <span class="v">{{ setup.check.address || '—' }}<small>{{ setup.check.connected ? '这个地址能读' : 'ADB 没连上，三项都没实测' }}</small></span>
+              </div>
+            </div>
+            <p class="wiz-why" v-for="(n, i) in (setup.check ? setup.check.notes : [])" :key="i">{{ n }}</p>
+            <p class="wiz-why" v-if="setup.checkError">{{ setup.checkError }}</p>
+
+            <!-- 分辨率不匹配：明确措辞 + 必须说清会重启 -->
+            <div class="wiz-alert" v-if="checkMismatch">
+              <div class="hd"><shape kind="warn" :size="14"></shape>
+                <b>检测到分辨率不匹配，是否切换为 1280 分辨率？</b></div>
+              <p>按 720×1280 竖屏标定的坐标，别的分辨率会全部点歪。切换要改实例的
+                <code>resolution_mode</code> 并<b>重启模拟器</b>，游戏会被踢下线，回来要重新进游戏。</p>
+
+              <div class="acts" v-if="!setup.switched">
+                <el-button size="small" type="primary" :loading="setup.switching"
+                           @click="switchResolution()">切换（会重启模拟器）</el-button>
+                <el-button size="small" :disabled="setup.switching" @click="keepResolution()">先不改</el-button>
+              </div>
+
+              <template v-else-if="setup.switchVia === 'manual'">
+                <p>自动切换没成功（原因见下）。先手动跑下面两条（会重启实例 {{ setup.selected }}），跑完回来点「已重启，重新体检」。</p>
+                <pre class="wiz-cmd">{{ switchCommands }}</pre>
+                <div class="acts">
+                  <el-button size="small" @click="copyCommands()">{{ setup.copied ? '已复制' : '复制两条命令' }}</el-button>
+                  <el-button size="small" :loading="setup.switching" :disabled="setup.switching"
+                             @click="switchResolution()">再试一次接口</el-button>
+                  <el-button size="small" type="primary" :loading="setup.checking"
+                             @click="runCheck()">已重启，重新体检</el-button>
+                </div>
+              </template>
+              <p class="wiz-note" v-else-if="setup.switched">切换命令已经发出去，正在重新体检…</p>
+              <p class="wiz-why" v-if="setup.switchError">{{ setup.switchError }}</p>
+            </div>
+
+            <p class="wiz-note" data-kind="warn" v-if="setup.keptMismatch && !setup.switched">
+              记下了：这次先不改。想改随时点上面「切换」，完成页也会再提一次。
+            </p>
+            <p class="wiz-note" v-if="setup.check && !setup.check.ready && !checkMismatch && !setup.check.connected">
+              三项没测成不影响往下走，但真跑任务前得把设备连上。
+            </p>
+          </template>
+
+          <div class="wiz-foot">
+            <el-button @click="goStep(4)">上一步</el-button>
+            <el-button @click="runCheck()" :loading="setup.checking">{{ setup.check ? '重新体检' : '体检' }}</el-button>
+            <span class="spacer"></span>
+            <el-button type="primary" :disabled="setup.checking" @click="goStep(6)">下一步</el-button>
+          </div>
+        </template>
+
+        <!-- 6 完成 -->
+        <template v-else>
+          <h3>{{ setup.saved ? '配置写好了' : '保存这份配置' }}</h3>
+
+          <template v-if="setup.saved">
+            <p class="lead">已经写进下面这个文件。助手以后就按它连实例 {{ setup.savedIndex }}。</p>
+            <p class="wiz-saved">{{ setup.savedPath }}</p>
+
+            <div class="wiz-box">
+              <div class="wiz-row" data-ok="1"><shape kind="check" :size="14"></shape>
+                <span class="k">adb</span><span class="v">{{ (setup.probe && setup.probe.adb) || '—' }}</span></div>
+              <div class="wiz-row" data-ok="1"><shape kind="check" :size="14"></shape>
+                <span class="k">管理器</span><span class="v">{{ (setup.probe && setup.probe.manager) || '—' }}</span></div>
+              <div class="wiz-row" data-ok="1"><shape kind="check" :size="14"></shape>
+                <span class="k">实例</span><span class="v">{{ setup.savedIndex }}</span></div>
+            </div>
+
+            <div class="wiz-alert" v-if="setup.keptMismatch">
+              <div class="hd"><shape kind="warn" :size="14"></shape>
+                <b>还有一件事：分辨率没改</b></div>
+              <p>这台实例当前不是 720×1280。任务会点歪，跑之前建议回第 5 步切一下，或者从设置里再进一次向导。</p>
+            </div>
+
+            <p class="wiz-note">设备配置随时能从「设置 → 重新运行连接向导」再改。</p>
+            <div class="wiz-foot">
+              <span class="spacer"></span>
+              <el-button type="primary" @click="startUsing()">开始使用</el-button>
+            </div>
+          </template>
+
+          <template v-else>
+            <p class="lead">
+              把实例 {{ setup.selected }} 和两个可执行文件路径写进本机配置。写之前会再整体校验一次，
+              写失败会就地报原因，不用重头再来。
+            </p>
+            <div class="wiz-box">
+              <div class="wiz-row"><span class="k">配置落点</span><span class="v">{{ setup.configPath }}</span></div>
+              <div class="wiz-row"><span class="k">adb</span><span class="v" v-html="(setup.probe && setup.probe.adb) || '—<small>没探到</small>'"></span></div>
+              <div class="wiz-row"><span class="k">管理器</span><span class="v">{{ (setup.probe && setup.probe.manager) || '—' }}</span></div>
+              <div class="wiz-row"><span class="k">实例</span><span class="v">{{ setup.selected }}<small>{{ curInstance ? (curInstance.name || '（无名）') + ' · 端口 ' + curInstance.port : '' }}</small></span></div>
+            </div>
+            <p class="wiz-why" v-if="setup.saveError">{{ setup.saveError }}</p>
+            <div class="wiz-foot">
+              <el-button @click="goStep(5)">上一步</el-button>
+              <span class="spacer"></span>
+              <el-button type="primary" :loading="setup.saving" @click="saveSetup()">完成</el-button>
+            </div>
+          </template>
+        </template>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 跳过二次确认 -->
+  <div class="wiz-modal" v-if="setup.confirmSkip" role="dialog" aria-modal="true" aria-labelledby="wiz-skip-title">
+    <div class="wiz-modal-card">
+      <h4 id="wiz-skip-title">跳过连接向导？</h4>
+      <p>建议按向导把设备配完：跳过后没有可用设备，任务一律连不上。
+        真跳了就先留在主界面，以后从「设置 → 重新运行连接向导」再回来配。</p>
+      <div class="wiz-modal-foot">
+        <el-button @click="setup.confirmSkip = false">继续配</el-button>
+        <el-button type="primary" @click="confirmSkip()">确认跳过</el-button>
+      </div>
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <!-- 马蹄铁图标（自绘内联 SVG） -->
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none">
+        <path d="M4 15 C4 8 18 8 18 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M4 15 L3 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M18 15 L19 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M3 19 L6 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 19 L19 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <strong>Uma 助手</strong>
+      <span class="tag">赛马娘自动化控制台</span>
+    </div>
+    <span class="spacer"></span>
+    <div class="top-right">
+      <button class="top-setup" v-if="needsSetup" @click="enterSetup('pill')"
+              title="没配置设备，去连接向导">
+        <shape kind="warn" :size="12"></shape>未配置设备
+      </button>
+      <span class="live" :data-tone="live.tone">
+        <shape :kind="live.kind" :size="11"></shape>{{ live.text }}
+      </span>
+      <button class="theme-btn" @click="toggleTheme" :aria-pressed="theme === 'dark' ? 'true' : 'false'"
+              :title="theme === 'dark' ? '切到亮色' : '切到暗色'"
+              :aria-label="theme === 'dark' ? '切到亮色' : '切到暗色'">
+        <shape :kind="theme === 'dark' ? 'sun' : 'moon'" :size="15"></shape>
+      </button>
+      <el-button size="small" @click="refresh(true)">刷新</el-button>
+    </div>
+  </header>
+
+  <div class="banners" v-if="banners.length" aria-live="polite">
+    <div class="banner" v-for="b in banners" :key="b.key" :data-kind="b.kind">
+      <shape :kind="b.kind === 'error' ? 'failed' : 'review'" :size="15"></shape>
+      <div class="banner-body">
+        <b>{{ b.title }}</b>
+        <span>{{ b.detail }}</span>
+      </div>
+      <button class="banner-x" @click="dismiss(b.key)" aria-label="关闭这条">×</button>
+    </div>
+    <button class="banner-clear" @click="dismissAll">全部关闭</button>
+  </div>
+
+  <main class="cols" :data-view="nav">
+
+    <!-- 一：全局视图窄轨 -->
+    <nav class="rail" aria-label="全局视图">
+      <button v-for="n in views" :key="n.id" class="nav"
+              :aria-current="nav === n.id ? 'page' : null"
+              @click="go(n.id)">
+        <shape :kind="n.icon" :size="16"></shape>
+        <span>{{ n.label }}</span>
+      </button>
+      <p class="rail-foot">本地版<br>v1</p>
+    </nav>
+
+    <!-- 二：任务组 -->
+    <section class="groups" aria-label="任务组">
+      <div class="grp-head">
+        <b>任务</b>
+        <span>{{ state ? allRows.length : '—' }} 项</span>
+      </div>
+      <div class="grp-scroll" ref="grpEl" @scroll.passive="onScroll">
+        <div class="grp" v-for="g in groups" :key="g.id" :data-open="openGroups[g.id] ? '1' : '0'">
+          <button class="grp-btn" @click="toggleGroup(g.id)"
+                  :aria-expanded="openGroups[g.id] ? 'true' : 'false'">
+            <shape kind="caret" :size="12" class="caret"></shape>
+            <span class="gt">{{ g.title }}</span>
+            <span class="gn">{{ state ? groupRows(g).length : '—' }}</span>
+          </button>
+          <div class="grp-items" v-if="openGroups[g.id]">
+            <button v-for="row in groupRows(g)" :key="row.id" class="item"
+                    :data-status="statusOf(row)"
+                    :data-flag="row.blocked_reason ? 'hard' : (whyNot(row) ? 'soft' : 'none')"
+                    :data-selected="selected === row.id ? '1' : null"
+                    @click="openTask(row)">
+              <shape :kind="statusOf(row)" :size="12"></shape>
+              <span class="in">{{ row.label }}</span>
+              <shape class="flag" :kind="row.blocked_reason ? 'blocked' : 'off'" :size="11"></shape>
+            </button>
+            <p class="muted" v-if="!state" style="padding:2px 6px 6px">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三：单张页 -->
+    <aside class="right">
+
+      <!-- 总览 -->
+      <div class="page" v-if="nav === 'overview'">
+        <div class="page-title">
+          <h2>总览</h2>
+          <span>{{ state ? (sched.running ? '自动托管中' : '已暂停') : '—' }}</span>
+        </div>
+        <div class="page-body ov" ref="rightEl" @scroll.passive="onScroll">
+          <p class="page-lead">
+            按状态分三列：正在运行、排队中、定时等待。点击卡片可进入对应任务设置。
+            自动调度只控制全局托管，与单个任务的开关互不影响。
+          </p>
+
+          <div class="board">
+            <div class="col" data-col="running" tabindex="0" role="group"
+                 aria-label="运行中列表，可用上下方向键滚动">
+              <div class="col-head">
+                <shape kind="running" :size="12"></shape>
+                <h4>运行中</h4>
+                <span class="n">{{ state ? runningRows.length : '—' }}</span>
+              </div>
+              <button v-for="row in runningRows" :key="row.id" class="bcard"
+                      :data-status="statusOf(row)" @click="openTask(row)">
+                <b>{{ row.label }}</b>
+                <span v-if="sched.current">已跑 {{ dur(sched.current.elapsed) }} · 上限 {{ dur(sched.current.timeout) }}</span>
+                <span v-else>—</span>
+              </button>
+              <p class="blank" v-if="!state">—</p>
+              <p class="blank" v-else-if="!runningRows.length">眼下没有任务在跑。</p>
+            </div>
+
+            <div class="col" data-col="queue" tabindex="0" role="group"
+                 aria-label="排队中列表，可用上下方向键滚动">
+              <div class="col-head">
+                <shape kind="armed" :size="12"></shape>
+                <h4>排队中</h4>
+                <span class="n">{{ state ? sched.pending.length : '—' }}</span>
+              </div>
+              <button v-for="row in queueRows" :key="row.id" class="bcard"
+                      :data-status="statusOf(row)" @click="openTask(row)">
+                <b>{{ row.label }}</b>
+                <span>已过点 {{ dur(row.overdue) }} · {{ row.next_run || '—' }}</span>
+              </button>
+              <p class="blank" v-if="!state">—</p>
+              <p class="blank" v-else-if="!queueRows.length">暂无排队任务。</p>
+            </div>
+
+            <div class="col" data-col="waiting" tabindex="0" role="group"
+                 aria-label="定时等待列表，可用上下方向键滚动">
+              <div class="col-head">
+                <shape kind="off" :size="12"></shape>
+                <h4>定时等待</h4>
+                <span class="n">{{ state ? sched.waiting.length : '—' }}</span>
+              </div>
+              <button v-for="row in waitRows" :key="row.id" class="bcard"
+                      :data-status="statusOf(row)" @click="openTask(row)">
+                <b>{{ row.label }}</b>
+                <span>还有 {{ dur(row.in_seconds) }} · {{ row.next_run || '—' }}</span>
+              </button>
+              <p class="blank" v-if="!state">—</p>
+              <p class="blank" v-else-if="!waitRows.length">暂无定时任务。</p>
+            </div>
+          </div>
+
+          <div class="ov-lower">
+            <div class="ov-stack">
+
+              <div class="box">
+                <h4>自动调度</h4>
+                <div class="savebar">
+                  <el-button size="small" type="primary" :loading="busy.has('__sched')"
+                    @click="schedStart()">启动托管</el-button>
+                  <el-button size="small" :loading="busy.has('__sched')" @click="schedStop()">暂停托管</el-button>
+                  <span class="st" :data-status="schedGate.kind">
+                    <shape :kind="schedGate.kind" :size="12"></shape>{{ schedGate.text }}
+                  </span>
+                </div>
+                <dl class="kv">
+                  <dt>到点待执行</dt><dd>{{ num(state ? sched.pending.length : null) }}</dd>
+                  <dt>未来排期</dt><dd>{{ num(state ? sched.waiting.length : null) }}</dd>
+                  <dt>需人工核</dt><dd>{{ num(state ? reviews.length : null) }}</dd>
+                  <dt>任务总数</dt><dd>{{ num(state ? allRows.length : null) }}</dd>
+                  <dt>调度器闲/忙</dt><dd>{{ state ? (sched.idle ? '空闲' : '有活在跑') : '—' }}</dd>
+                  <dt>维护锁到</dt><dd>{{ sched.maintenance_until || '—' }}</dd>
+                </dl>
+              </div>
+
+              <div class="box" v-if="reviews.length">
+                <h4>需人工核落点</h4>
+                <ul class="queue">
+                  <li v-for="r in reviews" :key="r.key" data-tone="review">
+                    <shape kind="review" :size="13"></shape>
+                    <b>{{ r.label }}</b>
+                    <span>{{ r.reason }}</span>
+                    <el-button size="small" @click="openTaskById(r.taskId)">查看</el-button>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+
+            <div class="box">
+              <h4>资源 &amp; 环境</h4>
+              <dl class="kv">
+                <dt>TP 点数</dt><dd>{{ metrics.tp || '—' }}</dd>
+                <dt>RP 点数</dt><dd>{{ metrics.rp || '—' }}</dd>
+                <dt>TP 下次恢复</dt><dd>{{ metrics.tp_next_in == null ? '—' : dur(metrics.tp_next_in) }}</dd>
+                <dt>RP 下次恢复</dt><dd>{{ metrics.rp_next_in == null ? '—' : dur(metrics.rp_next_in) }}</dd>
+                <dt>账本未校准</dt><dd>{{ metrics.uncalibrated === undefined ? '—' : (metrics.uncalibrated ? '是' : '否') }}</dd>
+                <dt>引擎状态</dt><dd>{{ state ? state.status : '—' }}</dd>
+                <dt>游戏进程</dt><dd>{{ tri(state && state.game_alive) }}</dd>
+                <dt>引擎进程</dt><dd>{{ tri(state && state.engine_worker_alive) }}</dd>
+                <dt>画面尺寸</dt><dd>{{ state && state.screen ? state.screen.join(' × ') : '—' }}</dd>
+                <dt>服务启动于</dt><dd>{{ state ? state.server_started || '—' : '—' }}</dd>
+                <dt>最近错误</dt><dd>{{ state && state.last_error ? state.last_error : '—' }}</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 任务页 -->
+      <div class="page" v-else-if="nav === 'task'">
+        <template v-if="selectedRow">
+          <div class="head" :data-status="statusOf(selectedRow)">
+            <div class="head-top">
+              <shape class="big" :kind="statusOf(selectedRow)" :size="20"></shape>
+              <h2>{{ selectedRow.label }}</h2>
+              <span class="st" :data-status="statusOf(selectedRow)">
+                <shape :kind="statusOf(selectedRow)" :size="11"></shape>{{ statusText(selectedRow) }}
+              </span>
+              <el-switch size="small"
+                         :model-value="selectedRow.enabled"
+                         :loading="busy.has(selectedRow.id)"
+                         :aria-label="'开关 ' + selectedRow.label"
+                         @change="v => onToggle(selectedRow, v)"></el-switch>
+            </div>
+
+            <div class="head-meta">
+              <span>下次</span>
+              <b v-if="selectedRow.next_run">{{ whenText(selectedRow) }}</b>
+              <b v-else>{{ state ? '未排期' : '—' }}</b>
+              <span class="mono" v-if="selectedRow.next_run">· {{ selectedRow.next_run }}</span>
+            </div>
+
+            <p class="why" v-if="whyNot(selectedRow)" :data-hard="selectedRow.blocked_reason ? '1' : null">
+              <shape :kind="selectedRow.blocked_reason ? 'blocked' : 'off'" :size="12"></shape>
+              <span>{{ whyNot(selectedRow) }}</span>
+              <span class="src">{{ selectedRow.blocked_reason ? '系统限制' : '状态提示' }}</span>
+            </p>
+
+            <div class="head-act">
+              <el-button size="small" type="primary" :loading="busy.has(selectedRow.id)"
+                         @click="onRun(selectedRow)">立即运行</el-button>
+              <el-button size="small"
+                         :disabled="!selectedRow.next_run || busy.has(selectedRow.id)"
+                         @click="onCancel(selectedRow)">取消排期</el-button>
+              <span class="last" v-if="lastOf(selectedRow)">上次：{{ lastOf(selectedRow) }}</span>
+            </div>
+          </div>
+
+          <div class="page-body" ref="rightEl" @scroll.passive="onScroll">
+            <section class="sec" v-for="sec in paramSections(selectedRow)" :key="sec.title">
+              <h4>{{ sec.title }}<span class="sec-n"> · 改了立刻保存</span></h4>
+              <div class="fields">
+                <div class="frow" v-for="f in sec.fields" :key="f.label">
+                  <label>{{ f.label }}</label>
+                  <div class="ctl">
+                    <el-select v-if="f.type === 'select'" size="small" style="width:190px"
+                               :disabled="disabledFor(f.k)"
+                               :model-value="val(f.k)"
+                               @change="v => saveParam(f.k, v)">
+                      <el-option v-for="o in opts(f.opts)" :key="o.value" :label="o.label"
+                                 :value="o.value" :disabled="o.disabled"></el-option>
+                    </el-select>
+                    <el-input-number v-else-if="f.type === 'num'" size="small"
+                                     :min="f.min" :max="f.max" :model-value="numOf(f.k)"
+                                     :disabled="disabledFor(f.k)"
+                                     @change="v => saveParam(f.k, v)"></el-input-number>
+                    <el-switch v-else-if="f.type === 'switch'"
+                               :model-value="val(f.k) === true"
+                               :disabled="disabledFor(f.k)"
+                               @change="v => saveParam(f.k, v)"></el-switch>
+                    <el-input v-else size="small" style="width:190px"
+                              :model-value="val(f.k)"
+                              :disabled="disabledFor(f.k)"
+                              @change="v => saveParam(f.k, v)"></el-input>
+                    <span class="fhint" v-if="f.hint">{{ f.hint }}</span>
+              </div>
+                </div>
+                <p class="muted" v-if="!sec.fields.length">这一节没有可调参数。</p>
+              </div>
+            </section>
+
+            <section class="sec">
+              <h4>这个任务的档案</h4>
+              <dl class="kv tight">
+                <dt>任务 ID</dt><dd class="mono">{{ selectedRow.id }}</dd>
+                <dt>驱动类型</dt><dd>{{ kindText(selectedRow) }}</dd>
+                <dt>后端放行</dt><dd>{{ selectedRow.runnable ? '是' : '否' }}</dd>
+                <dt>可点脚本</dt>
+                <dd>
+                  <ul class="entries" v-if="selectedRow.entries && selectedRow.entries.length">
+                    <li v-for="e in selectedRow.entries" :key="e">{{ e }}</li>
+                  </ul>
+                  <span v-else>—</span>
+                </dd>
+                <dt>说明</dt><dd>{{ selectedRow.help || '—' }}</dd>
+                <template v-if="selectedRow.id === 'tour_check'">
+                  <dt>账本状态</dt><dd>{{ selectedRow.state || '—' }}</dd>
+                  <dt>实际结束</dt><dd>{{ selectedRow.next_check_at || '—' }}</dd>
+                  <dt>待核验</dt><dd>{{ selectedRow.due_for_review === undefined ? '—' : (selectedRow.due_for_review ? '是' : '否') }}</dd>
+                </template>
+                <template v-if="selectedRow.id === 'train'">
+                  <dt>今日已跑</dt><dd>{{ selectedRow.done_today }} / {{ selectedRow.quota }}</dd>
+                </template>
+                <template v-if="selectedRow.id === 'arena'">
+                  <dt>剩余场次</dt><dd>{{ selectedRow.arena_remaining }}</dd>
+                </template>
+              </dl>
+            </section>
+
+            <section class="sec" v-if="selectedRow.last_result">
+              <h4>上次运行结果（原始）</h4>
+              <pre class="raw">{{ pretty(selectedRow.last_result) }}</pre>
+            </section>
+          </div>
+        </template>
+        <div class="page-body" v-else>
+          <p class="blank">还没选任务：从第二列挑一个。</p>
+        </div>
+      </div>
+
+      <!-- 设置 -->
+      <div class="page" v-else-if="nav === 'settings'">
+        <div class="page-title"><h2>设置</h2></div>
+        <div class="page-body" ref="rightEl" @scroll.passive="onScroll">
+          <p class="page-lead">改动只记在草稿里，保存时只提交动过的字段；服务端会整体校验一次。</p>
+
+          <div class="box">
+            <h4>设备连接</h4>
+            <div class="frow">
+              <label>连接向导</label>
+              <div class="ctl">
+                <el-button size="small" @click="enterSetup('settings')">重新运行连接向导</el-button>
+                <span class="wiz-note">
+                  {{ setup.configured === false ? '当前还没配好设备。' : '换实例、换安装位置都从这里重配。' }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="box" v-if="settingsError">
+            <div class="saveerr">读取失败 —— {{ settingsError }}</div>
+            <div class="savebar"><el-button size="small" @click="loadSettings(true)">重试</el-button></div>
+          </div>
+
+          <template v-else-if="draft">
+            <section class="sec">
+              <h4>节奏</h4>
+              <div class="fields">
+                <div class="frow"><label>每日刷新小时</label>
+                  <div class="ctl"><el-input-number size="small" :min="0" :max="23" v-model="draft.refresh_hour"></el-input-number></div></div>
+                <div class="frow"><label>空闲省电</label>
+                  <div class="ctl"><el-select size="small" style="width:180px" v-model="draft.idle_power">
+                    <el-option label="保持运行" value="keep"></el-option>
+                    <el-option label="关闭游戏" value="quit_game"></el-option>
+                    <el-option label="关闭模拟器" value="quit_vm"></el-option>
+                  </el-select></div></div>
+                <div class="frow"><label>任务前先回主页</label>
+                  <div class="ctl"><el-switch v-model="draft.pre_goto_main"></el-switch></div></div>
+                <div class="frow"><label>TP 恢复（分/点）</label>
+                  <div class="ctl"><el-input-number size="small" :min="1" :max="600" v-model="draft.tp_recover_minutes"></el-input-number></div></div>
+                <div class="frow"><label>RP 恢复（分/场）</label>
+                  <div class="ctl"><el-input-number size="small" :min="1" :max="600" v-model="draft.rp_recover_minutes"></el-input-number></div></div>
+              </div>
+            </section>
+
+            <section class="sec">
+              <h4>点数补充</h4>
+              <div class="fields">
+                <div class="frow"><label>补充方式</label>
+                  <div class="ctl"><el-select size="small" style="width:180px" v-model="draft.refill_mode">
+                    <el-option label="等自然恢复" value="wait"></el-option>
+                    <el-option label="使用道具" value="item"></el-option>
+                    <el-option label="使用宝石" value="gem"></el-option>
+                  </el-select></div></div>
+                <div class="frow"><label>单次补充点数</label>
+                  <div class="ctl"><el-input-number size="small" :min="1" :max="20" v-model="draft.refill_points"></el-input-number></div></div>
+                <div class="frow"><label>允许宝石兜底</label>
+                  <div class="ctl"><el-switch v-model="draft.refill_allow_gem"></el-switch></div></div>
+              </div>
+            </section>
+
+            <section class="sec">
+              <h4>推送通知</h4>
+              <div class="fields">
+                <div class="frow"><label>通知总开关</label>
+                  <div class="ctl"><el-switch v-model="draft.notify.enabled"></el-switch></div></div>
+                <div class="frow"><label>失败时推送</label>
+                  <div class="ctl"><el-switch v-model="draft.notify.on_failure"></el-switch></div></div>
+                <div class="frow"><label>成功时推送</label>
+                  <div class="ctl"><el-switch v-model="draft.notify.on_success"></el-switch></div></div>
+                <div class="frow"><label>每日汇总</label>
+                  <div class="ctl"><el-switch v-model="draft.notify.on_daily"></el-switch></div></div>
+                <div class="frow"><label>汇总时刻</label>
+                  <div class="ctl"><el-input size="small" style="width:120px" v-model="draft.notify.daily_time"></el-input></div></div>
+                <div class="frow"><label>Webhook 地址</label>
+                  <div class="ctl"><el-input size="small" style="width:100%" v-model="draft.notify.webhook_url"
+                                             placeholder="http(s)://…"></el-input></div></div>
+              </div>
+            </section>
+
+            <div class="box">
+              <div class="savebar">
+                <el-button size="small" type="primary" :loading="saving" @click="saveSettings()">保存改动</el-button>
+                <el-button size="small" :disabled="saving" @click="loadSettings(true)">丢弃并重读</el-button>
+                <span class="saved" v-if="savedAt">✓ 已保存 {{ savedAt }}</span>
+              </div>
+              <div class="saveerr" v-if="saveError">保存失败 —— {{ saveError }}</div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- 日志 -->
+      <div class="page" v-else-if="nav === 'log'">
+        <div class="page-title"><h2>日志</h2></div>
+        <div class="page-body" ref="rightEl" @scroll.passive="onScroll">
+          <div class="logbar">
+            <span class="st" :data-status="logConn === 'ok' ? 'armed' : 'failed'">
+              <shape :kind="logConn === 'ok' ? 'armed' : 'failed'" :size="12"></shape>
+              {{ logConn === 'ok' ? 'SSE 已连接' : 'SSE 已断开' }}
+            </span>
+            <el-button size="small" @click="logFollow = !logFollow">
+              {{ logFollow ? '暂停跟随' : '恢复跟随' }}
+            </el-button>
+            <el-button size="small" @click="logs = []">清空屏上</el-button>
+          </div>
+          <div class="box">
+            <div class="logs" ref="logsEl">
+              <div v-for="(l, i) in logs" :key="i" :data-lvl="l.level">
+                <time>{{ l.ts }}</time><span class="t">{{ l.text }}</span>
+              </div>
+              <p class="muted" v-if="!logs.length" style="margin:0">屏上还没有条目。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+</div>
+
+<script src="vendor/vue.global.prod.js"></script>
+<script src="vendor/index.full.min.js"></script>
+<script>
+'use strict';
+const { createApp } = Vue;
+
+/* 状态形状与图标：内联 SVG，颜色全用 currentColor */
+const SHAPES = {
+  running: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="28 10" stroke-linecap="round"/>',
+  review:  '<path d="M8 1.5 14.5 8 8 14.5 1.5 8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  blocked: '<rect x="2.2" y="2.2" width="11.6" height="11.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.4 12.6 12.6 3.4" stroke="currentColor" stroke-width="2"/>',
+  failed:  '<path d="M8 2 14.6 13.6H1.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6.3v3.5" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="11.9" r=".95" fill="currentColor"/>',
+  done:    '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 8.3 7.2 10.5 11 6.6" fill="none" stroke="currentColor" stroke-width="2"/>',
+  armed:   '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2" fill="currentColor"/>',
+  off:     '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.6 2.6"/>',
+  /* 视图与装饰图标 */
+  grid:    '<rect x="2" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="9" y="2" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="2" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="9" y="9" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  sliders: '<path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10.5" cy="11" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  /* 向导：勾 / 叉 / 警示 */
+  check:   '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 8.3 7.1 10.4 11 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  cross:   '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.8 5.8 10.2 10.2M10.2 5.8 5.8 10.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  warn:    '<path d="M8 1.8 15 13.8H1Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 6v3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/>',
+  lines:   '<path d="M2 4h12M2 8h12M2 12h7" stroke="currentColor" stroke-width="1.7"/>',
+  caret:   '<path d="M6 3.6 10.4 8 6 12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  moon:    '<path d="M13 9.6A5.4 5.4 0 0 1 6.4 3a5.6 5.6 0 1 0 6.6 6.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
+  sun:     '<circle cx="8" cy="8" r="3.1" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4v1.5M8 13.1v1.5M1.4 8h1.5M13.1 8h1.5M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M12.7 3.3l-1.1 1.1M4.4 11.6l-1.1 1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+};
+
+/* 本地记忆 */
+const LOC_KEY = 'skeleton.loc.v1';
+const THEME_KEY = 'skeleton.theme.v1';
+/* 跳过向导的标记：只有「配好」或「从设置进来配成功」才清掉 */
+const SETUP_SKIP_KEY = 'skeleton.setupSkipped.v1';
+const POLL_MS = 2000;
+const LOG_MAX = 400;
+const API_TIMEOUT_MS = 8000;
+/* 向导的试连/体检会真起 adb 与 power 子进程，比普通接口慢得多，单给一份预算 */
+const SETUP_TIMEOUT_MS = 180000;
+/* 分辨率：要求竖屏 720×1280；MuMu 侧对应的 resolution_mode 值 */
+const WANT_W = 720;
+const WANT_H = 1280;
+const RESOLUTION_MODE = 'phone.3';
+
+/* 全局视图（左窄轨只有这三项）*/
+const VIEWS = [
+  { id: 'overview', label: '总览', icon: 'grid' },
+  { id: 'settings', label: '设置', icon: 'sliders' },
+  { id: 'log',      label: '日志', icon: 'lines' }
+];
+
+/* 任务组：按资源与风险分，允许跨组重叠，不做去重 */
+const GROUPS = [
+  { id: 'cost',  title: '消耗资源', ids: ['train', 'arena', 'daily_race', 'daily_legend', 'monthly_shop'] },
+  { id: 'free',  title: '不消耗',   ids: ['daily_reward', 'goto_main', 'story', 'nationwide_tour'] },
+  { id: 'watch', title: '只看不跑', ids: ['daily_report', 'tour_check'] }
+];
+
+/* 每个任务的参数分区（字段路径用数组，保存时拼成嵌套 patch）*/
+const PARAM_SPEC = {
+  train: [
+    { title: '运行方式', fields: [
+      { k: ['train_script'], label: '育成剧本', type: 'select', opts: 'train_scripts' },
+      { k: ['train_mode'],   label: '次数策略', type: 'select', opts: 'train_modes' }
+    ] },
+    { title: '节奏与结算', fields: [
+      { k: ['train_count'],   label: '每日次数上限', type: 'num', min: 1, max: 20 },
+      { k: ['settle_delay'],  label: '结算等待（分）', type: 'num', min: 1, max: 240, hint: '开始育成后等待多久再去结算' },
+      { k: ['pre_goto_main'], label: '任务前先回主页', type: 'switch' }
+    ] }
+  ],
+  arena: [
+    { title: '对战策略', fields: [
+      { k: ['arena_mode'],      label: '打法', type: 'select', opts: 'arena_modes' },
+      { k: ['arena_count'],     label: '固定场次', type: 'num', min: 1, max: 5 },
+      { k: ['arena_resume_rp'], label: '回打到几点 RP', type: 'num', min: 0, max: 5, hint: '仅在「打空 RP」模式下生效' },
+      { k: ['arena_opponent'],  label: '对手顺位', type: 'num', min: 1, max: 3 }
+    ] }
+  ],
+  daily_race: [
+    { title: '赛事与难度', fields: [
+      { k: ['daily_race', 'race'], label: '赛道', type: 'select', opts: 'race_opts' },
+      { k: ['daily_race', 'difficulty'], label: '赛事难度', type: 'text', hint: '将与游戏内实际目录核对' }
+    ] },
+    { title: '参赛角色', fields: [
+      { k: ['daily_race', 'character_mode'], label: '角色模式', type: 'select', opts: 'character_modes' },
+      { k: ['daily_race', 'character_name'], label: '角色名', type: 'text', hint: '选择指定模式时填写' }
+    ] },
+    { title: '开关', fields: [
+      { k: ['daily_race', 'enabled'], label: '启用此项', type: 'switch' }
+    ] }
+  ],
+  daily_legend: [
+    { title: '对手', fields: [
+      { k: ['daily_legend', 'mode'], label: '对手模式', type: 'select', opts: 'legend_modes' },
+      { k: ['daily_legend', 'name'], label: '对手名', type: 'text', hint: '选择指定模式时填写' }
+    ] },
+    { title: '参赛角色', fields: [
+      { k: ['daily_legend', 'character_mode'], label: '角色模式', type: 'select', opts: 'character_modes' },
+      { k: ['daily_legend', 'character_name'], label: '角色名', type: 'text' }
+    ] },
+    { title: '开关', fields: [
+      { k: ['daily_legend', 'enabled'], label: '启用此项', type: 'switch' }
+    ] }
+  ],
+  monthly_shop: [
+    { title: '启用商店', fields: [
+      { k: ['monthly_shop', 'shops', 'friend', 'enabled'],  label: '好友点店', type: 'switch' },
+      { k: ['monthly_shop', 'shops', 'trainer', 'enabled'], label: '训练员店', type: 'switch' },
+      { k: ['monthly_shop', 'shops', 'clover', 'enabled'],  label: '四叶草店', type: 'switch' },
+      { k: ['monthly_shop', 'shops', 'rainbow', 'enabled'], label: '彩虹店',   type: 'switch' },
+      { k: ['monthly_shop', 'shops', 'gold', 'enabled'],    label: '金币店',   type: 'switch' },
+      { k: ['monthly_shop', 'shops', 'silver', 'enabled'],  label: '银币店',   type: 'switch' }
+    ] },
+    { title: '开关', fields: [
+      { k: ['monthly_shop', 'enabled'], label: '启用此项', type: 'switch' }
+    ] }
+  ],
+  nationwide_tour: [
+    { title: '场地', fields: [
+      { k: ['nationwide_tour', 'venue_mode'],  label: '场地选择', type: 'select', opts: 'venue_modes' },
+      { k: ['nationwide_tour', 'venue_names'], label: '指定场地', type: 'text', hint: '选择指定模式时填写' }
+    ] },
+    { title: '队伍与并发', fields: [
+      { k: ['nationwide_tour', 'character_mode'], label: '角色选择', type: 'select', opts: 'tour_char_modes' },
+      { k: ['nationwide_tour', 'concurrency'],    label: '同时上场人数', type: 'num', min: 1, max: 3 }
+    ] },
+    { title: '开关', fields: [
+      { k: ['nationwide_tour', 'enabled'], label: '启用此项', type: 'switch' }
+    ] }
+  ],
+  story: [
+    { title: '范围', fields: [
+      { k: ['story', 'main'],         label: '主线', type: 'switch' },
+      { k: ['story', 'character'],    label: '角色剧情', type: 'switch' },
+      { k: ['story', 'unlock_queue'], label: '待解锁队列', type: 'switch' }
+    ] },
+    { title: '开关', fields: [
+      { k: ['story', 'enabled'], label: '启用此项', type: 'switch' }
+    ] }
+  ],
+  daily_report: [
+    { title: '推送', fields: [
+      { k: ['notify', 'on_daily'],   label: '每日汇总推送', type: 'switch' },
+      { k: ['notify', 'daily_time'], label: '汇总时刻', type: 'text', hint: '格式 HH:MM（24 小时制）' }
+    ] }
+  ],
+  daily_reward: [
+    { title: '参数', fields: [] }
+  ],
+  goto_main: [
+    { title: '参数', fields: [] }
+  ],
+  tour_check: [
+    { title: '参数', fields: [] }
+  ]
+};
+
+const OPTION_SETS = {
+  arena_modes: [
+    { value: 'count', label: '固定场次' },
+    { value: 'drain', label: '打空 RP' },
+    { value: 'daily', label: '每日一次' }
+  ],
+  race_opts: [
+    { value: 'moonlight', label: '月光' },
+    { value: 'jupiter', label: '木星' }
+  ],
+  character_modes: [
+    { value: '', label: '未指定' },
+    { value: 'new', label: '新角色' },
+    { value: 'name', label: '指定名字' },
+    { value: 'sequence', label: '按顺序' }
+  ],
+  legend_modes: [
+    { value: '', label: '未指定' },
+    { value: 'sequence', label: '按顺序' },
+    { value: 'name', label: '指定对手' },
+    { value: 'new', label: '新对手' }
+  ],
+  venue_modes: [
+    { value: '', label: '未指定' },
+    { value: 'specified', label: '指定场地' },
+    { value: 'sequential', label: '按顺序' }
+  ],
+  tour_char_modes: [
+    { value: '', label: '未指定' },
+    { value: 'lowest_affinity', label: '亲和最低' },
+    { value: 'game_random', label: '游戏随机' }
+  ]
+};
+
+/* 设置页字段路径（保存时差分，只提交改过的键）*/
+const SETTING_PATHS = [
+  'refresh_hour', 'idle_power', 'pre_goto_main', 'tp_recover_minutes', 'rp_recover_minutes',
+  'refill_mode', 'refill_points', 'refill_allow_gem',
+  'notify.enabled', 'notify.on_failure', 'notify.on_success', 'notify.on_daily',
+  'notify.daily_time', 'notify.webhook_url'
+];
+
+/* 结果归类 */
+const FAIL_STATES = ['failed', 'error', 'engine_rejected', 'placeholder_failed', 'submit_failed', 'not_found'];
+const DONE_STATES = ['completed', 'no_pending'];
+
+function readAt(obj, path) {
+  return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+}
+function writeAt(obj, path, value) {
+  const keys = path.split('.');
+  const last = keys.pop();
+  let cur = obj;
+  for (const k of keys) {
+    if (cur[k] === undefined) cur[k] = {};
+    if (typeof cur[k] !== 'object' || cur[k] === null || Array.isArray(cur[k])) {
+      throw new Error(`设置路径 ${path} 的中间层 ${k} 不是对象`);
+    }
+    cur = cur[k];
+  }
+  cur[last] = value;
+}
+
+class ContractError extends Error {
+  constructor(field, actual, expected) {
+    super(`字段 ${field} 实际是 ${actual}，期望 ${expected}`);
+    this.name = 'ContractError';
+  }
+}
+function typeName(v) {
+  if (v === null) return 'null';
+  if (Array.isArray(v)) return 'array';
+  return typeof v;
+}
+function need(cond, field, actual, expected) {
+  if (!cond) throw new ContractError(field, actual, expected);
+}
+
+function checkState(d) {
+  need(d !== null && typeof d === 'object' && !Array.isArray(d), '响应根', typeName(d), '对象');
+  need(typeof d.status === 'string', 'status', typeName(d.status), '字符串');
+  need(d.sched !== null && typeof d.sched === 'object' && !Array.isArray(d.sched),
+       'sched', typeName(d.sched), '对象');
+  const s = d.sched;
+  for (const k of ['pending', 'waiting', 'tasks', 'features']) {
+    need(Array.isArray(s[k]), 'sched.' + k, typeName(s[k]), '数组');
+  }
+  need(typeof s.running === 'boolean', 'sched.running', JSON.stringify(s.running), '布尔');
+  need(s.settings !== null && typeof s.settings === 'object' && !Array.isArray(s.settings),
+       'sched.settings', typeName(s.settings), '对象');
+  need(d.current === null || d.current === undefined || typeof d.current === 'string'
+       || typeof d.current === 'object',
+       'current', typeName(d.current), 'null、入口名或对象');
+  need(s.current === null || s.current === undefined
+       || (typeof s.current === 'object' && typeof s.current.id === 'string'),
+       'sched.current', typeName(s.current), 'null 或带 id 的对象');
+  need(d.metrics !== null && typeof d.metrics === 'object' && !Array.isArray(d.metrics),
+       'metrics', typeName(d.metrics), '对象');
+  s.tasks.forEach((t, i) => {
+    need(typeof t.id === 'string' && t.id !== '', `sched.tasks[${i}].id`, JSON.stringify(t.id), '非空字符串');
+    need(typeof t.label === 'string', `sched.tasks[${i}].label`, typeName(t.label), '字符串');
+    need(typeof t.enabled === 'boolean', `sched.tasks[${i}].enabled`, typeName(t.enabled), '布尔');
+    need(typeof t.runnable === 'boolean', `sched.tasks[${i}].runnable`, typeName(t.runnable), '布尔');
+    need(t.next_run === null || typeof t.next_run === 'string',
+         `sched.tasks[${i}].next_run`, typeName(t.next_run), '字符串或 null');
+    need(t.blocked_reason === null || t.blocked_reason === undefined || typeof t.blocked_reason === 'string',
+         `sched.tasks[${i}].blocked_reason`, typeName(t.blocked_reason), '字符串、null 或省略');
+  });
+  return d;
+}
+function checkSettings(d) {
+  need(d !== null && typeof d === 'object' && !Array.isArray(d), '响应根', typeName(d), '对象');
+  need(d.ok === true, 'ok', String(d.ok), 'true');
+  need(d.settings !== null && typeof d.settings === 'object' && !Array.isArray(d.settings),
+       'settings', typeName(d.settings), '对象');
+  need(d.settings.notify !== null && typeof d.settings.notify === 'object',
+       'settings.notify', typeName(d.settings.notify), '对象');
+  return d.settings;
+}
+
+const apiInFlight = new Set();
+
+async function api(path, body) {
+  const key = path + ' ' + (body === undefined ? 'GET' : JSON.stringify(body));
+  if (apiInFlight.has(key)) throw new Error(`同一个请求还在路上，已忽略重复提交：${key}`);
+  apiInFlight.add(key);
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), API_TIMEOUT_MS);
+  try {
+    const opt = body === undefined
+      ? { method: 'GET', headers: { Accept: 'application/json' }, signal: ctl.signal }
+      : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal };
+    let res;
+    try {
+      res = await fetch(path, opt);
+    } catch (e) {
+      if (e.name === 'AbortError') throw new Error(`${path} 超时：${API_TIMEOUT_MS} ms 无响应，已中断`);
+      throw e;
+    }
+    const text = await res.text();
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch (e) {
+      throw new ContractError(res.status + ' 的正文', JSON.stringify(text.slice(0, 120)), 'JSON 对象');
+    }
+    if (!res.ok) {
+      const why = data && (data.error || data.detail) ? String(data.error || data.detail) : `HTTP ${res.status}`;
+      throw new Error(why);
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+    apiInFlight.delete(key);
+  }
+}
+
+/* 向导专用的 POST：这里不靠抛异常，要留住 HTTP 状态与正文（verify 用 stage 分级、切换用 404 探接口）。
+   api() 会把非 2xx 折成异常并丢掉 body，正好不适合这几种「可预期失败」。 */
+async function setupPost(path, body) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), SETUP_TIMEOUT_MS);
+  try {
+    const res = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body),
+      signal: ctl.signal
+    });
+    const text = await res.text();
+    let data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+    return { status: res.status, ok: res.ok, data };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const fmtDur = (sec) => {  if (sec == null || Number.isNaN(Number(sec))) return '—';
+  const s = Math.max(0, Math.round(Number(sec)));
+  if (s >= 86400) return Math.floor(s / 86400) + ' 天';
+  if (s >= 3600) return Math.floor(s / 3600) + ' 时 ' + Math.floor((s % 3600) / 60) + ' 分';
+  if (s >= 60) return Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
+  return s + ' 秒';
+};
+
+createApp({
+  data() {
+    return {
+      views: VIEWS,
+      groups: GROUPS,
+      openGroups: { cost: true, free: false, watch: false },
+      nav: 'overview',
+      theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+      manualTheme: false,
+      state: null,
+      selected: null,
+      failStreak: 0,
+      lastOk: '',
+      banners: [],
+      busy: new Set(),
+      dismissed: new Set(),
+      tickAt: Date.now(),
+      metrics: {},
+      settingsError: '',
+      settingsLoaded: false,
+      draft: null,
+      baseline: null,
+      saving: false,
+      saveError: '',
+      savedAt: '',
+      logs: [],
+      logConn: 'down',
+      logFollow: true,
+      es: null,
+      timer: null,
+      clock: null,
+      scrollMemo: {},
+      pendingScroll: null,
+      firstPaint: true,
+      polling: false,
+      /* 首次启动向导：active 为真时整页接管 */
+      setup: {
+        active: false,
+        step: 1,
+        stateLoaded: false,
+        configured: null,
+        configPath: '',
+        skipped: false,
+        from: '',
+        probing: false,
+        probe: null,
+        probeError: '',
+        selected: null,
+        verifying: false,
+        verify: null,
+        verifyError: '',
+        checking: false,
+        check: null,
+        checkError: '',
+        switching: false,
+        switched: false,
+        switchVia: '',
+        switchError: '',
+        copied: false,
+        keptMismatch: false,
+        saving: false,
+        saveError: '',
+        saved: false,
+        savedPath: '',
+        savedIndex: null,
+        confirmSkip: false
+      }
+    };
+  },
+
+  computed: {
+    sched() {
+      if (!this.state) {
+        return { running: false, current: null, pending: [], waiting: [],
+                 tasks: [], features: [], idle: true, maintenance_until: null };
+      }
+      return this.state.sched;
+    },
+    allRows() { return this.sched.tasks; },
+    rowsById() {
+      const map = {};
+      for (const r of this.allRows) map[r.id] = r;
+      return map;
+    },
+    runningRows() {
+      const cur = this.sched.current;
+      if (!cur) return [];
+      const row = this.rowsById[cur.id];
+      return [row || { id: cur.id, label: cur.label || cur.id, entries: cur.entries || [] }];
+    },
+    queueRows() { return this.rowsFor(this.sched.pending); },
+    waitRows() { return this.rowsFor(this.sched.waiting); },
+    selectedRow() { return this.selected ? (this.rowsById[this.selected] || null) : null; },
+    schedGate() {
+      if (!this.state) return { kind: 'off', text: '—' };
+      return this.sched.running ? { kind: 'running', text: '自动托管中' } : { kind: 'off', text: '已暂停' };
+    },
+    live() {
+      if (!this.state) return { tone: 'bad', kind: 'failed', text: '未连接' };
+      if (this.failStreak > 0) return { tone: 'bad', kind: 'failed', text: `连接异常（已重试 ${this.failStreak} 次）` };
+      return { tone: 'ok', kind: 'armed', text: `正常 · ${this.lastOk}` };
+    },
+    reviews() {
+      const out = [];
+      const seen = new Set();
+      const add = (key, label, reason, taskId) => {
+        if (seen.has(key)) return;
+        seen.add(key);
+        out.push({ key, label, reason, taskId });
+      };
+      for (const r of this.allRows) {
+        const lr = r.last_result;
+        const reviewDone = lr && lr.status === 'needs_review';
+        if (reviewDone) {
+          add('task:' + r.id, r.label, lr.reason || '需要手动确认', r.id);
+          continue;
+        }
+        if (this.inflightOf(r) && !reviewDone) {
+          add('inflight:' + r.id, r.label, '正在等待结算', r.id);
+        }
+      }
+      return out;
+    },
+
+    /* ---- 向导 ---- */
+    /* 顶栏常驻提示：后端说没配、且没在向导里 */
+    needsSetup() {
+      return this.setup.stateLoaded && this.setup.configured === false && !this.setup.active;
+    },
+    wizInstances() {
+      const rows = this.setup.probe ? this.setup.probe.instances : [];
+      /* 名称像目标实例的排前面，但不自动选中：多台在跑时人选 */
+      const hit = (it) => (it.name || '').indexOf('赛马娘') >= 0;
+      return rows.map((it) => ({ ...it, recommended: hit(it) }));
+    },
+    curInstance() {
+      return this.wizInstances.find((it) => it.index === this.setup.selected) || null;
+    },
+    probeReady() {
+      const p = this.setup.probe;
+      return !!(p && p.root && p.adb_ok && p.manager_ok && p.instances.length);
+    },
+    /* 缺哪几项：下一步按钮旁边直接说，不让人猜 */
+    probeMissing() {
+      const p = this.setup.probe;
+      if (!p) return '尚未检测';
+      const out = [];
+      if (!p.root) out.push('模拟器目录');
+      if (!p.adb_ok) out.push('连接组件');
+      if (!p.manager_ok) out.push('多开管理器');
+      if (!p.instances.length) out.push('模拟器');
+      return out.join('、') || '—';
+    },
+    resolutionOk() {
+      const r = this.setup.check && this.setup.check.resolution;
+      if (!r || r.width == null || r.height == null) return false;
+      if (r.width !== WANT_W || r.height !== WANT_H) return false;
+      return !r.override || r.override === WANT_W + 'x' + WANT_H;
+    },
+    /* 只有真读到分辨率才谈不匹配；没连上时另走 notes */
+    checkMismatch() {
+      const r = this.setup.check && this.setup.check.resolution;
+      if (!r || r.width == null || r.height == null) return false;
+      return !this.resolutionOk;
+    },
+    switchCommands() {
+      const m = (this.setup.probe && this.setup.probe.manager) || 'MuMuManager.exe';
+      const i = this.setup.selected;
+      return ['"' + m + '" setting --vmindex ' + i + ' --key resolution_mode --value ' + RESOLUTION_MODE,
+              '"' + m + '" control --vmindex ' + i + ' restart'].join('\n');
+    }
+  },
+
+  watch: {
+    reviews(list) {
+      for (const r of list) {
+        if (this.dismissed.has(r.key)) continue;
+        if (this.banners.some((b) => b.key === r.key)) continue;
+        this.banners.push({ key: r.key, kind: 'review', title: `${r.label}：待确认`, detail: r.reason });
+      }
+    },
+    nav() { this.persist(); },
+    state() { this.syncFailBanners(); }
+  },
+
+  methods: {
+    /* ---- 小工具 ---- */
+    num(v) { return v == null ? '—' : v; },
+    tri(v) { return v === true ? '是' : v === false ? '否' : '—'; },
+    dur(sec) { return fmtDur(sec); },
+    pretty(o) { return JSON.stringify(o, null, 2); },
+    kindText(row) {
+      if (row.id === 'daily_report' || row.id === 'tour_check') return '系统任务';
+      return row.kind === 'feature' ? '扩展功能' : '基础任务';
+    },
+    val(path) {
+      if (!this.state) return '';
+      const bag = this.state.sched.settings || {};
+      const v = path.reduce((o, k) => (o == null ? undefined : o[k]), bag);
+      return v === undefined || v === null ? '' : v;
+    },
+    numOf(path) { const v = this.val(path); return typeof v === 'number' ? v : null; },
+    opts(name) {
+      if (name === 'train_modes') return this.sched.train_modes || [];
+      if (name === 'train_scripts') return this.sched.train_scripts || [];
+      return OPTION_SETS[name] || [];
+    },
+    /* 后端只在特定模式下才认的字段，其他模式置灰，省掉一次 400 */
+    disabledFor(path) {
+      const p = path.join('.');
+      const rules = {
+        'daily_race.character_name':      () => this.val(['daily_race', 'character_mode']) !== 'name',
+        'daily_legend.name':              () => this.val(['daily_legend', 'mode']) !== 'name',
+        'daily_legend.character_name':    () => this.val(['daily_legend', 'character_mode']) !== 'name',
+        'nationwide_tour.venue_names':    () => this.val(['nationwide_tour', 'venue_mode']) !== 'specified',
+        'arena_count':                    () => this.val(['arena_mode']) !== 'count',
+        'arena_resume_rp':                () => this.val(['arena_mode']) !== 'drain'
+      };
+      return rules[p] ? rules[p]() : false;
+    },
+    paramSections(row) { return PARAM_SPEC[row.id] || [{ title: '参数', fields: [] }]; },
+    rowsFor(list) {
+      return (list || []).map((r) => this.rowsById[r.id] || r);
+    },
+    lastOf(row) {
+      const lr = row.last_result;
+      if (!lr) return '';
+      const st = lr.status || (lr.ok === true ? 'completed' : '失败');
+      const map = {
+        needs_review: '待确认', completed: '已完成', no_pending: '无需处理',
+        prepared_awaiting_explicit_submit: '已就绪待执行', placeholder_failed: '暂未开放',
+        engine_rejected: '执行受限', selected: '已选择', not_found: '未找到'
+      };
+      return (map[st] || st) + ' · ' + (lr.at || '时间未知');
+    },
+    isFail(row) {
+      const lr = row.last_result;
+      if (!lr) return false;
+      return lr.ok === false || FAIL_STATES.includes(lr.status);
+    },
+    isDone(row) {
+      const lr = row.last_result;
+      if (!lr) return false;
+      return lr.ok === true || DONE_STATES.includes(lr.status);
+    },
+    /* 状态判定：运行中 > 需核 > 失败 > 阻塞 > 完成 > 待命 > 关闭 */
+    statusOf(row) {
+      if (this.runningNow(row)) return 'running';
+      const lr = row.last_result;
+      if (lr && lr.status === 'needs_review') return 'review';
+      if (this.isFail(row)) return 'failed';
+      if (row.blocked_reason) return 'blocked';
+      if (this.isDone(row) && !row.next_run) return 'done';
+      if (row.enabled) return 'armed';
+      return 'off';
+    },
+    statusText(row) {
+      return {
+        running: '运行中', review: '待确认', blocked: '无法运行',
+        failed: '失败', done: '已完成', armed: '待命', off: '已关闭'
+      }[this.statusOf(row)];
+    },
+    whyNot(row) {
+      if (row.blocked_reason) return row.blocked_reason;
+      if (!row.enabled) return '当前未开启：打开右上角开关后即可加入自动调度。';
+      if (!row.next_run) return '已开启但暂无排期，可点击「立即运行」。';
+      return null;
+    },
+    runningNow(row) {
+      const sc = this.sched.current;
+      if (sc && sc.id === row.id) return true;
+      const cur = this.state ? this.state.current : null;
+      if (typeof cur !== 'string' || cur === '') return false;
+      return (row.entries || []).includes(cur);
+    },
+    inflightOf(row) {
+      const lr = row.last_result;
+      return Boolean(row.settle_due) || row.phase === 'settle'
+          || this.runningNow(row) || Boolean(lr && lr.status === 'needs_review');
+    },
+    whenText(row) {
+      const at = Date.parse(String(row.next_run).replace(' ', 'T'));
+      if (Number.isNaN(at)) return String(row.next_run);
+      const diff = (at - this.tickAt) / 1000;
+      return diff >= 0 ? '还有 ' + fmtDur(diff) : '已过点 ' + fmtDur(-diff);
+    },
+    groupRows(g) {
+      if (!this.state) return [];
+      return g.ids.map((id) => this.rowsById[id]).filter(Boolean);
+    },
+
+    /* ---- 动线 ---- */
+    go(id) {
+      if (this.nav === 'task' || this.views.some((v) => v.id === id)) this.nav = id;
+      if (id === 'overview') this.scrollMemo.right = 0;
+      if (id === 'settings') this.loadSettings(false);
+      this.persist();
+    },
+    openTask(row) {
+      if (!row || !row.id) return;
+      this.selected = row.id;
+      this.nav = 'task';
+      this.scrollMemo.selected = row.id;
+      this.persist();
+    },
+    openTaskById(id) {
+      const row = this.rowsById[id];
+      if (row) this.openTask(row);
+    },
+    toggleGroup(id) {
+      this.openGroups[id] = !this.openGroups[id];
+      this.persist();
+    },
+
+    /* ---- 主题 ---- */
+    applyTheme(mode) {
+      this.theme = mode;
+      document.documentElement.setAttribute('data-theme', mode);
+    },
+    toggleTheme() {
+      const next = this.theme === 'dark' ? 'light' : 'dark';
+      this.manualTheme = true;
+      this.applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {
+        this.banner('ls-theme', 'review', '主题偏好保存失败', String(e.message || e));
+      }
+    },
+    followSystemTheme() {
+      if (this.manualTheme) return;
+      const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      this.applyTheme(dark ? 'dark' : 'light');
+    },
+
+    /* ---- 横幅 ---- */
+    dismiss(key) {
+      this.banners = this.banners.filter((b) => b.key !== key);
+      this.dismissed.add(key);
+    },
+    dismissAll() {
+      for (const b of this.banners) this.dismissed.add(b.key);
+      this.banners = [];
+    },
+    banner(key, kind, title, detail) {
+      const hit = this.banners.find((b) => b.key === key);
+      if (hit) { hit.title = title; hit.detail = detail; return; }
+      this.dismissed.delete(key);
+      this.banners.push({ key, kind, title, detail });
+    },
+    /* 失败横幅：常显，只在用户点掉或后端改判成功后离场 */
+    syncFailBanners() {
+      const live = new Set();
+      for (const r of this.allRows) if (this.isFail(r)) live.add('fail:' + r.id);
+      const drop = this.banners.filter((b) => b.key.indexOf('fail:') === 0 && !live.has(b.key));
+      if (drop.length) this.banners = this.banners.filter((b) => drop.indexOf(b) === -1);
+      for (const key of live) {
+        if (this.banners.some((b) => b.key === key) || this.dismissed.has(key)) continue;
+        const id = key.slice(5);
+        const row = this.rowsById[id];
+        const lr = row && row.last_result;
+        this.banners.push({
+          key, kind: 'error',
+          title: `「${row ? row.label : id}」上次运行失败`,
+          detail: [lr && lr.reason, lr && lr.at ? '时间 ' + lr.at : '', '详情请查看日志页。']
+            .filter(Boolean).join('；')
+        });
+      }
+    },
+
+    /* ---- 轮询 ---- */
+    refresh(manual) {
+      if (manual) this.failStreak = 0;
+      return this.doPoll();
+    },
+    async doPoll() {
+      if (this.polling) return;
+      this.polling = true;
+      try {
+        const data = checkState(await api('/api/state'));
+        this.state = data;
+        this.metrics = data.metrics || {};
+        this.failStreak = 0;
+        this.lastOk = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+        this.banners = this.banners.filter((b) => b.key !== 'poll');
+        if (this.pendingScroll) this.$nextTick(this.applyPendingScroll);
+        if (this.firstPaint) {
+          this.firstPaint = false;
+          this.$nextTick(() => { this.pendingScroll = this.pendingScroll || null; });
+        }
+      } catch (e) {
+        this.failStreak += 1;
+        this.banner('poll', 'error', `状态刷新失败（连续 ${this.failStreak} 次）`,
+          String(e.message || e) + '（当前显示为上次成功获取的状态）');
+      } finally {
+        this.polling = false;
+      }
+    },
+
+    /* ---- 写操作 ---- */
+    async onToggle(row, v) {
+      this.busy.add(row.id);
+      try {
+        const d = await api('/api/sched/toggle', { task_id: row.id, enabled: v });
+        if (d.ok !== true) {
+          this.banner('op:' + row.id, 'error', `「${row.label}」切换失败`,
+            '操作未能生效，详情请查看日志页。');
+        } else {
+          this.banners = this.banners.filter((b) => b.key !== 'op:' + row.id);
+        }
+        await this.doPoll();
+      } catch (e) {
+        this.banner('op:' + row.id, 'error', `「${row.label}」切换失败`, String(e.message || e));
+      } finally {
+        this.busy.delete(row.id);
+      }
+    },
+    async onRun(row) {
+      this.busy.add(row.id);
+      try {
+        const d = await api('/api/sched/run_now', { task_id: row.id });
+        if (d.ok !== true) {
+          this.banner('op:' + row.id, 'error', `「${row.label}」无法立即运行`,
+            '系统暂不允许执行，详情请查看日志页。');
+        } else {
+          this.banners = this.banners.filter((b) => b.key !== 'op:' + row.id);
+        }
+        await this.doPoll();
+      } catch (e) {
+        this.banner('op:' + row.id, 'error', `「${row.label}」运行失败`, String(e.message || e));
+      } finally {
+        this.busy.delete(row.id);
+      }
+    },
+    async onCancel(row) {
+      this.busy.add(row.id);
+      try {
+        const d = await api('/api/sched/cancel', { task_id: row.id });
+        if (d.ok !== true) {
+          this.banner('op:' + row.id, 'error', `「${row.label}」取消排期失败`,
+            '未能取消排期，请稍后重试。');
+        } else {
+          this.banners = this.banners.filter((b) => b.key !== 'op:' + row.id);
+        }
+        await this.doPoll();
+      } catch (e) {
+        this.banner('op:' + row.id, 'error', `「${row.label}」取消排期失败`, String(e.message || e));
+      } finally {
+        this.busy.delete(row.id);
+      }
+    },
+    async schedStart() {
+      this.busy.add('__sched');
+      try {
+        const d = await api('/api/sched/start', {});
+        if (d.ok !== true) {
+          this.banner('sched', 'error', '自动托管启动失败',
+            '未能启动调度，详情请查看日志页。');
+        } else {
+          this.banners = this.banners.filter((b) => b.key !== 'sched');
+        }
+        await this.doPoll();
+      } catch (e) {
+        this.banner('sched', 'error', '启动调度失败', String(e.message || e));
+      } finally { this.busy.delete('__sched'); }
+    },
+    async schedStop() {
+      this.busy.add('__sched');
+      try {
+        const d = await api('/api/sched/stop', {});
+        if (d.ok !== true) {
+          this.banner('sched', 'error', '自动托管暂停失败',
+            '未能暂停调度，详情请查看日志页。');
+        } else {
+          this.banners = this.banners.filter((b) => b.key !== 'sched');
+        }
+        await this.doPoll();
+      } catch (e) {
+        this.banner('sched', 'error', '停止调度失败', String(e.message || e));
+      } finally { this.busy.delete('__sched'); }
+    },
+    async saveParam(path, value) {
+      const patch = {};
+      try {
+        writeAt(patch, path.join('.'), value);
+      } catch (e) {
+        this.banner('param', 'error', '参数格式异常', String(e.message || e));
+        return;
+      }
+      try {
+        const d = await api('/api/settings', patch);
+        if (d.ok !== true) {
+          this.banner('param', 'error', '参数未保存',
+            `${d.error || '参数校验未通过'}`);
+        } else {
+          this.banners = this.banners.filter((b) => b.key !== 'param');
+          this.savedAt = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+        }
+        await this.doPoll();
+      } catch (e) {
+        this.banner('param', 'error', '参数保存失败', String(e.message || e));
+      }
+    },
+
+    async loadSettings(force) {
+      if (this.settingsLoaded && !force) return;
+      this.settingsError = '';
+      this.saveError = '';
+      try {
+        this.draft = clone(checkSettings(await api('/api/settings')));
+        this.baseline = clone(this.draft);
+        this.settingsLoaded = true;
+      } catch (e) {
+        this.draft = null;
+        this.settingsError = String(e.message || e);
+      }
+    },
+    async saveSettings() {
+      if (!this.draft || this.saving) return;
+      this.saving = true;
+      this.saveError = '';
+      try {
+        const patch = {};
+        let changed = 0;
+        for (const path of SETTING_PATHS) {
+          const now = readAt(this.draft, path);
+          const old = readAt(this.baseline || {}, path);
+          if (JSON.stringify(now) !== JSON.stringify(old)) {
+            writeAt(patch, path, now);
+            changed++;
+          }
+        }
+        if (changed === 0) { this.savedAt = '无改动'; return; }
+        const d = await api('/api/settings', patch);
+        if (d.ok !== true) {
+          this.saveError = '保存被拒绝，请检查输入内容';
+          this.banner('save', 'error', '设置保存失败', this.saveError);
+        } else {
+          this.saveError = '';
+          this.savedAt = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+          this.banners = this.banners.filter((b) => b.key !== 'save');
+          this.baseline = clone(this.draft);
+        }
+        await this.doPoll();
+      } catch (e) {
+        this.saveError = String(e.message || e);
+        this.banner('save', 'error', '设置保存失败', this.saveError);
+      } finally {
+        this.saving = false;
+      }
+    },
+
+    /* ---- 首次启动向导 ---- */
+    /* 启动时只认后端 state：configured 为假且没被跳过标记挡住，就整页进向导 */
+    async bootSetup() {
+      let skipped = false;
+      try { skipped = localStorage.getItem(SETUP_SKIP_KEY) === '1'; } catch (e) { skipped = false; }
+      this.setup.skipped = skipped;
+      try {
+        const st = await api('/api/setup/state');
+        this.setup.stateLoaded = true;
+        this.setup.configured = st.configured === true;
+        this.setup.configPath = st.config_path || '';
+        if (st.configured === true) {
+          /* 配好了：跳过标记该清了，否则顶栏会一直挂着提示 */
+          this.clearSkipFlag();
+          this.setup.skipped = false;
+        }
+      } catch (e) {
+        this.banner('setup-state', 'review', '无法读取设备配置',
+          `读取失败（${String(e.message || e)}），暂不影响使用主界面。`);
+        return;
+      }
+      if (this.setup.configured === false && !this.setup.skipped) this.enterSetup('boot');
+      if (this.setup.configured === false && this.setup.skipped) {
+        this.banner('setup-unconfigured', 'review', '尚未配置设备',
+          '已跳过连接向导，任务暂无法运行。可点击顶栏「未配置设备」随时重新配置。');
+      }
+    },
+    /* 进向导：清空上一轮的所有中间态，别把旧结果带进来 */
+    enterSetup(from) {
+      this.setup.active = true;
+      this.setup.from = from || '';
+      this.setup.step = 1;
+      this.setup.probe = null;
+      this.setup.probeError = '';
+      this.setup.selected = null;
+      this.setup.verify = null;
+      this.setup.verifyError = '';
+      this.setup.check = null;
+      this.setup.checkError = '';
+      this.setup.switched = false;
+      this.setup.switchVia = '';
+      this.setup.switchError = '';
+      this.setup.copied = false;
+      this.setup.saveError = '';
+      this.setup.saved = false;
+      this.setup.savedPath = '';
+      this.setup.savedIndex = null;
+      this.setup.confirmSkip = false;
+      this.banners = this.banners.filter((b) => b.key !== 'setup-unconfigured');
+    },
+    /* 收工回主界面：清了跳过标记才算真配好 */
+    exitSetup(configured) {
+      this.setup.active = false;
+      this.setup.confirmSkip = false;
+      if (configured) {
+        this.setup.configured = true;
+        this.clearSkipFlag();
+        this.setup.skipped = false;
+        this.banners = this.banners.filter((b) => b.key !== 'setup-unconfigured');
+      }
+    },
+    clearSkipFlag() {
+      try { localStorage.removeItem(SETUP_SKIP_KEY); } catch (e) { /* 存不了就这样 */ }
+    },
+    askSkip() {
+      this.setup.confirmSkip = true;
+    },
+    confirmSkip() {
+      try { localStorage.setItem(SETUP_SKIP_KEY, '1'); } catch (e) {
+        this.banner('ls', 'review', '浏览器存储不可用', '无法保存跳过状态，下次打开仍会进入连接向导。');
+      }
+      this.setup.skipped = true;
+      this.exitSetup(false);
+      this.banner('setup-unconfigured', 'review', '尚未配置设备（已跳过向导）',
+        '任务暂无法运行，请点击顶栏「未配置设备」或前往设置完成配置。');
+    },
+    /* 跳步：进哪步就做哪步的实测，不靠上一步的缓存 */
+    goStep(n) {
+      const was = this.setup.step;
+      this.setup.step = n;
+      if (n === 2 && was !== 2) this.runProbe();
+      if (n === 4 && was !== 4) this.runVerify();
+      if (n === 5 && was !== 5) this.runCheck();
+    },
+    setupBody() {
+      const p = this.setup.probe;
+      return {
+        adb_executable: p ? p.adb : '',
+        mumu_manager_executable: p ? p.manager : '',
+        instance_index: this.setup.selected
+      };
+    },
+    async runProbe() {
+      if (this.setup.probing) return;
+      this.setup.probing = true;
+      this.setup.probeError = '';
+      const keep = this.setup.selected;
+      try {
+        const p = await api('/api/setup/probe');
+        this.setup.probe = p;
+        this.setup.selected = this.defaultInstance(p, keep);
+      } catch (e) {
+        this.setup.probe = null;
+        this.setup.probeError = '环境检测失败：' + String(e.message || e);
+      } finally {
+        this.setup.probing = false;
+      }
+    },
+    /* 默认选中：标题（实例名）带「赛马娘」的那台；否则只有唯一运行中时选它；
+       多台都在跑又不带名字 → 不选，交给人。上一轮选过且还在清单里就保留。 */
+    defaultInstance(p, keep) {
+      const rows = (p && p.instances) || [];
+      if (keep != null && rows.some((it) => it.index === keep)) return keep;
+      const named = rows.filter((it) => (it.name || '').indexOf('赛马娘') >= 0);
+      const running = rows.filter((it) => it.running);
+      if (named.length === 1 && running.length === 1) return named[0].index;
+      if (running.length === 1) return running[0].index;
+      return null;
+    },
+    pickInstance(it) {
+      this.setup.selected = it.index;
+      /* 换了实例，后面的试连/体检结果都作废 */
+      this.setup.verify = null;
+      this.setup.verifyError = '';
+      this.setup.check = null;
+      this.setup.checkError = '';
+      this.setup.switched = false;
+      this.setup.switchVia = '';
+      this.setup.switchError = '';
+    },
+    async runVerify() {
+      if (this.setup.verifying || this.setup.selected == null) return;
+      this.setup.verifying = true;
+      this.setup.verifyError = '';
+      try {
+        const r = await setupPost('/api/setup/verify', this.setupBody());
+        if (r.status === 400 && r.data) {
+          /* 边界/静态拒绝：body 带 field 三件套，没有 stage，按 static 处理 */
+          this.setup.verify = { ok: false, stage: 'static',
+                                message: r.data.error || '配置被拒绝' };
+        } else if (r.ok && r.data) {
+          this.setup.verify = r.data;
+        } else {
+          this.setup.verify = null;
+          this.setup.verifyError = '连接测试失败：状态码 ' + r.status;
+        }
+      } catch (e) {
+        this.setup.verify = null;
+        this.setup.verifyError = '连接测试失败：' + String(e.message || e);
+      } finally {
+        this.setup.verifying = false;
+      }
+    },
+    async runCheck() {
+      if (this.setup.checking || this.setup.selected == null) return;
+      this.setup.checking = true;
+      this.setup.checkError = '';
+      try {
+        const r = await setupPost('/api/setup/check', this.setupBody());
+        if (r.ok && r.data && r.data.ok === true) {
+          this.setup.check = r.data;
+          if (!this.checkMismatch) this.setup.switched = false;
+          if (!this.checkMismatch) this.setup.keptMismatch = false;
+        } else {
+          this.setup.check = null;
+          this.setup.checkError = '环境检查失败：' + ((r.data && (r.data.error || r.data.detail))
+            || ('状态码 ' + r.status));
+        }
+      } catch (e) {
+        this.setup.check = null;
+        this.setup.checkError = '环境检查失败：' + String(e.message || e);
+      } finally {
+        this.setup.checking = false;
+      }
+    },
+    /* 分辨率切换：优先走接口（接口自己会改配置、重启、等 adb、实测 wm size）；
+       只有接口报错（含边界 400、内部 500、网络/超时）才降级成手动两条命令，
+       绝不假装切过——重启后 wm size 才是验收依据。 */
+    async switchResolution() {
+      if (this.setup.switching) return;
+      this.setup.switching = true;
+      this.setup.switchError = '';
+      this.setup.copied = false;
+      try {
+        const body = { ...this.setupBody(), resolution_mode: RESOLUTION_MODE };
+        const r = await setupPost('/api/setup/resolution', body);
+        if (r.ok && r.data && r.data.ok === true) {
+          this.setup.switched = true;
+          this.setup.switchVia = 'backend';
+          this.setup.switching = false;
+          await this.runCheck();
+          return;
+        }
+        /* 接口报错：把后端 stage/detail 原话摆在命令上面，同时给手动两条命令兜底 */
+        this.setup.switched = true;
+        this.setup.switchVia = 'manual';
+        const why = (r.data && (r.data.detail || r.data.error))
+          || ('状态码 ' + r.status + '，未返回具体原因');
+        this.setup.switchError = '自动切换失败（' + ((r.data && r.data.stage) || '未知阶段')
+          + '）：' + why;
+      } catch (e) {
+        this.setup.switched = true;
+        this.setup.switchVia = 'manual';
+        this.setup.switchError = '切换失败：' + String(e.message || e);
+      } finally {
+        this.setup.switching = false;
+      }
+    },
+    keepResolution() {
+      this.setup.keptMismatch = true;
+      this.setup.switched = false;
+      this.setup.switchVia = '';
+    },
+    async copyCommands() {
+      const text = this.switchCommands;
+      try {
+        await navigator.clipboard.writeText(text);
+        this.setup.copied = true;
+      } catch (e) {
+        this.setup.switchError = '复制失败，请手动选中命令复制：' + String(e.message || e);
+      }
+    },
+    async saveSetup() {
+      if (this.setup.saving) return;
+      this.setup.saving = true;
+      this.setup.saveError = '';
+      try {
+        const r = await setupPost('/api/setup/save', this.setupBody());
+        if (r.ok && r.data && r.data.ok === true) {
+          this.setup.saved = true;
+          this.setup.savedPath = r.data.config_path || this.setup.configPath;
+          this.setup.savedIndex = r.data.instance_index;
+          this.setup.configPath = this.setup.savedPath;
+          this.setup.configured = true;
+          this.clearSkipFlag();
+          this.setup.skipped = false;
+          /* 文件已写成功，但热生效（重读/重连）失败：不许当成没事，原话摆出来 */
+          if (r.data.apply_error) this.setup.saveError = '配置已保存，但立即应用失败：' + r.data.apply_error;
+        } else {
+          this.setup.saveError = (r.data && r.data.error) || ('状态码 ' + r.status);
+        }
+      } catch (e) {
+        this.setup.saveError = '保存失败：' + String(e.message || e);
+      } finally {
+        this.setup.saving = false;
+      }
+    },
+    startUsing() {
+      this.exitSetup(true);
+      this.nav = 'overview';
+      this.doPoll();
+    },
+
+    /* ---- SSE ---- */
+    pushLog(obj) {
+      this.logs.push({ ts: obj.ts || '', level: obj.level || 'info', text: obj.text || '' });
+      if (this.logs.length > LOG_MAX) this.logs.splice(0, this.logs.length - LOG_MAX);
+      if (this.logFollow) {
+        this.$nextTick(() => {
+          const el = this.$refs.logsEl;
+          if (el) el.scrollTop = el.scrollHeight;
+        });
+      }
+      this.logConn = 'ok';
+    },
+
+    openEvents() {
+      if (this.es) this.es.close();
+      const es = new EventSource('/api/events');
+      this.es = es;
+      // 服务端 emit() 只写 data:、不带 event:，帧会落在默认 message 上，
+      // 所以按 type 分派；命名的 log/state 监听保留给将来带 event: 的服务端。
+      es.onmessage = (ev) => {
+        let obj = null;
+        try { obj = JSON.parse(ev.data); } catch (_) { obj = null; }
+        if (!obj) { this.pushLog({ text: ev.data }); return; }
+        if (obj.type === 'state') { this.doPoll(); return; }
+        if (obj.type === 'log') this.pushLog(obj);
+      };
+      es.addEventListener('log', (ev) => {
+        try { this.pushLog(JSON.parse(ev.data)); } catch (_) { this.pushLog({ text: ev.data }); }
+      });
+      es.addEventListener('state', () => { this.doPoll(); });
+      es.onopen  = () => { this.logConn = 'ok'; };
+      es.onerror = () => { this.logConn = 'down'; };
+    },
+
+    /* ---- 位置记忆 ---- */
+    onScroll(e) {
+      const el = e.target;
+      if (el === this.$refs.grpEl)   this.scrollMemo.grp   = el.scrollTop;
+      if (el === this.$refs.rightEl) this.scrollMemo.right = el.scrollTop;
+      this.persist();
+    },
+    persist() {
+      const loc = {
+        nav: this.nav,
+        selected: this.selected,
+        groups: this.openGroups,
+        grp: this.scrollMemo.grp || 0,
+        right: this.scrollMemo.right || 0
+      };
+      try { localStorage.setItem(LOC_KEY, JSON.stringify(loc)); } catch (e) {
+        if (!this.storageWarned) {
+          this.storageWarned = true;
+          this.banner('ls', 'review', '浏览器存储不可用', String(e.message || e));
+        }
+      }
+    },
+    restore() {
+      let raw = null;
+      try { raw = localStorage.getItem(LOC_KEY); } catch (e) { raw = null; }
+      if (!raw) return;
+      let loc;
+      try { loc = JSON.parse(raw); } catch (e) {
+        this.banner('ls', 'review', '界面状态读取失败', '已忽略上次位置：' + String(e.message || e));
+        return;
+      }
+      if (!loc || typeof loc !== 'object') return;
+      if (typeof loc.nav === 'string' && (loc.nav === 'task' || this.views.some((v) => v.id === loc.nav))) {
+        this.nav = loc.nav;
+      }
+      if (typeof loc.selected === 'string') this.selected = loc.selected;
+      if (loc.groups && typeof loc.groups === 'object') {
+        for (const g of this.groups) if (loc.groups[g.id] === true) this.openGroups[g.id] = true;
+      }
+      this.scrollMemo = {
+        grp:   typeof loc.grp   === 'number' ? loc.grp   : 0,
+        right: typeof loc.right === 'number' ? loc.right : 0
+      };
+      this.pendingScroll = { grp: this.scrollMemo.grp, right: this.scrollMemo.right };
+    },
+    applyPendingScroll() {
+      const want = this.pendingScroll;
+      if (!want) return;
+      this.pendingScroll = null;
+      if (this.$refs.grpEl)   this.$refs.grpEl.scrollTop   = want.grp;
+      if (this.$refs.rightEl) this.$refs.rightEl.scrollTop = want.right;
+    }
+  },
+
+  mounted() {
+    this.storageWarned = false;
+    let manual = null;
+    try { manual = localStorage.getItem(THEME_KEY); } catch (e) { manual = null; }
+    this.manualTheme = manual === 'light' || manual === 'dark';
+    if (this.manualTheme) this.applyTheme(manual);
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      if (mq.addEventListener) mq.addEventListener('change', () => this.followSystemTheme());
+      else if (mq.addListener) mq.addListener(() => this.followSystemTheme());
+    }
+    this.restore();
+    if (this.nav === 'settings') this.loadSettings(false);
+    this.doPoll();
+    this.bootSetup();
+    this.openEvents();
+    this.timer = setInterval(() => this.doPoll(), POLL_MS);
+    this.clock = setInterval(() => { this.tickAt = Date.now(); }, 1000);
+  },
+
+  beforeUnmount() {
+    clearInterval(this.timer);
+    clearInterval(this.clock);
+    if (this.es) this.es.close();
+    this.persist();
+  }
+}).use(ElementPlus).component('shape', {
+  props: { kind: { type: String, required: true }, size: { type: Number, default: 14 } },
+  computed: { body() { return SHAPES[this.kind] || SHAPES.off; } },
+  template: `<svg class="shape" :data-kind="kind" :width="size" :height="size"
+                  viewBox="0 0 16 16" role="img" :aria-label="kind" v-html="body"></svg>`
+}).mount('#app');
+
+function clone(o) { return o === undefined ? undefined : JSON.parse(JSON.stringify(o)); }
+</script>
+</body>
+</html>

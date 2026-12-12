@@ -1,0 +1,32 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "35,109,325,31": {
+      "bytes": 8469,
+      "crop": "35-109-325-31.png",
+      "sha256": "04bf2577738c13bd7add4fdf186c1d18f4149241cb227627f60c82a04ca5da9e",
+      "shape": [
+        31,
+        325,
+        3
+      ]
+    },
+    "92,65,225,40": {
+      "bytes": 7089,
+      "crop": "92-65-225-40.png",
+      "sha256": "c89ca47715ab7712ec6831b72bbd4a5264dbed100ac558568c9bf146d94962de",
+      "shape": [
+        40,
+        225,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_debug/daily-normal-experiment/2026-12-07/normal-one-ticket/pre-submit.png",
+  "source_sha256": "8ddf9f67948bf19e8a0c005a35b981d9deee1de4b4294db23f0b85a3a67da10c"
+}

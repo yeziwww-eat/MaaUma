@@ -1,0 +1,52 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "20,518,668,83": {
+      "bytes": 7619,
+      "crop": "20-518-668-83.png",
+      "sha256": "b3eb96a7e21b714ccb13d326e720f55e07740ff2b8ff49d1e7b28001bfc29ea0",
+      "shape": [
+        83,
+        668,
+        3
+      ]
+    },
+    "214,1140,291,89": {
+      "bytes": 10827,
+      "crop": "214-1140-291-89.png",
+      "sha256": "382d90afea264bca29fa1e978f063d99989ef1a6879970e9e719d780d8d51a54",
+      "shape": [
+        89,
+        291,
+        3
+      ]
+    },
+    "24,617,263,132": {
+      "bytes": 41723,
+      "crop": "24-617-263-132.png",
+      "sha256": "e0da853af9c318c9c7b8975a8b0afbdff3a2e6d47175c04eddb7ed6ce3e2ef9f",
+      "shape": [
+        132,
+        263,
+        3
+      ]
+    },
+    "285,574,414,220": {
+      "bytes": 2320,
+      "crop": "285-574-414-220.png",
+      "sha256": "f414ca76851c9d8f6034c7c09f46b132807e7433b82faf7a74ec20becc167817",
+      "shape": [
+        220,
+        414,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_debug/daily-normal-experiment/2026-12-07/normal-one-ticket/first-readonly-successor/successor.png",
+  "source_sha256": "21e98af171e2b8c66393683afe91aa6dec95e87849ee2d1647605e9eb9efda0a"
+}

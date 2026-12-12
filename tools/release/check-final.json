@@ -1,0 +1,5094 @@
+{
+  "schema_version": 1,
+  "manifest_sha256": "5c6abf325b5fa14a9f3a8e05de8037c9299ce7d964f803365b083f8a337bcb47",
+  "candidate_digest": "b139394c777e199647a7424018d657a26f69de501361a340d9ea7c40599b6f18",
+  "candidate_files": [
+    {
+      "path": ".gitignore",
+      "bytes": 797,
+      "sha256": "e9e7f21a4027028b0093b80368df60b38737b1bc248de144d736d064757704a2"
+    },
+    {
+      "path": "MaaUma/assets/agent/README.md",
+      "bytes": 1993,
+      "sha256": "9eb5a7bf1ff582145ea36ed8b657594d44c0cfa0b6997bc8f7eaae750c9c088d"
+    },
+    {
+      "path": "MaaUma/assets/agent/main.py",
+      "bytes": 7404,
+      "sha256": "2460c26834d5c437ba5e48fe2734e9ab189a4379d5248b142677700802a45afc"
+    },
+    {
+      "path": "MaaUma/assets/interface.json",
+      "bytes": 3368,
+      "sha256": "0941148407a81d0f364fb102fd4c73c0ddc811454ebfa3d6e1f39225fcfff2b8"
+    },
+    {
+      "path": "MaaUma/assets/resource/default_pipeline.json",
+      "bytes": 368,
+      "sha256": "d838cc664156defb1ac0e8373d6147a67d7371795ad104315819bc56e2e17132"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/btn_menu.png",
+      "bytes": 5044,
+      "sha256": "cc13c0156694c632f6727eb56f9c51ed709b76795b70829b056a8c19a876501f"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/btn_train.png",
+      "bytes": 6316,
+      "sha256": "36b15edf26526807fde0a3e7ddc225daee581a348bed8ad022f65ccae202a8df"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/common_btn_back.png",
+      "bytes": 5915,
+      "sha256": "290b905bbf296694dc5cd0c495f10c0a7b300b8e2ef64a65bb8025fe313fbc9a"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/common_btn_close_white.png",
+      "bytes": 10413,
+      "sha256": "8046325692338246311acbc35cb174e58028441774c49a8b23e3ded022aa15d6"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/common_downloading.png",
+      "bytes": 9485,
+      "sha256": "7444051840d9d4139f28f76056c55c0f2793cea0bb0f2d0173dea0db07caf897"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/common_loading.png",
+      "bytes": 12516,
+      "sha256": "3fbdc527d1dca9096da3b7f9c03a2d4439c73159cced6207231d0afaaabd1207"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/dlg_title_claim_done.png",
+      "bytes": 27832,
+      "sha256": "dfa4917860f613fe55c0e18c08f9e68ef681f77a111bad785fbbac3a6d4e27af"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/gift_btn_claim_all.png",
+      "bytes": 12751,
+      "sha256": "54ebab04ff4ffd4516ff699c19b5a78c89f907456b31c0b3c8a9ee141f4ac254"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/gift_btn_close.png",
+      "bytes": 9591,
+      "sha256": "db18ed0e1a28cc5dee8c52ee55e5155b32d45796e402024acbf48de28cf2343f"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/gift_title.png",
+      "bytes": 8173,
+      "sha256": "75cb7f468df004a70a8ca8c8afac7fd6b81c46a39a80c393e7d608a36d6841ef"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/home_badge.png",
+      "bytes": 5083,
+      "sha256": "1ffe7e7ba6625bfc3246be57130fcb29b2efa7f6d0e31537a1ad3305a40e03c0"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/icon_gift.png",
+      "bytes": 1426,
+      "sha256": "e7f4955130e9ebebb56ff0ed4fd8ed002b2c0567dfd7335c47521413ae8dfb32"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/icon_mail.png",
+      "bytes": 2864,
+      "sha256": "96f3f3ebb63762e6f9df2e2920f71c7d38cafd1a34cb6c3855dca56459ad6d4c"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/icon_mission.png",
+      "bytes": 2525,
+      "sha256": "91dfb14b4bd815fdb51cdf68edafc2fcc3df781ee9b220b2f569b348386c82f6"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/icon_shop.png",
+      "bytes": 5320,
+      "sha256": "b2ced7999aa84af1f159829ddac7226eab4cf7e435123cf76c4e2f4c3d7e264b"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/nav_home.png",
+      "bytes": 12926,
+      "sha256": "bb20f982cc7b3adf9f83ff4f1dedb054ff8bff8be1ab9d456104e652fa88f681"
+    },
+    {
+      "path": "MaaUma/assets/resource/image/shop_title.png",
+      "bytes": 12759,
+      "sha256": "7b2f1a191ad930fe63f967ff3b5aef3a1c4441d9b625b66fb56a3ac1b1d970e3"
+    },
+    {
+      "path": "MaaUma/assets/resource/model/ocr/det.onnx",
+      "bytes": 4748769,
+      "sha256": "8c3b7ee97913a7942b8565669dc9acbe8846fbbaf4b63e1d7fdb339005574a33"
+    },
+    {
+      "path": "MaaUma/assets/resource/model/ocr/keys.txt",
+      "bytes": 74012,
+      "sha256": "d1979e9f794c464c0d2e0b70a7fe14dd978e9dc644c0e71f14158cdf8342af1b"
+    },
+    {
+      "path": "MaaUma/assets/resource/model/ocr/rec.onnx",
+      "bytes": 16517247,
+      "sha256": "31fb844ce3a4aaf13e4bea62ae35f43bd9a509966061980c30db9b248c542a6b"
+    },
+    {
+      "path": "MaaUma/assets/resource/pipeline/agent_ocr.json",
+      "bytes": 116,
+      "sha256": "bcdf8309860d1a75eae58769bd98450570b7298c316d75b53316832be79f127c"
+    },
+    {
+      "path": "MaaUma/assets/resource/pipeline/daily.json",
+      "bytes": 6190,
+      "sha256": "6e12f6fa2ed4b55264dd420032c0b6cd5f53a07e0a99cf3969c248531a80d952"
+    },
+    {
+      "path": "MaaUma/assets/resource/pipeline/home.json",
+      "bytes": 3249,
+      "sha256": "c11ae96127deff646a8ac3360f38616a1ee2d6c0c9cfd63db057783397e79e18"
+    },
+    {
+      "path": "MaaUma/assets/resource/pipeline/probe.json",
+      "bytes": 1121,
+      "sha256": "ec2019b0a31eca14777d43be1d6e0d9319ea68588106d9be39e61d4d176525be"
+    },
+    {
+      "path": "MaaUma/assets/resource/pipeline/team_race.json",
+      "bytes": 6298,
+      "sha256": "e583dbc56638becb87a19f1724ef5a30c13a03921b2330b63fbfe0ed1a45b3f5"
+    },
+    {
+      "path": "MaaUma/assets/resource/pipeline/train.json",
+      "bytes": 13340,
+      "sha256": "3ce689dfcefe88374cbbc78cbe2ba83306ed5de9849e601d455186ae0e267f9c"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_home/home_label.png",
+      "bytes": 3156,
+      "sha256": "e7a5c514f191742834b94bc3e3dbb8d7077632ea24c1f7a43db53199d71802a6"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_home/menu_text.png",
+      "bytes": 2000,
+      "sha256": "fb6d00d8394529e40d1cc8b958a433a9ca68cc7f963d6aaba9a3e500d24e9409"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_home/provenance.json",
+      "bytes": 994,
+      "sha256": "7a330eeab84c1023efc33a61d8a591b9585504af4af97169e0a8e910bd718b00"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_home/training_text.png",
+      "bytes": 6124,
+      "sha256": "4b0f38bc8a83befbe3cedc45eddfab2ff2a4cd25a2ef0cbd49b284818efb5bb0"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/batch_confirm_heading.png",
+      "bytes": 6907,
+      "sha256": "8d6b2fb2a762b94ccd8001b076487de7ac291b05352355c5e0f5a43d63913c2a"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/batch_confirm_instruction.png",
+      "bytes": 8737,
+      "sha256": "2f56d6aa1f6fe67f4e8f6750416889bc853676d1d5062bdf56b06bafcdad005c"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/date_changed_message.png",
+      "bytes": 4660,
+      "sha256": "2d84ee8cfd21c2ee1b26a08bc9c2c080dd6bf285c0b410e290c0e02750fa176d"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/date_changed_ok.png",
+      "bytes": 2433,
+      "sha256": "71255db4c185f8385eaad3061c6921d4d0e6a602e9f8c2c2d02158877508b6d2"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/date_changed_title.png",
+      "bytes": 6698,
+      "sha256": "14128eee3b14136a6ebfd9e83ba0b9aebed247e80a330ee5d88337f5e670a14a"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/difficulty_extreme.png",
+      "bytes": 4020,
+      "sha256": "490e05e061f6ca76002c69b00c36ed5bf115f3471d8d1438df7ff2c758f7e572"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/difficulty_extreme_available.png",
+      "bytes": 5606,
+      "sha256": "d2bccdc542d0d7d09332fa6bae3ac4d30f101cceedb184c2c899a068a46950d1"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/difficulty_very_hard.png",
+      "bytes": 5195,
+      "sha256": "c2c7c309a87925114c389e2e21df8cf6c7f4e0ada6c012ee1d3011cfd39c39d8"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/entry_moon_extreme.png",
+      "bytes": 28167,
+      "sha256": "b42086839d6711465f4add40b322201d40ed3931fa9762fd3212b486aa10253b"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/entry_title.png",
+      "bytes": 7175,
+      "sha256": "38cd61e60301bd3771f9815f105e142bca57c3570fbaa70188b9212bdb4ebc47"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/events_jupiter.png",
+      "bytes": 3068,
+      "sha256": "8321f0bec2eaf794bd2719639105fe00c62613720eeba0fc7f08a8d39a6b86b8"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/events_moon.png",
+      "bytes": 3184,
+      "sha256": "5b56ae878a4480b922d75cc593dff0c30fde97312db1d024f99749d77af7630c"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/final_ticket_cost.png",
+      "bytes": 1821,
+      "sha256": "64036f78b78741684a114f15c02c3caef4a42b7f56f4041bd68296915463d824"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/final_ticket_holdings.png",
+      "bytes": 1845,
+      "sha256": "12e5c7d046524289becdab148b75b08de9a6286ad0baa7c36b1cd78f60a8824b"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/hub_daily_label.png",
+      "bytes": 5819,
+      "sha256": "ebebb103209714db9d0c35a59265faf8430086ed8705d0a2ae24bb7bf9f06672"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/hub_heading.png",
+      "bytes": 8433,
+      "sha256": "42819d4aea0930b1b0e5d9e7aff9800dfca3cfd07af25cad65bdbc0f818396b9"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/legend_heading.png",
+      "bytes": 27774,
+      "sha256": "b52cdce5fadfa7a20916d5a8e39fc2f90d3e7498fec5299e16168ba4408721a7"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/legend_sort.png",
+      "bytes": 6095,
+      "sha256": "4cd80b3782d58a50075b5179e9477b617665d17f941e1081fbc8bd30200d89e5"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "bytes": 8503,
+      "sha256": "6066d98269585b1dd9f66fe449e9779d43e4ed05a5329fa8c61b458c193a9ac8"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/race_daily_card.png",
+      "bytes": 7827,
+      "sha256": "0002d10a1bc90d4b4f21b87e20003391f0290ad0175aa5e222dc202dd15c08c0"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/race_heading.png",
+      "bytes": 4627,
+      "sha256": "9f02e39b3e1699611a7e35eb137871139b4789bc9b69312306414f5e7edd3fd0"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/sale_cancel.png",
+      "bytes": 3695,
+      "sha256": "ea04193de61c4f2b754db5e308f99219d77546841cd241e7bb968833fe237db0"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/sale_destination.png",
+      "bytes": 9672,
+      "sha256": "4a480579d0c40db1c60add5628225cf3e58457eaf536bb1ba2be1bcee5d5d1ea"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/sale_heading.png",
+      "bytes": 10546,
+      "sha256": "d5c76ca14473ff88161f65d5175d58e0d9cd8c4d13969653056f82b82e5bb324"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/selection_decide.png",
+      "bytes": 6536,
+      "sha256": "91b98537ae34a24af80b300052fde1f339849b3f1c98471eb02ee353b23e10f0"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/selection_instruction.png",
+      "bytes": 9866,
+      "sha256": "4350fc309321f3778e7e91d934c70639165c2d76b303af46f8ebbd8bfebea032"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/selection_moon_extreme.png",
+      "bytes": 9354,
+      "sha256": "cf55b29a77c9717db8cceae8de269cb9dfa968c9d91694e2f7f015e76a8c5a10"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/selection_oguri.png",
+      "bytes": 2681,
+      "sha256": "3ef91aca706e78865d386fb2740f66df9d4ae11de69615033cd4b1046d569b52"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/summary_close.png",
+      "bytes": 3565,
+      "sha256": "1decfca2ce68367ec2fddffb4256d338547b54e9595e10369f3ad21eecbf5ee5"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/summary_heading.png",
+      "bytes": 9283,
+      "sha256": "5a92556b536a34357ca1d79032d940c859f18a727ab4fed207c532477c9890f4"
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/summary_rewards.png",
+      "bytes": 2236,
+      "sha256": "46ad7786c1eaf999a27dd3b08ff5700b8bd248c10daa67bdd8bd974ed635c9ac"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_done.png",
+      "bytes": 61873,
+      "sha256": "4cedf6c636b18df5e03d6c236eda44bbc42e8d75cab3a9c442a136cea89c4f3f"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_done2.png",
+      "bytes": 62290,
+      "sha256": "9c4a86bc6baaa15c5cc9d9d0fe5dba33006ac6354f9d6ad46ad2414b67cf1ae4"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_done_lose.png",
+      "bytes": 62866,
+      "sha256": "97d466bf47fce7373a3a228985739027d9be3e0b472caa6a51a510e7539a6268"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_entry_race2.png",
+      "bytes": 7008,
+      "sha256": "a8593fd1c8e03a5afcccfd647b7fcf7fecbc11208ede2bbbb2e18161c2a0c4bc"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_item_title.png",
+      "bytes": 14129,
+      "sha256": "bcb3028ba178cc0adad97f7e04bfd37f7bbac5c787d70c5872d7946055044cc0"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_lobby_logo.png",
+      "bytes": 48445,
+      "sha256": "aa9f47ab3c78a0aa8ec52375c0aebcd14ddd70f7a621b3d9b96e8baaf11a6840"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_race_end.png",
+      "bytes": 29245,
+      "sha256": "9ee1c824fbec2fc33027aef22d9f8f984d84686efb104fdd283901dd956fd365"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_race_title.png",
+      "bytes": 6956,
+      "sha256": "ab600b1bc658bb0283a2d52fa8dc50d3fcd202131036f3ba42f2ec640d391641"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_result_btn.png",
+      "bytes": 28042,
+      "sha256": "f6c95ac51c2b46a4e49f563784eadac7056eb6eede4c4837701d3e6ea5e128c9"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_reward.png",
+      "bytes": 31378,
+      "sha256": "0e6bf67767c67d89a27949be01207f72644f5bdb98082c1a924ca8a5d9736684"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_select_title.png",
+      "bytes": 10101,
+      "sha256": "e9dcac5015053e8007fc06ea0c4da2f4a9a23fa4debb44ebf0377b59e1e47371"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/arena_win.png",
+      "bytes": 56557,
+      "sha256": "26bc336a91e1fb387cbc61105965bdce8cb8cd72ab3ce3cd628c2d8b91c1297e"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/awaken_radio.png",
+      "bytes": 2140,
+      "sha256": "625d3fd8f146728ac41c868e0f26f20c8a1ed93e0f63f3c90179f5f50c33bf3d"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/awaken_warn.png",
+      "bytes": 10888,
+      "sha256": "5e69897308146fb0872cae6d82c62c4073b2c2a7ef7e1cbe4146cf37443a234d"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/btn_continue.png",
+      "bytes": 15088,
+      "sha256": "4cf2b377d69ebfc84b86a4ea954951264ca83f063d50daa7fb090dc01215e8c8"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/evo_check.png",
+      "bytes": 917,
+      "sha256": "5f8188f64f94bce781a5c83bceac11876471bb655830c551951c9ac3b2d9b14d"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/evo_radio.png",
+      "bytes": 1102,
+      "sha256": "9d814d33b0e85efbb41ac8405516a8f6d9522d48e460382b373401e3ce4a3605"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/gacha_banner.png",
+      "bytes": 10485,
+      "sha256": "9e301f153abd16aef32e32259d39742ce00e72c0d9526a3f6f5ac005926b19f2"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/gacha_btn1.png",
+      "bytes": 14982,
+      "sha256": "b116a7500cc8ee9ebbadd337973c0cabb9832734095681c5f4dcab169f3f9199"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/history_title.png",
+      "bytes": 35066,
+      "sha256": "75312681b710cdfb8e2c3dc43c39234ce7ae44bae4d00ac9cb275510eb7159c6"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/home_badge.png",
+      "bytes": 21495,
+      "sha256": "943e9495f7815e076d190a12c93c7f7f2ee8779df6ce278f105e8a7201bfd656"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/home_icons.png",
+      "bytes": 16853,
+      "sha256": "77244ebed32522388ce8f99208cf40507408f12e2d4bd6e02404a0c6c94baa8f"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/home_menu.png",
+      "bytes": 3778,
+      "sha256": "39b76ce1b252ee8e5845784bd38ac56449a100a0958fd5d336e78eaeda6817d5"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/home_nav_active.png",
+      "bytes": 21573,
+      "sha256": "924acf5997192f90c0c6e06f563bbd0f54cc0f73ca115de4b1cdaee0a717b9c9"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/home_tab.png",
+      "bytes": 18367,
+      "sha256": "0e183019eda5376ed6ecc4619750a2505ffdcce1f5ecbcc82b5d4a2f44276bf7"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/home_选单.png",
+      "bytes": 7368,
+      "sha256": "9ab99fa40435a63b1ed142ad2d8f074ceb7082630ee578d2201a07503eae0a28"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/login_reward_skip.png",
+      "bytes": 5409,
+      "sha256": "9a2a5e3879494ce67d9c968c044fbb7078825ab5ae9721532b393a7b24dead91"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/mode_title.png",
+      "bytes": 12490,
+      "sha256": "2bd789c3cf46758578136f480db6dcef6736c45c86db4121cbdfc6e8ba7d69e7"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/refill_confirm.png",
+      "bytes": 18915,
+      "sha256": "a6d60f86b5c0acea0ed55a2d6d09484e17889bfdf4267385cec99e9ad2c8dcdf"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/refill_panel.png",
+      "bytes": 3683,
+      "sha256": "9078322d5d58de9e77b46dc0676800cdbeca70182bc24056c6af9056391537aa"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/skill_page.png",
+      "bytes": 7076,
+      "sha256": "170b3331c057aef80a70a54c2a39cb9dc437dd2da6b9368cbe6e30900e06b8f3"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/spend_title.png",
+      "bytes": 10236,
+      "sha256": "5ff12e4fa6baecae74f7327fd44fd9a5e3a1d1dddb30091d40b1b28fe0d218a5"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/train_end.png",
+      "bytes": 8992,
+      "sha256": "17e7b87fc36446b930e4a99d01fe4cc50e9e7595a7f3b089547df033191d3bc0"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/train_evo.png",
+      "bytes": 9570,
+      "sha256": "c7a7688398f018373deab69342ced9b97fafee470e2dc9784370d73089ea7ae9"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/train_panel.png",
+      "bytes": 14326,
+      "sha256": "c54694c9f5764abb5c21a000c9ab4f00810d060f9cabdd164e00881980616a9e"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/train_rank.png",
+      "bytes": 7251,
+      "sha256": "041cfc93b0f5df7ce6c6a0db126ac2cd62181c92cb049e1a61f7042c6ed803e4"
+    },
+    {
+      "path": "MaaUma/assets/templates/nav/uma_title.png",
+      "bytes": 3362,
+      "sha256": "74b521f0a78e5ecfd05dbad8d46c44f91656475b7dcc814c735a8218b564b84e"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/category_character.png",
+      "bytes": 7895,
+      "sha256": "87fb7bcb218736bb8165d64fcbb970b9fdbc2ffb42ed4e69fccb3ca3c955c3cb"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/category_heading.png",
+      "bytes": 3680,
+      "sha256": "fbc28c873c2df8c5cee8d096e803434dd2c353ae93c1df2c1756e3982c2545aa"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/category_main.png",
+      "bytes": 6014,
+      "sha256": "109a02b80765856ad841e008510ee49326e31bf5482b228e2cdec77760261c8c"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/chapter_first.png",
+      "bytes": 8331,
+      "sha256": "5360c95e042091f983ee79d49ad9b514c0cbc3b8eb09094ed992e63eff056b65"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/chapter_first_title.png",
+      "bytes": 8378,
+      "sha256": "c06695bf51bb9b03fdb3292ebbeb15636ced39fd6058fda3eef24391fb2a91ba"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/chapter_part_heading.png",
+      "bytes": 3975,
+      "sha256": "c97c91dad2e979be62d5820f725d84abdae8a95444d36240a492d6f5af225aab"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/connection_message.png",
+      "bytes": 9783,
+      "sha256": "afa4020f0821ea847ec86b8f070b73c8670ef80d94663e05c3014612a2a904e8"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/connection_title.png",
+      "bytes": 7918,
+      "sha256": "04f2b39d1432c6530e7b7316822d0ef74cdda0753f03a129598b49e1ee88dd6d"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/episodes_back.png",
+      "bytes": 2715,
+      "sha256": "5cf0c78ccf046ca799a8c13fb679e0d0e3c23e5ffec6c3b0a17e6dda59093fe4"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/episodes_book_settings.png",
+      "bytes": 4997,
+      "sha256": "94676c052fc702ababa1a054b6780ea8019224c4b31ec048f05e1b2b1d4ddc89"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/episodes_heading.png",
+      "bytes": 5077,
+      "sha256": "1fadde8be3c8a0dfbb78ec015e0fd2bb1090a2971e9a74ccd75464aebb70df3f"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "bytes": 5207,
+      "sha256": "eaced836d4a6d8a9581103c5e2bfe28120ed472b96d67534ab5e8576114150ce"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/parts_first.png",
+      "bytes": 14029,
+      "sha256": "67e45f1c1bee011650f8db82f39fab58b4b587feb2ee1834263d2a162c358b15"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/parts_heading.png",
+      "bytes": 4004,
+      "sha256": "f227fb9000763d5f74baf62fa98b053d7b03541907077606853bd070b9143fd9"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/parts_second.png",
+      "bytes": 13174,
+      "sha256": "88033266b9a8446c2429921bf6a1aaa5f84e51bbf5239fdecb617ec306d4e3d5"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/play_ok.png",
+      "bytes": 2769,
+      "sha256": "df02e16bca1332a106bd960eb6f5b3ac1fd90269c59c39bbb87a5f151bd80125"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/play_title.png",
+      "bytes": 11252,
+      "sha256": "0fb331e95093d9c24d86400a5110e047b6f33769caa88da74b2d1730ab64331c"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/return_title.png",
+      "bytes": 6279,
+      "sha256": "020b22a971698e79f1ed80bf68c07c7b9ea63b1be6edbf4b88ba5c8b60cbacb4"
+    },
+    {
+      "path": "MaaUma/assets/templates/story/voice_heading.png",
+      "bytes": 3062,
+      "sha256": "cf7aa4c7c2570e9c544fc4cb8e92cf0cdd41081574a2603821e5f21f46f07aac"
+    },
+    {
+      "path": "README.md",
+      "bytes": 53694,
+      "sha256": "51cc8257734ecf2be3d2091ed3dcddb5a501b8aaee4777b2c36539adab0489e6"
+    },
+    {
+      "path": "docs/development.md",
+      "bytes": 19480,
+      "sha256": "ea0775af3bcc749cb17443a8429faa3a80f6c654ce9286e952d9272d4208020f"
+    },
+    {
+      "path": "docs/feature-supervision-checklist.md",
+      "bytes": 39863,
+      "sha256": "d6d55376111f32f219e8772acf3435c15148ead212ee7f5e3d4071baf1e95d62"
+    },
+    {
+      "path": "docs/github-publishing.md",
+      "bytes": 2311,
+      "sha256": "0eb1b7fdfa37e8a41d999cca940658c6e5882b0746bc171be4727e2a0152cafe"
+    },
+    {
+      "path": "tools/arena.py",
+      "bytes": 47426,
+      "sha256": "8abd922b21d57cd08aeb3f8615dd928643ea980478ec17c4441459023f708177"
+    },
+    {
+      "path": "tools/check_pipeline.py",
+      "bytes": 49138,
+      "sha256": "9f6e4b0a4dfd4e20c13797404abc59f918ea33e29578992ebcd93d34f926b84a"
+    },
+    {
+      "path": "tools/check_readonly_native.py",
+      "bytes": 2303,
+      "sha256": "c9542e46862746ac48d19584baee023a4b8986a29fb81a5cf0e7b946a0ef115b"
+    },
+    {
+      "path": "tools/crop.py",
+      "bytes": 2859,
+      "sha256": "5eeec0ee8885ea36b7167034561f9bce265db1ce103e26b3344cd0cb6a31d3f2"
+    },
+    {
+      "path": "tools/daily.py",
+      "bytes": 1933,
+      "sha256": "ccae0e6b7172f59c489256c625730a3c5deb49a1dc350977da63314b40032153"
+    },
+    {
+      "path": "tools/daily_batch_driver.py",
+      "bytes": 5763,
+      "sha256": "538632489fc398e543efa2177a424d993c4702ba0e7646330fb99557800f02d9"
+    },
+    {
+      "path": "tools/daily_batch_plan.py",
+      "bytes": 19931,
+      "sha256": "b0347a3f0c4a787d6098018fbeabd2199a804bfb3cace9578c7a7caa022589bc"
+    },
+    {
+      "path": "tools/daily_batch_reconcile.py",
+      "bytes": 9183,
+      "sha256": "954a92454efc65f6f0f79b3b8dbf50ab8473f92b5948afacbffa92d931c5ded4"
+    },
+    {
+      "path": "tools/daily_batch_submit.py",
+      "bytes": 9803,
+      "sha256": "188dba59487e9f5d8cd21012902258c0ea5bab4cb00df78160e76b6d11dcfe32"
+    },
+    {
+      "path": "tools/daily_date_notice.py",
+      "bytes": 1848,
+      "sha256": "b5927e3f4f4ea6193980f9af1e5fc795e88ce026d276fb3b16cc2fc10cd2235f"
+    },
+    {
+      "path": "tools/daily_device_source.py",
+      "bytes": 3344,
+      "sha256": "f6967f81455f7286b4f98fbd7d6761e8af7ddb6ce0037360f4db50fb9ef1b359"
+    },
+    {
+      "path": "tools/daily_difficulty_catalog.py",
+      "bytes": 9267,
+      "sha256": "8268426bae709be03922b6ba8412ad7d33bfb16b6dbc54415ca76f7e806ee289"
+    },
+    {
+      "path": "tools/daily_execution_test_fixtures.py",
+      "bytes": 453,
+      "sha256": "c6d68f41500c0891ce40b32b6f26fbdadb6f314897315b5c41843fa2a7aec454"
+    },
+    {
+      "path": "tools/daily_filter_acceptance.py",
+      "bytes": 13534,
+      "sha256": "c38c59af6ce829a9e2510d25069d1cf56a4ae9461ef7784f91f3ef478fa3a958"
+    },
+    {
+      "path": "tools/daily_filter_correction.py",
+      "bytes": 10786,
+      "sha256": "1861ebdc12bbb5a9420fefcac69dcecdf4e36da3068b70bb5a10ab2cb278fff5"
+    },
+    {
+      "path": "tools/daily_final_confirmation.py",
+      "bytes": 4407,
+      "sha256": "8131b014d709363ddc4afa8c29452148bbe825d481ff1086ce36deb597da5089"
+    },
+    {
+      "path": "tools/daily_home_identity.py",
+      "bytes": 2451,
+      "sha256": "fa7aecefbe59cfb44bc9a5f5082ec0b9f25c8c9b760c70b9a50a91a8c6981e83"
+    },
+    {
+      "path": "tools/daily_home_start.py",
+      "bytes": 862,
+      "sha256": "50ec19162e90b1fa0528f3bcbd1e50bff57529e2e42631a6cb67f24e4c1fd564"
+    },
+    {
+      "path": "tools/daily_login_reward.py",
+      "bytes": 1609,
+      "sha256": "b388a6c3470ac0b0b105cd90b15c2f6c5b71ff808ca555861ae2f861da3b1ea6"
+    },
+    {
+      "path": "tools/daily_race_content.py",
+      "bytes": 3191,
+      "sha256": "0874f53336782925302c3e5e107a6c6c926814874516beeffbee2cce6a1e9e93"
+    },
+    {
+      "path": "tools/daily_race_control_ocr.py",
+      "bytes": 2072,
+      "sha256": "2c760f77fde99e6c0780b970bd7959a86bd9b73410cc6686e69b4e8cae740b61"
+    },
+    {
+      "path": "tools/daily_race_entry_ocr.py",
+      "bytes": 4368,
+      "sha256": "157b5a1c776cabd4e68818593b5cef3271e7379ee78701450f66def4b4efcaa1"
+    },
+    {
+      "path": "tools/daily_race_navigate.py",
+      "bytes": 21971,
+      "sha256": "51e184d611e61c38876e4b2fd6fa2e62ac36ea3872dddbb0a2c69b7c538f4169"
+    },
+    {
+      "path": "tools/daily_race_plan.py",
+      "bytes": 14348,
+      "sha256": "21a45024fc1426069dc8aae84bd055b5b39a74ca36dddf696aa926fb64e290bc"
+    },
+    {
+      "path": "tools/daily_race_probe.py",
+      "bytes": 7358,
+      "sha256": "04eaed7d45baac71d404da455bca78e0adcb9c15f49731230796da04330d9a0f"
+    },
+    {
+      "path": "tools/daily_race_run.py",
+      "bytes": 11485,
+      "sha256": "482b1d7137b55a7d046cf6426403b001412a258ac52052d1564656704c7e7829"
+    },
+    {
+      "path": "tools/daily_race_settings.py",
+      "bytes": 7171,
+      "sha256": "7d5425521af8693a8298d360dcaee7358f5e8c82c2f9906236796b92c5cd43d2"
+    },
+    {
+      "path": "tools/daily_race_settle.py",
+      "bytes": 14767,
+      "sha256": "00e8217b024bd8e487f3b0c87a86c422586c96e22d59135385a329721946c47f"
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "bytes": 16570,
+      "sha256": "90b1bcf8c99f11be59ee7173c9a663b880da50723f373a4fe389cefc1be88506"
+    },
+    {
+      "path": "tools/daily_selection_handoff.py",
+      "bytes": 5543,
+      "sha256": "6858ff0a300f765cbaf42613d6ea180ab7aa33a9e53935fc7c47b1a98b048e29"
+    },
+    {
+      "path": "tools/daily_selection_research.py",
+      "bytes": 6126,
+      "sha256": "9a86298f1a9856f55b09b083ce2c5cacc5e3295c632e9ef4b6d6362588c9ed01"
+    },
+    {
+      "path": "tools/device.py",
+      "bytes": 8618,
+      "sha256": "73dfde7cb4842ce0948cfb8c5d7f35b05e5f4fa17862d0126150c7f261a19f33"
+    },
+    {
+      "path": "tools/device_lease.py",
+      "bytes": 1819,
+      "sha256": "b190e5dcef587e228e9eaa41c37176d738d430b2428db36b447a9895bc0b4799"
+    },
+    {
+      "path": "tools/feature_runtime.py",
+      "bytes": 2166,
+      "sha256": "2306d9c84221506d61da28617aa99f4fda3d1ef2119d8a1c4f0a90bac9f2298c"
+    },
+    {
+      "path": "tools/feature_state.py",
+      "bytes": 15251,
+      "sha256": "2404ce0870794d26aeb546fc8a9fcd5a2bff9211f776d0288eda58accaf05793"
+    },
+    {
+      "path": "tools/fetch_wheel.py",
+      "bytes": 1700,
+      "sha256": "1be7502abe682bbba758446386b64a767bedfb38860e5ee8bdb32521d0cb1976"
+    },
+    {
+      "path": "tools/game_loading.py",
+      "bytes": 3717,
+      "sha256": "5065e43344738759255dc84d592833d54aaa225138e2abc9d617e79136d9d7e7"
+    },
+    {
+      "path": "tools/game_maintenance.py",
+      "bytes": 1362,
+      "sha256": "79694f3df8d9c2fc2d41bb5353d6ea57c6b52a3751aefff666ea5912d101af80"
+    },
+    {
+      "path": "tools/grid.py",
+      "bytes": 1824,
+      "sha256": "5845088b5e9398d9a4d8ba861757111cb03d131674c9281f38d49bacc3d285aa"
+    },
+    {
+      "path": "tools/gui.py",
+      "bytes": 4277,
+      "sha256": "38845c127a6eeb31795fceec92c56968ee24a4fe4c3ca72828c96d47b23abca6"
+    },
+    {
+      "path": "tools/legend_catalog_bottom.py",
+      "bytes": 3681,
+      "sha256": "185b470c214c034217a3c9d3f8460fab5ab80d639165a6acd7f571fb4e833149"
+    },
+    {
+      "path": "tools/legend_catalog_bounds.py",
+      "bytes": 2716,
+      "sha256": "f3974f01753e96f88897468717c0cfe8f98c964ec6a349ee69c565c025caaa80"
+    },
+    {
+      "path": "tools/legend_catalog_capture.py",
+      "bytes": 6317,
+      "sha256": "62d8bf1b6b5a6c316417d8480586da68a75e32f44b67cdf3d295fb769b8e34d0"
+    },
+    {
+      "path": "tools/legend_catalog_handoff.py",
+      "bytes": 5377,
+      "sha256": "9d4e4c7d0e0431fb07509098065aff7fe9964c3f692e125e9e636ac3b59bf2ee"
+    },
+    {
+      "path": "tools/legend_catalog_layout.py",
+      "bytes": 2749,
+      "sha256": "90264ebd9c04280f836e10e345c60998b7100c3737174d6aee7b10a24283cb5c"
+    },
+    {
+      "path": "tools/legend_catalog_marker.py",
+      "bytes": 4912,
+      "sha256": "2cba323f152e74b179ae12762c2e4d2b05def6faf38e220a6f99b101c9d2b90d"
+    },
+    {
+      "path": "tools/legend_catalog_name.py",
+      "bytes": 4403,
+      "sha256": "47a5817a76cbc29225082efe2993c6d6b46faf70abef7f52b11cefb90d56a5a3"
+    },
+    {
+      "path": "tools/legend_catalog_navigate.py",
+      "bytes": 7035,
+      "sha256": "1b8d7c2a0bafa2d4baf85c2df31a1ebcc9124ca124df9940bcc17ba159624311"
+    },
+    {
+      "path": "tools/legend_catalog_no_new.py",
+      "bytes": 2605,
+      "sha256": "59bc4d9261970472e9dee300c1b2bb6eb5547c02a1be7209b21b1e80ae700136"
+    },
+    {
+      "path": "tools/legend_catalog_ocr.py",
+      "bytes": 4719,
+      "sha256": "61a7b9d46293abc81cecf25a733c3b43aa7c246a9d2de845a429534e2586dd3b"
+    },
+    {
+      "path": "tools/legend_catalog_overlap.py",
+      "bytes": 1709,
+      "sha256": "0ed64f6e8e0f2058c22d734930d27ee071038627c350d41d509fb05e8a32c7a4"
+    },
+    {
+      "path": "tools/legend_catalog_research.py",
+      "bytes": 9517,
+      "sha256": "02463218767d8eec3eb7f3cd910f2d22a082cff29e8ad6429ad93a8071c17e32"
+    },
+    {
+      "path": "tools/legend_catalog_return.py",
+      "bytes": 6776,
+      "sha256": "2de65a81fa693cf6f2e1d323368219ae07da5fbb103cd6fbfa37c02bfbfe49f2"
+    },
+    {
+      "path": "tools/legend_catalog_scan.py",
+      "bytes": 6269,
+      "sha256": "606b2883636a30b487c0ca9f1deb9c5ac6efcf110ea5cbdcf7c569ff48e07997"
+    },
+    {
+      "path": "tools/legend_catalog_scroll.py",
+      "bytes": 7538,
+      "sha256": "e9df1da8a6ab7a1d017c18dfff0eebff1a1ac07dc8cd8590b552a6c861d41b76"
+    },
+    {
+      "path": "tools/legend_catalog_sequence.py",
+      "bytes": 1995,
+      "sha256": "8650fe28bc3fc150d7d945f04b09b03b259fdc2ecb3b35cd3feec7698c6b80ea"
+    },
+    {
+      "path": "tools/legend_catalog_target.py",
+      "bytes": 6593,
+      "sha256": "3246469e5e6218ce032b714e7f884f1f5474a386dd688b8049576760ea0f8140"
+    },
+    {
+      "path": "tools/legend_catalog_target_name.py",
+      "bytes": 1514,
+      "sha256": "4755173bbc8aaac1937633f3dbe816c4235e444f583a8700314bf3d3fc871a3d"
+    },
+    {
+      "path": "tools/legend_detail_ocr.py",
+      "bytes": 1725,
+      "sha256": "7d1205c68ac5b53463d1e5db944d933a239a90a0387f553a9448538a186bdeda"
+    },
+    {
+      "path": "tools/legend_driver.py",
+      "bytes": 6822,
+      "sha256": "cfd7a02c2715071ed59cc23703af5981fb0dd0b7c435a23994204560464d3819"
+    },
+    {
+      "path": "tools/legend_live_adapters.py",
+      "bytes": 14179,
+      "sha256": "5309d37f6495432a589b16711f24441ad1b20ec6f455a233bd558776374a0fc7"
+    },
+    {
+      "path": "tools/legend_name_run.py",
+      "bytes": 9173,
+      "sha256": "5e473054f1fa5719c63d82baf6e36bf2a0855b6500f8619a0bdb22ddeb5f8ec9"
+    },
+    {
+      "path": "tools/legend_named_catalog.py",
+      "bytes": 5710,
+      "sha256": "916f5ac76d3ce234f4804cb4f3ca830a88f92da54892f796657a00a1b001004e"
+    },
+    {
+      "path": "tools/legend_new_run.py",
+      "bytes": 3610,
+      "sha256": "552301472ed4eaf6a6390975d5082338dc072e68090d9487f3031d4de77b3a5a"
+    },
+    {
+      "path": "tools/legend_new_select.py",
+      "bytes": 3798,
+      "sha256": "ecd4a7ca6979f646a11528d27ca4619dd3ce0c88a628efb419c32006dd46f3ec"
+    },
+    {
+      "path": "tools/legend_outcome.py",
+      "bytes": 1993,
+      "sha256": "9d90bb29028fa530fe29f77d3c0a01c2a7eb717dab589f087b63219f7b2e81e0"
+    },
+    {
+      "path": "tools/legend_plan.py",
+      "bytes": 9236,
+      "sha256": "ed010602efaf733c4563b8e74bca5b19d79990e4a53bc59d1cee3e5a1e246c16"
+    },
+    {
+      "path": "tools/legend_race_chain.py",
+      "bytes": 10132,
+      "sha256": "27ceee7da138221dec77e6a26f18c19605baa52763ef853abe4e3a8f37c8508b"
+    },
+    {
+      "path": "tools/legend_race_ocr.py",
+      "bytes": 7895,
+      "sha256": "4f33a637a2a2762d651206610b79219584f9cf75cb59f78841960daf23bfb463"
+    },
+    {
+      "path": "tools/legend_race_research.py",
+      "bytes": 10002,
+      "sha256": "73427141445ebe82b473f738577a3b1de6d581efcd17b866ebae1cc0d72f2d19"
+    },
+    {
+      "path": "tools/legend_relocation_research.py",
+      "bytes": 6914,
+      "sha256": "5026a05d41c9382d8f0b86899c19b27980eaacc270501ad4e3b9c33d44644a3a"
+    },
+    {
+      "path": "tools/legend_return_research.py",
+      "bytes": 7889,
+      "sha256": "55f95ca3ed20d7d9c731b49653a8db1aa6bc8fc65facdc2f944e1c3b5870739b"
+    },
+    {
+      "path": "tools/legend_return_select.py",
+      "bytes": 9372,
+      "sha256": "0d10653938853c5b4bb40b4aef7d824942171a04700d203ec0f301bde62b3d7f"
+    },
+    {
+      "path": "tools/legend_return_sequence.py",
+      "bytes": 9054,
+      "sha256": "c892728b09738c3891bac824f15ea06ae8242efd1f4bd2ff715e4721707a1d8e"
+    },
+    {
+      "path": "tools/legend_run.py",
+      "bytes": 7578,
+      "sha256": "b1e837c8cfb8dde6d0e02ced872e15db864fbe7f629d45b42b74a8e36b3afd04"
+    },
+    {
+      "path": "tools/legend_saved_ocr.py",
+      "bytes": 2809,
+      "sha256": "a3963b806cca808f2f389cff79afe3a4cceb6b3208e3ee8140d0a9c59aee49f2"
+    },
+    {
+      "path": "tools/legend_selected_handoff.py",
+      "bytes": 2868,
+      "sha256": "5bd35b6a83e845610c660ed44b5797ef5c1dcb5177769cac19596f6bc56d9dce"
+    },
+    {
+      "path": "tools/legend_selected_run.py",
+      "bytes": 14785,
+      "sha256": "7431b275f65f326eee502731708fb8dde86cf7a9daae40b28ab3f9a87f37e11e"
+    },
+    {
+      "path": "tools/legend_selection_research.py",
+      "bytes": 7237,
+      "sha256": "28ca3b0aa18757e6b10f0f7f86f807818fcc14170194ffc7d631ef4830bb4a56"
+    },
+    {
+      "path": "tools/legend_store.py",
+      "bytes": 12160,
+      "sha256": "8e0128199616cb1994686ff093e9a024fa2d7accd387f5e4554e3ce1e5653725"
+    },
+    {
+      "path": "tools/legend_submit.py",
+      "bytes": 8729,
+      "sha256": "d1dd23f427d46ab04ca6e6f650c8bac6295d40c69e259ef97cdbd7ee27155e51"
+    },
+    {
+      "path": "tools/legend_target_relocation.py",
+      "bytes": 4536,
+      "sha256": "156a27f1399baeab21f7e2a0f9e76a377160cd4e431d863f42cf1d3825e77010"
+    },
+    {
+      "path": "tools/loading_controller.py",
+      "bytes": 4835,
+      "sha256": "ba439f89e8a7d93e0984bdbdaa87272a60ed2e8c6bff5b3a79fed1b13de77e8e"
+    },
+    {
+      "path": "tools/monthly_shop.py",
+      "bytes": 6839,
+      "sha256": "8c8831754420db3f483902982c669b35c8023a9e06efeaaf69ef6f2253d2e8b6"
+    },
+    {
+      "path": "tools/monthly_shop_capture.py",
+      "bytes": 15222,
+      "sha256": "cd46fd2253ccefe967fef57326d6aff91ab04a16d1747aa4ec5b278c8d16816d"
+    },
+    {
+      "path": "tools/monthly_shop_navigate.py",
+      "bytes": 6854,
+      "sha256": "8e06c066dadaad19aadb77b25dea00d47541e18828dd1e86e6fbdb6b1328e73b"
+    },
+    {
+      "path": "tools/monthly_shop_ocr.py",
+      "bytes": 8229,
+      "sha256": "17859d0190184147bfc7af67a2c4b5b128109e02498320d8d269c716b1713f4d"
+    },
+    {
+      "path": "tools/nationwide_tour.py",
+      "bytes": 40537,
+      "sha256": "e51e9ad780ef7775384e59b2a215b98077da2f4e897f3a302fb54418cf2c3d11"
+    },
+    {
+      "path": "tools/nav/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "bytes": 8876,
+      "sha256": "7a8e192d9b47e495c56c91538673dc40147b2e75e8a3c16c2ca2f07c89500c4e"
+    },
+    {
+      "path": "tools/nav/capture.py",
+      "bytes": 3033,
+      "sha256": "b575f8d3ba4d0987fad655ed7f2c694ab53e1fd45d1284973811a5a0868ee3bf"
+    },
+    {
+      "path": "tools/nav/identify.py",
+      "bytes": 6354,
+      "sha256": "2277bedde20425f859b62bdf673b00cd03bb0290a9762458f507f15c7f1c7e06"
+    },
+    {
+      "path": "tools/nav/imgmatch.py",
+      "bytes": 5561,
+      "sha256": "bc35f6b23a1b7342243d5983949bfbf1429f3a031c384941d21d3ace27cf28e4"
+    },
+    {
+      "path": "tools/nav/screens.py",
+      "bytes": 15147,
+      "sha256": "9380879aab418b42db9540f1adb66e4ce5fc8f8089ce5491ba01f4c75cc96616"
+    },
+    {
+      "path": "tools/nav/selfcheck.py",
+      "bytes": 7224,
+      "sha256": "aaa48ab88da60ab7eb44cedefeb53969f69435d102d701520a528d91b7300ef6"
+    },
+    {
+      "path": "tools/nav_lib.py",
+      "bytes": 36129,
+      "sha256": "6a63da5d4e8726b99acb010a878cc15af2a9ac8ddadfb9bd6102d11ca63057fa"
+    },
+    {
+      "path": "tools/navtrace.py",
+      "bytes": 15430,
+      "sha256": "b178972665efd99b742f53a0b554b2bea212a7303b825e812eb7a0b08e1e6f97"
+    },
+    {
+      "path": "tools/ocr_dump.py",
+      "bytes": 2977,
+      "sha256": "43e8fab5943c890a4a92b7ff2283ef569e049343bf0da9b4eea3ab636b56df1d"
+    },
+    {
+      "path": "tools/ocr_server.py",
+      "bytes": 5611,
+      "sha256": "e6c256752274f95a64321818cae3c0d1a130bbc311fb06474337e488d5bc41c4"
+    },
+    {
+      "path": "tools/power.py",
+      "bytes": 6327,
+      "sha256": "673deb37bb4f74532f822336d083749ed69442f57b3fd83067fbdb7fa7d90b74"
+    },
+    {
+      "path": "tools/race_character_filter.py",
+      "bytes": 11450,
+      "sha256": "aeaff08f907da52bf5c58ec0534ac92fd2abe3be222d3e96de732ea9ccbfc575"
+    },
+    {
+      "path": "tools/race_character_navigate.py",
+      "bytes": 6267,
+      "sha256": "d1dc30b0a130ba3c6e2b1ece37b604f6645adf8a3b5c9831e9b6d85c3b11d4d9"
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "bytes": 19838,
+      "sha256": "e008bb11d441705217429689338ff85b2b7f428ff5ae42ba5d50711bab061aea"
+    },
+    {
+      "path": "tools/refill.py",
+      "bytes": 49567,
+      "sha256": "d37a5e576cd813564d0a5b99552a2c8b7208f8a821ccf9b29c7c4c37c793317b"
+    },
+    {
+      "path": "tools/release/INSTALL.md",
+      "bytes": 4761,
+      "sha256": "9aa0d0b8d3a5f3847815065c72b3e829cb2b6afa1ac82ae730d92b56720166c0"
+    },
+    {
+      "path": "tools/release/THIRD_PARTY.md",
+      "bytes": 1894,
+      "sha256": "bbcb48159948e52c21a2096e724ff0a918e476b5fe3f056f63972cc1c7fb37a4"
+    },
+    {
+      "path": "tools/release/check.py",
+      "bytes": 11208,
+      "sha256": "b8ea1e8a20d88b4d2c41fce0cc936c4fefa176dbc1bea5647f9180f3e1d31114"
+    },
+    {
+      "path": "tools/release/device-local.example.json",
+      "bytes": 349,
+      "sha256": "2729058c4b985c6707f46af6e16f55e422f3c581daefacf63d7fe8cd4c2960d8"
+    },
+    {
+      "path": "tools/release/manifest.json",
+      "bytes": 26108,
+      "sha256": "5c6abf325b5fa14a9f3a8e05de8037c9299ce7d964f803365b083f8a337bcb47"
+    },
+    {
+      "path": "tools/release/requirements-observed.txt",
+      "bytes": 271,
+      "sha256": "cdd728d233f69dd6f92251dc9fac9c09cb5f625cfe1d6e2954fa1e5a6bc86293"
+    },
+    {
+      "path": "tools/release/scheduler.example.json",
+      "bytes": 1836,
+      "sha256": "1c44275b02c5a35c1ca088664bfc48893f4894076178ddba8ed6a8065b73e64e"
+    },
+    {
+      "path": "tools/release/test_check.py",
+      "bytes": 10692,
+      "sha256": "8b5748848608a8372561310fd7d23fcfa513cbcd5367e3701ef72dde1b774336"
+    },
+    {
+      "path": "tools/replay.py",
+      "bytes": 14173,
+      "sha256": "37883765dfe273b598695c1c9b4b7f105d2bd1d23473b8e07ea068758cfad1de"
+    },
+    {
+      "path": "tools/research_arena_nav_corpus.py",
+      "bytes": 1356,
+      "sha256": "06a64c75a6237f2ff2d1a9861f1949b9fc1c475d7e36d396b52dc1875cf48f8d"
+    },
+    {
+      "path": "tools/research_arena_same_frame.py",
+      "bytes": 555,
+      "sha256": "9a64dc32452e67c0c3b39651ab32b6b46bb4562fcc87389010bb133210ba582b"
+    },
+    {
+      "path": "tools/research_offline_nav_ocr.py",
+      "bytes": 1171,
+      "sha256": "d3914c2895548f70295a601175c95346a9c7ecf129b7c16ade35d436b7797512"
+    },
+    {
+      "path": "tools/restart_game.py",
+      "bytes": 23902,
+      "sha256": "fc1c67467ed31800b73fd0a60663d9372924000294a8c5d2222a2dda27932fc0"
+    },
+    {
+      "path": "tools/run_task.py",
+      "bytes": 5779,
+      "sha256": "d0978f7831f11bef192fa04058ca4e1db7f60c0ab977032251081192b78b7c58"
+    },
+    {
+      "path": "tools/runs.py",
+      "bytes": 40267,
+      "sha256": "98d66ee79907d14a43475fe734b5c2172158e5433faeac60ac0ed1aa85564930"
+    },
+    {
+      "path": "tools/selfheal.py",
+      "bytes": 29303,
+      "sha256": "e72d8a98f6e4472a2f4e58fdaba963ddede276e1f60d15037d00aebcc526032c"
+    },
+    {
+      "path": "tools/shop_catalog.py",
+      "bytes": 7110,
+      "sha256": "b5a9ccf122c6781d078038541c2b40674f99a9bd26c4ae3824fb05c2b19bd7db"
+    },
+    {
+      "path": "tools/shop_catalog_integrity.py",
+      "bytes": 18191,
+      "sha256": "ecae45e0c3668fb1c825e75f27eaf276736fc40c2f14fbcd15616f4f6b0b5862"
+    },
+    {
+      "path": "tools/shop_catalog_rows.py",
+      "bytes": 7119,
+      "sha256": "14aa6f5f6e629c71210339142f7d579a0a57ea36c99265069054f7389d3dd117"
+    },
+    {
+      "path": "tools/shop_catalog_status.py",
+      "bytes": 4679,
+      "sha256": "30b4102f892378df43b40af847ea718367f08dc27ead5d49896b4eb2178de5ed"
+    },
+    {
+      "path": "tools/shop_clover_modal.py",
+      "bytes": 3652,
+      "sha256": "3417f155f80ee00dbb9b8a07f3e592476ac6467a67da5a73d63686101f446c1c"
+    },
+    {
+      "path": "tools/shop_clover_receipt.py",
+      "bytes": 5334,
+      "sha256": "09c0b3e982a80d6b9a40335860061c91edeb6c236ce5a4b786f28389e342463a"
+    },
+    {
+      "path": "tools/shop_config_status.py",
+      "bytes": 917,
+      "sha256": "b7cbc786518a01fe379b32d4b6e480ae14568cb3c2bca84d00df7256b80c0d4d"
+    },
+    {
+      "path": "tools/shop_driver.py",
+      "bytes": 5698,
+      "sha256": "c52adfdefd253405e36466c48d2e1e78dc7ed124e0c1daa001b175b209444775"
+    },
+    {
+      "path": "tools/shop_ledger.py",
+      "bytes": 15917,
+      "sha256": "dcdaac4dbf8fda0977e5d4084d545fa601e8c314044cf5bc0455b49844f81c7d"
+    },
+    {
+      "path": "tools/shop_live_adapters.py",
+      "bytes": 26005,
+      "sha256": "be595e9fc306915b8e98037bd13c76736509fb18ce6ca8097d7ddb7c03109d2e"
+    },
+    {
+      "path": "tools/shop_locked_coverage.py",
+      "bytes": 2404,
+      "sha256": "6adcf3ce97758e29551a153235126977780c0922460ff38e4a0ae1e75ddd55e5"
+    },
+    {
+      "path": "tools/shop_prepare.py",
+      "bytes": 5208,
+      "sha256": "7d019355b937385c7a276eaec76bdc8c0b836267fc14a5df5045a40e4784810b"
+    },
+    {
+      "path": "tools/shop_prepare_store.py",
+      "bytes": 1854,
+      "sha256": "be81370ce58c63729d8dd35bfa2e6d2b8e8269110d6c1aa41ece56a1033b67c6"
+    },
+    {
+      "path": "tools/shop_preview_run.py",
+      "bytes": 6540,
+      "sha256": "595cd9b0980794e96497b93f618461dbe49eccaac6a703fd8053d07bd5635cac"
+    },
+    {
+      "path": "tools/shop_product_selection.py",
+      "bytes": 6069,
+      "sha256": "075e43bd594a95de7fad3fa78c546f4ed22181ab7cfe6b18649c9c899e03e4b9"
+    },
+    {
+      "path": "tools/shop_quantity_preview.py",
+      "bytes": 4959,
+      "sha256": "e95ae015764d4d479c061c8391bb6ddbbe6662b3da48dc2f266939f114ce4b03"
+    },
+    {
+      "path": "tools/shop_quantity_selection.py",
+      "bytes": 5199,
+      "sha256": "6a9fa44f292a005c46f0ebe3b7c772a9fd171b00ebd3f648857bce2e4d93bec5"
+    },
+    {
+      "path": "tools/shop_request_api.py",
+      "bytes": 1330,
+      "sha256": "cc1022bd482c8795c3d9aa2a083e85eb5963ad39f6d29d496396a69c153ed4bb"
+    },
+    {
+      "path": "tools/shop_route.py",
+      "bytes": 3370,
+      "sha256": "c1081fa300dd3b1c01fbe4edc662264c31d028a4bdc978ac5ab0482e121c9f1e"
+    },
+    {
+      "path": "tools/shop_run.py",
+      "bytes": 6578,
+      "sha256": "daf98841d6cc04325fbd3b814e1538e196e422a50878e42b2a8a2d0c34669641"
+    },
+    {
+      "path": "tools/shop_submit.py",
+      "bytes": 8081,
+      "sha256": "e4b843a6770603e4b1d1bd1deb41afcfdc664a4ff1ed6b69fc141f4d3cbe0ffa"
+    },
+    {
+      "path": "tools/skill_buy.py",
+      "bytes": 19286,
+      "sha256": "fb967d5f2d28993a059fe5d333fd9fdff1b1fb46c69d00d1a5fd74865dd7cf44"
+    },
+    {
+      "path": "tools/skill_probe.py",
+      "bytes": 4638,
+      "sha256": "419e71625f1497523e8c784593e14409a3d982f6f58446bd74db3f8a691779f6"
+    },
+    {
+      "path": "tools/story_action_submit.py",
+      "bytes": 9713,
+      "sha256": "57b43a0b9cb28cde372d1c38104aca4baea8796de580509fc3f394ea0da9612b"
+    },
+    {
+      "path": "tools/story_catalog_content.py",
+      "bytes": 2555,
+      "sha256": "1c2f7354cf5c55f3b860bd2a4a578444ca549c9c37789c2a72524416440a2dce"
+    },
+    {
+      "path": "tools/story_catalog_navigate.py",
+      "bytes": 5177,
+      "sha256": "3c48e70655d083ac4e3940181b042200a1548f4df55399b4d784f0e6ce863507"
+    },
+    {
+      "path": "tools/story_catalog_ocr.py",
+      "bytes": 6509,
+      "sha256": "98c3c813bf72d0f7636e01255960740d025ec4e6e8aaac2753bebcfc1e57a77f"
+    },
+    {
+      "path": "tools/story_catalog_ocr_navigate.py",
+      "bytes": 6596,
+      "sha256": "17636bd8fe583b345007dcb3e32091cfd4102cf28c7e4074797ebf72be112e58"
+    },
+    {
+      "path": "tools/story_character_batch.py",
+      "bytes": 6557,
+      "sha256": "36da3872159c3ba9c80121a51dd986fb432abb59d3255411987c386c88d24808"
+    },
+    {
+      "path": "tools/story_character_cards.py",
+      "bytes": 2598,
+      "sha256": "97319f37156127f7e71231a0aa9b3b29ea846feec366d468f8f362508bd373a1"
+    },
+    {
+      "path": "tools/story_character_chain.py",
+      "bytes": 6670,
+      "sha256": "8e90be57ed7ee597ec5e0b67d04ec2171a1436a09f37c140591f145fbd6a720e"
+    },
+    {
+      "path": "tools/story_character_discovery.py",
+      "bytes": 2389,
+      "sha256": "e3efe7f4635e3da321e86eefd5ed873e5caee6faf32faf54bc62660c963e03f2"
+    },
+    {
+      "path": "tools/story_character_entry.py",
+      "bytes": 13129,
+      "sha256": "7ff3420dc72a0194148ae0644a752846a83b5bc65294a68e245d877102905e13"
+    },
+    {
+      "path": "tools/story_character_live.py",
+      "bytes": 6844,
+      "sha256": "8b95db2065bb7472604b2af45371ea47811799d8ad1d74108f47a91099800036"
+    },
+    {
+      "path": "tools/story_character_navigate.py",
+      "bytes": 8048,
+      "sha256": "46d2719d72ba4567d9e2afe4e9480d97d452e0d066eb3825d8db13d37e3ce263"
+    },
+    {
+      "path": "tools/story_character_pages.py",
+      "bytes": 5845,
+      "sha256": "e35e2435c323129432976b150767feb6fb6f9db8a66b9f378086841e63737d68"
+    },
+    {
+      "path": "tools/story_character_preview.py",
+      "bytes": 5405,
+      "sha256": "33f8f8fe222b25a5ae6c989f4f2fe57500418ff64c60be1a3ae83876c04001ff"
+    },
+    {
+      "path": "tools/story_character_route.py",
+      "bytes": 19194,
+      "sha256": "8a8e5feb537477df096155fb4c27fec3edf8e84af859699230941e04f3528ee1"
+    },
+    {
+      "path": "tools/story_character_rows.py",
+      "bytes": 5274,
+      "sha256": "631eb77ea56a3296f18583a9848ed7c5a7c6b535e72b53af0be769c07cc3b9e1"
+    },
+    {
+      "path": "tools/story_character_screen.py",
+      "bytes": 5146,
+      "sha256": "05ad81dbb14d92a6a35c4aab917677a6a89c3bc024dde985729ee75bbf9acb32"
+    },
+    {
+      "path": "tools/story_character_start.py",
+      "bytes": 6629,
+      "sha256": "e8532ece352682e938181cdad179132fa4938dd91656cae160ff7bde2ce15008"
+    },
+    {
+      "path": "tools/story_character_status.py",
+      "bytes": 8097,
+      "sha256": "f49d9121cd1c6f81f3615154965d0334840a30555e394477f0ab3f89cff484e8"
+    },
+    {
+      "path": "tools/story_character_traverse.py",
+      "bytes": 3611,
+      "sha256": "577f616088f52f506f36380cd9c800a4fb340d643cd49e1f1f93944a6aceefd4"
+    },
+    {
+      "path": "tools/story_dialogs.py",
+      "bytes": 5852,
+      "sha256": "075140721188bbe53cd93aef9de9bf9715fedb7b20fd3f06a0ade1264fa7f0b1"
+    },
+    {
+      "path": "tools/story_discovery.py",
+      "bytes": 5434,
+      "sha256": "8ebec702d2bde7584d20aa2f51f09d7581c712cc00baa819458c97c0f563424d"
+    },
+    {
+      "path": "tools/story_discovery_binding.py",
+      "bytes": 3294,
+      "sha256": "2a693a70d8b0d95c905a845665b13944a105d151736fe8de00a0862f56892d74"
+    },
+    {
+      "path": "tools/story_driver.py",
+      "bytes": 5085,
+      "sha256": "d52e812cc18f2467ebb84a8e2c92ad9bdaeda1be48854405631bffab0865bce8"
+    },
+    {
+      "path": "tools/story_followup.py",
+      "bytes": 1054,
+      "sha256": "2b01011d411a37c1222f37826516cd5474524b055e8d3c9ef0aaa25e47d853b2"
+    },
+    {
+      "path": "tools/story_live_adapters.py",
+      "bytes": 18075,
+      "sha256": "5e61631ed5f141d46318f390ae8ae9fe10a11d943ca432a0ee4f92accb3996c0"
+    },
+    {
+      "path": "tools/story_live_binding.py",
+      "bytes": 6910,
+      "sha256": "6209f06a5ced0dfa7c3e819efb677be32c330aeedf2676bc97d1c7c908a45cf3"
+    },
+    {
+      "path": "tools/story_main_discovery.py",
+      "bytes": 4815,
+      "sha256": "6669fd5d38302c6bc500df1d75bfada9c88fca1697a2f1281f8f7d0d38612ef1"
+    },
+    {
+      "path": "tools/story_player_ocr.py",
+      "bytes": 5512,
+      "sha256": "4488f47796f5693520e33a1d6890f2cdbfeef776a7a0f8598401886f964af754"
+    },
+    {
+      "path": "tools/story_probe_review.py",
+      "bytes": 7827,
+      "sha256": "9ea0aeac15a84ca50c357d3830301be7b2ac53687ba62be45f32155697a1e209"
+    },
+    {
+      "path": "tools/story_queue.py",
+      "bytes": 26386,
+      "sha256": "7bb87c7f3172bb6624611163aeaa28b5400d6d22d0982d200b2acfeb8f97e129"
+    },
+    {
+      "path": "tools/story_race_evidence.py",
+      "bytes": 1254,
+      "sha256": "2a7a1fa79be97d3f36ced09840b23c7d755147a7856b7f1966c5d0359435b33e"
+    },
+    {
+      "path": "tools/story_race_request.py",
+      "bytes": 5228,
+      "sha256": "ec0f967501cf89286115a60fd0f5f952fba3f9203bddaa8317280f56ad42e59d"
+    },
+    {
+      "path": "tools/story_race_selection.py",
+      "bytes": 6513,
+      "sha256": "61783337b3fb95c3ac07ecb6187cdebb4bc67616dc2f6f8ed4d5562ac8da8532"
+    },
+    {
+      "path": "tools/story_race_status.py",
+      "bytes": 4866,
+      "sha256": "09bb8e49562765ec8b72e1513315400533087154af86636e6aa7b8078394f210"
+    },
+    {
+      "path": "tools/story_route.py",
+      "bytes": 4117,
+      "sha256": "b3abba097d4becb166c2b00e2122de9ba33e706587488904c2cdd0628e5160fa"
+    },
+    {
+      "path": "tools/story_run.py",
+      "bytes": 10781,
+      "sha256": "24236edcef9a9b828843285b9810c6bff868d84e66b129e7c2905412f9babe05"
+    },
+    {
+      "path": "tools/story_settings.py",
+      "bytes": 1306,
+      "sha256": "36398151c697e8cabb4adf54dd7519cfc6f41f765f53220088ab1023c656b3bc"
+    },
+    {
+      "path": "tools/story_submit.py",
+      "bytes": 7355,
+      "sha256": "0b296e21fca8a52094c17c7694a9b09d1481a4fd452c424e126eb752293ad301"
+    },
+    {
+      "path": "tools/story_verified_store.py",
+      "bytes": 6102,
+      "sha256": "ed52e103dc19b5b3010fbe110d5c43b64f260f209592d734c03425649a67b4a2"
+    },
+    {
+      "path": "tools/task_click_chain.py",
+      "bytes": 5443,
+      "sha256": "ae391c22502f05e8ad7fa08b39aa1e2250000d0eb813b0581ea78bfe8dbd45e0"
+    },
+    {
+      "path": "tools/task_input_gate.py",
+      "bytes": 5909,
+      "sha256": "ba062d82fb509060c6f73171e8363a89075370c65033c01e226d57990afd8c7a"
+    },
+    {
+      "path": "tools/task_loading_monitor.py",
+      "bytes": 8590,
+      "sha256": "597f06e939080fdde6b9016630303300cf18a1865d3a43ffccc260f27e7fea74"
+    },
+    {
+      "path": "tools/team_race.py",
+      "bytes": 12203,
+      "sha256": "7621de4ca317581301284a7dc3577135af2a2781e79a741a29c63dabc21d3501"
+    },
+    {
+      "path": "tools/test_arena_anchor.py",
+      "bytes": 869,
+      "sha256": "338652c265866b95ae0db7e9c7cf62f278f6dfae268e4059212c6075fce40842"
+    },
+    {
+      "path": "tools/test_arena_completion.py",
+      "bytes": 918,
+      "sha256": "7806354a06fcd3d260eddff5690092c920ea915e1357e0a2087023bc5a3fd00e"
+    },
+    {
+      "path": "tools/test_arena_date_change.py",
+      "bytes": 694,
+      "sha256": "af2c18e08bf738eab4d1dab7fbfbd0130dedce63f83267cba47f27b13f016c87"
+    },
+    {
+      "path": "tools/test_arena_direct_results.py",
+      "bytes": 1900,
+      "sha256": "8fa598269a95370df38cd884a4ed14595a139a1d35b418e5f7b33d350364e282"
+    },
+    {
+      "path": "tools/test_arena_done_identify.py",
+      "bytes": 1108,
+      "sha256": "35c833ae7ac123aaaa002487bfc4f8b230ee23231dcfdf07e17ba8bf6c53e206"
+    },
+    {
+      "path": "tools/test_arena_dry_run.py",
+      "bytes": 504,
+      "sha256": "f33c3ae779865bff484583722efb22a3df23f6b9b20bba56d5c6e64ccd18e341"
+    },
+    {
+      "path": "tools/test_arena_entry_guard.py",
+      "bytes": 608,
+      "sha256": "f7cbd70660a735c50b7cf1ec8ff57d25d376ae3b88f2cbdc8cc08b884dc3f15f"
+    },
+    {
+      "path": "tools/test_arena_high_score.py",
+      "bytes": 495,
+      "sha256": "5dccf1178cacb13d9799392cad80125cadcc8abef79997b53d9717e2a4307499"
+    },
+    {
+      "path": "tools/test_arena_nav_template_research.py",
+      "bytes": 950,
+      "sha256": "62eb5d95f46acff8d9f987e79ba16a42215550768d2f514a2c2a3949f7972b50"
+    },
+    {
+      "path": "tools/test_arena_no_action.py",
+      "bytes": 791,
+      "sha256": "2415643becc70842373243df6be10b5ce09103a486075db67c3793ed2ce4d818"
+    },
+    {
+      "path": "tools/test_arena_opponent_fallback.py",
+      "bytes": 547,
+      "sha256": "1024c7183d72fa6c42c9093f3ba29e312d66cfd398786c4f6fbc841cab2aa168"
+    },
+    {
+      "path": "tools/test_arena_post_race.py",
+      "bytes": 2028,
+      "sha256": "156009efb79e7620db72174eff94bdfff7d1c6172bad766b0200a73d344d5ca6"
+    },
+    {
+      "path": "tools/test_arena_promotion.py",
+      "bytes": 1137,
+      "sha256": "37c2a7ef318187842a834bdad8ac5fed7c44ea5a1081de724d6525ebcb95c876"
+    },
+    {
+      "path": "tools/test_arena_same_frame.py",
+      "bytes": 1196,
+      "sha256": "3c494de9e10eae8a237d33e103b11bd052f6500175a23c44516a084d4d9e58ef"
+    },
+    {
+      "path": "tools/test_arena_saved_continue.py",
+      "bytes": 2582,
+      "sha256": "73f13bf064e38413efbb476f778bca0c480fe0b9f55aa0e912fa330d87986ab0"
+    },
+    {
+      "path": "tools/test_arena_shop_guard.py",
+      "bytes": 1766,
+      "sha256": "457032d8b874d5c70ce8c0dceca1f8fa5ffb71b7198b652de9fb27d704597f6d"
+    },
+    {
+      "path": "tools/test_arena_shop_logic.py",
+      "bytes": 642,
+      "sha256": "385592f4f078b51400b7bd8b61f3a3e48a35eaeeb00c7de2ef58c6168a6135ce"
+    },
+    {
+      "path": "tools/test_consume_failure.py",
+      "bytes": 445,
+      "sha256": "311e2617e2edd08a2430b72369b5e9157bfb460997e48eb2716aff7dcf6ae11c"
+    },
+    {
+      "path": "tools/test_crossday_restart.py",
+      "bytes": 2863,
+      "sha256": "6c9ce5cb546fdccb13e6f2bb4c16863e3834f77b7c8f6b60e67bc41be9339956"
+    },
+    {
+      "path": "tools/test_daily_batch_driver.py",
+      "bytes": 15283,
+      "sha256": "f64647a61ef25e9bdff797fcc5b6a10af12964c8cb7fdf5dea852767e73a11d3"
+    },
+    {
+      "path": "tools/test_daily_batch_identity.py",
+      "bytes": 7233,
+      "sha256": "6534c24f66deccd904058b290795b298aa51527dead4c27260e49eb9a3170126"
+    },
+    {
+      "path": "tools/test_daily_batch_plan.py",
+      "bytes": 7923,
+      "sha256": "2246ec9fdaa1f4752e101a6b76a626069ebcedb643be1e563446bb4856decbc4"
+    },
+    {
+      "path": "tools/test_daily_batch_reconcile.py",
+      "bytes": 15056,
+      "sha256": "0b68cfa8974418c4b82eb32217cec5c2ddfa2ab716dbb4c55c52e9013dc7cdc2"
+    },
+    {
+      "path": "tools/test_daily_batch_submit.py",
+      "bytes": 14863,
+      "sha256": "2eeef069241cd1f2501692e8dbc18e9d39ce605392e79ba30c961a5122b5f939"
+    },
+    {
+      "path": "tools/test_daily_batch_summary.py",
+      "bytes": 8754,
+      "sha256": "c63f40bade85fa8be9568ac2a015dddaa1b65d18955439184cd3dd1f0666d2a1"
+    },
+    {
+      "path": "tools/test_daily_catalog_publication.py",
+      "bytes": 5780,
+      "sha256": "a62ba870b43f797086b50a3043037d88815e13e73018d8513ae36ee97c4e2fe7"
+    },
+    {
+      "path": "tools/test_daily_d2_binding.py",
+      "bytes": 9444,
+      "sha256": "6d00218c1ddd37986d4e2520462f96757f1aac6d9ec09a404eea5be207fb212d"
+    },
+    {
+      "path": "tools/test_daily_d2_ui.cjs",
+      "bytes": 4515,
+      "sha256": "0dc2575eb33feddbea7a5c1a7fee24bd4856293c777d9c36922f8ceec30217f8"
+    },
+    {
+      "path": "tools/test_daily_d6_selection_boundary.py",
+      "bytes": 13274,
+      "sha256": "a2b0782f7b2dac37ca8f988a230d151a078c36263efa8d8675aaa209af9b001f"
+    },
+    {
+      "path": "tools/test_daily_d7_settlement_resume.py",
+      "bytes": 10006,
+      "sha256": "e83d5461ef62442c1aff7c71dc709d8737c90797c439f492700caaa0001ca38c"
+    },
+    {
+      "path": "tools/test_daily_date_notice.py",
+      "bytes": 5169,
+      "sha256": "4db78db8d9f235133b7718e56f6f906adf78a3084b936d069a3d90ab3b7fbfb4"
+    },
+    {
+      "path": "tools/test_daily_device_source.py",
+      "bytes": 6638,
+      "sha256": "5d8cbb166ea7b19ad110c98ef81da1ca4855161b02c79fedf4684c37663bbe26"
+    },
+    {
+      "path": "tools/test_daily_difficulty_catalog.py",
+      "bytes": 4256,
+      "sha256": "cf6de2b409f0151c0aa209bead1c4acc42e005d8543875650d7ccf53f6f7122a"
+    },
+    {
+      "path": "tools/test_daily_difficulty_http.py",
+      "bytes": 3303,
+      "sha256": "d39d0331f1274437d26c6ec52b6ec367a5ef118f9e059bee9c699f93c64dad6b"
+    },
+    {
+      "path": "tools/test_daily_feature_state.py",
+      "bytes": 9501,
+      "sha256": "69f947cb77ca9cb02e0d131daeeb6004b3113c60a98c4117ab7afb34b25b361d"
+    },
+    {
+      "path": "tools/test_daily_feature_ui.cjs",
+      "bytes": 9332,
+      "sha256": "bdb74b2e981603d559126ef41447e50a2f46db7c29aba9f087e99f6b6a71a39c"
+    },
+    {
+      "path": "tools/test_daily_filter_acceptance.py",
+      "bytes": 12970,
+      "sha256": "346bdec847e5abfc7087efe101cf369faede87483f2b78a624c03b0dbe1ff615"
+    },
+    {
+      "path": "tools/test_daily_filter_correction.py",
+      "bytes": 8862,
+      "sha256": "8fded371bd9fb207fa259633c5bc25bc20a5cd50c9bdb14155138edd32389774"
+    },
+    {
+      "path": "tools/test_daily_final_confirmation.py",
+      "bytes": 10671,
+      "sha256": "2133ba56ed49d5cd3499b4428308bd500d83ca2f1af9df14c0e6724e29170f94"
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "bytes": 5306,
+      "sha256": "d674391d7931e68d681990110af17798796f44a4248eff237e16cb55001f7057"
+    },
+    {
+      "path": "tools/test_daily_home_start.py",
+      "bytes": 4165,
+      "sha256": "4b025cebc19bdfeb22081ffcdaea9fbb06ccdfff863c30313859984e7bc4acdf"
+    },
+    {
+      "path": "tools/test_daily_login_reward.py",
+      "bytes": 2714,
+      "sha256": "99a2dc8c9cfa3fa2a64e7dea6bc15d3099b0167bf0c940556e32475aab7321dd"
+    },
+    {
+      "path": "tools/test_daily_popup.py",
+      "bytes": 4619,
+      "sha256": "53ad49e71c816d4df4a22b16a41d5f1c737c415c0a78a60ec19f22ffa71b3f17"
+    },
+    {
+      "path": "tools/test_daily_probe_evidence.py",
+      "bytes": 7569,
+      "sha256": "f4ca17d03deeab5a691a934184511cf8435d33d03c53592510806eafabfb662e"
+    },
+    {
+      "path": "tools/test_daily_quota_boundary.py",
+      "bytes": 1734,
+      "sha256": "12d97454698f5eac21a8d1e5b6582bbaeeb15e8c53e50714d89316685474f440"
+    },
+    {
+      "path": "tools/test_daily_race_content.py",
+      "bytes": 2826,
+      "sha256": "9b9721e49625a070c30db97c9724a4bbd2fafa903d739e1391cfecb6564063d0"
+    },
+    {
+      "path": "tools/test_daily_race_control_ocr.py",
+      "bytes": 5780,
+      "sha256": "51103b795996b4632f28d6269d2f0285922a13e8d7e0a8a8ed89baff5fa9fa91"
+    },
+    {
+      "path": "tools/test_daily_race_entry_ocr.py",
+      "bytes": 14445,
+      "sha256": "6989c5bfd98b91cd988f0f485229e3774f827af2e457a35a4462a78d557d55ea"
+    },
+    {
+      "path": "tools/test_daily_race_navigate.py",
+      "bytes": 14976,
+      "sha256": "1f4f7228c5a313a6002de4bee8ba8366c9c99e4094d8dd025789c3c98892420c"
+    },
+    {
+      "path": "tools/test_daily_race_plan.py",
+      "bytes": 19095,
+      "sha256": "f953b4e1851e27eece7ae8fe6debc77b3a517854f341c9b2314a6dcf686ed583"
+    },
+    {
+      "path": "tools/test_daily_race_probe.py",
+      "bytes": 6864,
+      "sha256": "49c3b1031ef379e7915ba2a55b7b3418018e7a9a57ee017fd7f7e3304595e378"
+    },
+    {
+      "path": "tools/test_daily_race_run.py",
+      "bytes": 18417,
+      "sha256": "02c2f0187c5a233347b704463f23e52138918b21008dca2fc72ad147ef5b4f2a"
+    },
+    {
+      "path": "tools/test_daily_race_settings.py",
+      "bytes": 26167,
+      "sha256": "778d9c0e0f9c2d1fa59fdcfc15bbbcbad23d194c5a76c34cd07f4c0934c78bd6"
+    },
+    {
+      "path": "tools/test_daily_race_settle.py",
+      "bytes": 13506,
+      "sha256": "464f10353ecf2dfba5efef482e014147c7ad7e7c5cffd04679e34d5fa46f6e51"
+    },
+    {
+      "path": "tools/test_daily_race_vision.py",
+      "bytes": 9360,
+      "sha256": "46fcc983c1b551b14eb212e75ddf39854fd1527c7cb20e7f09f18597ce2880d4"
+    },
+    {
+      "path": "tools/test_daily_script_route.py",
+      "bytes": 5713,
+      "sha256": "700f5889aa6d9bb66bfe1ff795bce8a18af23a941058199726590ce3e858f661"
+    },
+    {
+      "path": "tools/test_daily_selection_handoff.py",
+      "bytes": 6075,
+      "sha256": "581a7728eb572614a4124bb455b06937d96b16847c8ba159675b3d60a7278221"
+    },
+    {
+      "path": "tools/test_daily_selection_run.py",
+      "bytes": 10029,
+      "sha256": "f6404991dd7b37666d8ff9a49bdec6d21731f878104a60c35141656284782938"
+    },
+    {
+      "path": "tools/test_daily_settings_backend.py",
+      "bytes": 15219,
+      "sha256": "0fba21c425b963fc3a4a7f2daa76c2c539db4563cf2582ff2c08d78c9f96b46f"
+    },
+    {
+      "path": "tools/test_daily_settlement_control_ocr.py",
+      "bytes": 5287,
+      "sha256": "ed57eadcedc76a1982b5f471717e0fddfbab55d7d882ddf87e2a06ed9c380f26"
+    },
+    {
+      "path": "tools/test_device_lease.py",
+      "bytes": 7375,
+      "sha256": "a464f18bfa3297297b834590b783452dffe8b6854b85c73672c86defb88a7a02"
+    },
+    {
+      "path": "tools/test_engine_admission.py",
+      "bytes": 12128,
+      "sha256": "ab96a3f5fae3786cf781019fec94c72de61364090c726e80b1eddf636ec73c38"
+    },
+    {
+      "path": "tools/test_evo_radios.py",
+      "bytes": 2976,
+      "sha256": "f613c24568c699730aeb7c8a2134e7ab75e73f1340b2f6703425085b85ad14ed"
+    },
+    {
+      "path": "tools/test_failed_pause_restart.py",
+      "bytes": 814,
+      "sha256": "26d30b3eff75069951dbdfb0781dcb206ba1850b5c90d44720dedbd5475cf9ac"
+    },
+    {
+      "path": "tools/test_fans_metrics.py",
+      "bytes": 1460,
+      "sha256": "0e219967579cc5a221a01d77a2a555e2effbbb6bdd7596952772102f55107c1d"
+    },
+    {
+      "path": "tools/test_feature_integration.py",
+      "bytes": 5319,
+      "sha256": "86a189a33ee45539ad9f75719ef8d4c2f1153c362a93f736269b2cad874561ae"
+    },
+    {
+      "path": "tools/test_feature_scheduling.py",
+      "bytes": 3921,
+      "sha256": "201b011a89a4920eee00d70c5ee742d0c3957bb18d6231a017eb196bfa53cdb5"
+    },
+    {
+      "path": "tools/test_feature_state.py",
+      "bytes": 5849,
+      "sha256": "22ed03e691d863de3bc58ac220d2a145699c890ebe48ff7272ac9ceb7bb4e537"
+    },
+    {
+      "path": "tools/test_finish_exception.py",
+      "bytes": 1442,
+      "sha256": "67d2ed65ecfd693990ddbcbfd9208aac99f566a58273b9320af2f6d2f4cf61f4"
+    },
+    {
+      "path": "tools/test_finish_lock.py",
+      "bytes": 1243,
+      "sha256": "3e1a48869242d104bce3d0ee081ba0119d3e81fe6396e8ab776873ea0f2b8af7"
+    },
+    {
+      "path": "tools/test_game_exit_recovery.py",
+      "bytes": 7507,
+      "sha256": "67a13ea838e217d333e40b488336c0d416cbc1e14032c91b891937321e1df9d3"
+    },
+    {
+      "path": "tools/test_home_route.py",
+      "bytes": 19385,
+      "sha256": "03b5af40195512680339753ae748330afd8eea3d584b2133f5ddc084e5082d89"
+    },
+    {
+      "path": "tools/test_idle_preserve_failed.py",
+      "bytes": 648,
+      "sha256": "de5b5f423e941300028bb3892e5b1d4ed622e098a7dd03f6b849e9a959913914"
+    },
+    {
+      "path": "tools/test_inflight_recovery.py",
+      "bytes": 1018,
+      "sha256": "eac1938e8d5c7e51f732ae8e2835b3f4b7ae1367037636ab5387f715cb297327"
+    },
+    {
+      "path": "tools/test_is_home.py",
+      "bytes": 3287,
+      "sha256": "b63d366c6947ffdcdd3d9d47c9e0e77c0a1a761924518b8dbef21f12a6e69456"
+    },
+    {
+      "path": "tools/test_ledger_backup.py",
+      "bytes": 1747,
+      "sha256": "6951f3ac2274d5d8c438116ceee09ccfce7daf69ef757e08b5f61ce6a7d02d9e"
+    },
+    {
+      "path": "tools/test_ledger_calibration_progress.py",
+      "bytes": 7837,
+      "sha256": "853437eeaa612bea4c57e7aa8cb53921d9ead6a57e4bf51d7db17404fead1393"
+    },
+    {
+      "path": "tools/test_ledger_countdown.py",
+      "bytes": 1817,
+      "sha256": "56bb9bd12594b197c42ca1779222dcee817eebf8a399229272bb46cdb912dac2"
+    },
+    {
+      "path": "tools/test_ledger_partial_calibration.py",
+      "bytes": 1347,
+      "sha256": "174454182c2a4cd80266e949c5c6600a82943f59319f65d38db03404b7b3d46e"
+    },
+    {
+      "path": "tools/test_ledger_uncalibrated.py",
+      "bytes": 1020,
+      "sha256": "c01c91d2a49159a08dbab835dcf049188c2233a67efe3143f8bc4e8dc724696f"
+    },
+    {
+      "path": "tools/test_legend_catalog_bounds.py",
+      "bytes": 2894,
+      "sha256": "437088e8f01f3f28dd07cc7c484b9d14bd65dad16a2b23391c2b2affeb463a99"
+    },
+    {
+      "path": "tools/test_legend_catalog_capture.py",
+      "bytes": 7446,
+      "sha256": "41596b7bc0200164b1f5278537d649583dd01e90455421998ca9979c1a4d6036"
+    },
+    {
+      "path": "tools/test_legend_catalog_handoff.py",
+      "bytes": 4886,
+      "sha256": "95b6fb43182af31d3c7f4ff4860ae156cdb012e465a6215876283c61bce95716"
+    },
+    {
+      "path": "tools/test_legend_catalog_marker.py",
+      "bytes": 11062,
+      "sha256": "698a2e9a00451b6cfa1e61203c9db6f45a8ff999dbe70007edfe31c2ff0f0852"
+    },
+    {
+      "path": "tools/test_legend_catalog_navigate.py",
+      "bytes": 10017,
+      "sha256": "cc99c53e9db71a135f3cb24f75e8d664e722a995ea8509fb01b4609ed4b3f772"
+    },
+    {
+      "path": "tools/test_legend_catalog_no_new.py",
+      "bytes": 5227,
+      "sha256": "6d83fffc8b9dc5a15b60c7f04136c9ba0ffe1e0cdf0a8ba71e6093de8ff155db"
+    },
+    {
+      "path": "tools/test_legend_catalog_ocr.py",
+      "bytes": 8421,
+      "sha256": "ec852658f3a2a806f977d707cf61a8771fe6da40295d222247ea28b65f6494a4"
+    },
+    {
+      "path": "tools/test_legend_catalog_research.py",
+      "bytes": 14633,
+      "sha256": "1880924b8d694e528c8cc4a0184cca756b4a351b7182a8225ad016f1586d40f5"
+    },
+    {
+      "path": "tools/test_legend_catalog_return.py",
+      "bytes": 8432,
+      "sha256": "55469e964a6e5276688c31044e9b0628a2fa2cab8a98b0d1b9590f45ebbcb010"
+    },
+    {
+      "path": "tools/test_legend_catalog_scan.py",
+      "bytes": 9696,
+      "sha256": "09a673436a8d9b0ebf6b8fc8a5a408a068d6089eab4ac19f6db4ad37e2a01051"
+    },
+    {
+      "path": "tools/test_legend_catalog_scroll.py",
+      "bytes": 7887,
+      "sha256": "e7bdf5bb10c4807f7cac6c423843e89fa3090c0382bc54c7d723e37f278a48eb"
+    },
+    {
+      "path": "tools/test_legend_catalog_target.py",
+      "bytes": 7217,
+      "sha256": "0214aece01c540aa974b96321b6c7d14897b17915f99f74c43f3bf45c4debb7c"
+    },
+    {
+      "path": "tools/test_legend_catalog_target_name.py",
+      "bytes": 5875,
+      "sha256": "03a3ad27fd63cd77c74720b97c566b583eab3e1af1df59ee9ea5bb8b53d2e211"
+    },
+    {
+      "path": "tools/test_legend_driver.py",
+      "bytes": 17694,
+      "sha256": "320540f995a554e4eab92df9bba4f078d9a21d6ef7f2a4c77153ebdb93c951b9"
+    },
+    {
+      "path": "tools/test_legend_live_adapters.py",
+      "bytes": 12441,
+      "sha256": "14b7d6db031787a264805aca55fc5056cccced4f3ad86a58becb721f26db505c"
+    },
+    {
+      "path": "tools/test_legend_name_run.py",
+      "bytes": 17883,
+      "sha256": "d82abaddecd63e42b1b4de40b8a416f2a2d5111a1bf093a679d1e2bdd46300eb"
+    },
+    {
+      "path": "tools/test_legend_new_select.py",
+      "bytes": 10079,
+      "sha256": "c47c13a61c811d465edcf0156bd0d7d9b03c66b6222850e48ecb869910106ec2"
+    },
+    {
+      "path": "tools/test_legend_outcome.py",
+      "bytes": 9163,
+      "sha256": "56448688e64235a6a528eff2baa34796e19c1928c6349eccbd187e7a1788f8bb"
+    },
+    {
+      "path": "tools/test_legend_plan.py",
+      "bytes": 13025,
+      "sha256": "527e4ebaae7e3b4c995bbec150f6305bd72158378307b27ceb04eadc2e51a436"
+    },
+    {
+      "path": "tools/test_legend_race_research.py",
+      "bytes": 6220,
+      "sha256": "beed347e3b12bacd8a55b65599df1ba77292f669ab6df53955462e3641697a40"
+    },
+    {
+      "path": "tools/test_legend_relocation_research.py",
+      "bytes": 9750,
+      "sha256": "e316dd8fe6cd641a5802cbbe7b20b20feb2c1211691e1b9afe68a1ac5759a2cb"
+    },
+    {
+      "path": "tools/test_legend_return_research.py",
+      "bytes": 9744,
+      "sha256": "9ef16f030bfeeb131be0786bb2be46e42765c1a98bb358e0e76385e90f4ac498"
+    },
+    {
+      "path": "tools/test_legend_return_select.py",
+      "bytes": 9663,
+      "sha256": "f5d3cf1b8a2bbbc7c5ff8d8e706da567ea6ebff0288cb67be413e1e99da96dd4"
+    },
+    {
+      "path": "tools/test_legend_return_sequence.py",
+      "bytes": 7986,
+      "sha256": "9b077e3e55824ff81751f10fd54db8eb867fb313abee077ba62cfa873436b8d2"
+    },
+    {
+      "path": "tools/test_legend_run.py",
+      "bytes": 10294,
+      "sha256": "51b5b2af8d36e3c2f1f421284e3b3beb598874adab573b6e956740f8831fc26b"
+    },
+    {
+      "path": "tools/test_legend_script_route.py",
+      "bytes": 5846,
+      "sha256": "d74a90240a879df78de8a27aead92bb9d9d077119b71e0835ed78ee4cfe09ee9"
+    },
+    {
+      "path": "tools/test_legend_selected_filter.py",
+      "bytes": 5860,
+      "sha256": "817d604e29881783bb45aa4f9f059829896ad99a38619e4dad3a507340c36515"
+    },
+    {
+      "path": "tools/test_legend_selected_handoff.py",
+      "bytes": 11096,
+      "sha256": "db97e3376525737cf30459719b1c66bff9ab399378ea26b1869d35db18b010fb"
+    },
+    {
+      "path": "tools/test_legend_selected_serial.py",
+      "bytes": 9159,
+      "sha256": "0e5e8b4fdad32a5a209c708090e25bbfecb689aed99e5ee6fcacc9834e95a7af"
+    },
+    {
+      "path": "tools/test_legend_selection_research.py",
+      "bytes": 7855,
+      "sha256": "be46568997c1088d749f3f701f2024278398182950f4ab5d9669655a9fa7ebce"
+    },
+    {
+      "path": "tools/test_legend_state.py",
+      "bytes": 6980,
+      "sha256": "d4962790292fb650e4c6ae99975fb7796556f9c29e3a9808cc968e713e309fc3"
+    },
+    {
+      "path": "tools/test_legend_store.py",
+      "bytes": 14534,
+      "sha256": "10e46d31050c3734604b96e5a86bb4932c59117d117e71dbb01057a1016b22b6"
+    },
+    {
+      "path": "tools/test_legend_submit.py",
+      "bytes": 19853,
+      "sha256": "71a808062c90f6e5d870fc2189b59ce07c9e79186a34c39b2538c83f585281be"
+    },
+    {
+      "path": "tools/test_legend_target_marker_recheck.py",
+      "bytes": 5142,
+      "sha256": "0d86c3122782b07dfdc2a44c730aaab1914f475627ac31d7f91cb9a848fc9783"
+    },
+    {
+      "path": "tools/test_legend_target_relocation.py",
+      "bytes": 5246,
+      "sha256": "71345a376977e2f6dcc33fcd7f6520433c55975f3ca40f09cca555f4d56f763a"
+    },
+    {
+      "path": "tools/test_loading_pending.py",
+      "bytes": 4558,
+      "sha256": "78b012b9888055897bf4a5e2ac0295ea7e8f8b1f649e6d53a86bc66a28e8da12"
+    },
+    {
+      "path": "tools/test_login_reward_overlay.py",
+      "bytes": 1152,
+      "sha256": "dcc544f5a93f988c4a77a5ec5d7cfd2e6f4eaab1fc78a9d141b1d0d8cd4420cb"
+    },
+    {
+      "path": "tools/test_monthly_shop.py",
+      "bytes": 4551,
+      "sha256": "9aa670a6c56853bae664ac2d2d8e5c5a999bb382d9c9d7662833792118ab8879"
+    },
+    {
+      "path": "tools/test_monthly_shop_navigate.py",
+      "bytes": 5277,
+      "sha256": "967878ea32846dd4f8de093920eeca5271bcdd0bf2cd32e3aa458d4936e5ebb7"
+    },
+    {
+      "path": "tools/test_monthly_shop_ocr.py",
+      "bytes": 14702,
+      "sha256": "de7e26659ec1c229be71f5f95c012a4b094c60730a19328384eeb287e81b6c5a"
+    },
+    {
+      "path": "tools/test_nationwide_tour.py",
+      "bytes": 21429,
+      "sha256": "e640b11f874d6364c3723f252ae468ff26a85775af4f836bbcbc25f3c62a3dac"
+    },
+    {
+      "path": "tools/test_ocr_file_scaled.py",
+      "bytes": 831,
+      "sha256": "1fbbc469bdcbe6863787375c51ffc41bcfed076e519f051022f76da71adb48d5"
+    },
+    {
+      "path": "tools/test_ocr_name.py",
+      "bytes": 481,
+      "sha256": "b1cc84955a7644ac83bacc2bb025ec4740525c76868d40790f5012c69a7177f3"
+    },
+    {
+      "path": "tools/test_pending_settle_handoff.py",
+      "bytes": 887,
+      "sha256": "9f9363d5b6f4768428cd442d52fe0facfe98058e70df3d21b7150e913a4fd54e"
+    },
+    {
+      "path": "tools/test_preflight_silent_cancel.py",
+      "bytes": 1841,
+      "sha256": "f0f4cefecfe6aab37ba914d33073d65181e055cca92cd623cdda5d38b967408b"
+    },
+    {
+      "path": "tools/test_race_calendar_state.py",
+      "bytes": 3638,
+      "sha256": "18f320b97bc454695a4306f1218f3f0d1957ee9cfef0739cb50d83e9f3852aa6"
+    },
+    {
+      "path": "tools/test_race_calendar_ui.py",
+      "bytes": 9429,
+      "sha256": "fcd95b4b66ede67ead78d070363b38af87ec9f1d46391c295f41cd599c142e5b"
+    },
+    {
+      "path": "tools/test_race_character_filter.py",
+      "bytes": 9745,
+      "sha256": "0002984f7681793b02d4f5afd55f4d681de8bafea41a2a51d016dba8cf720d07"
+    },
+    {
+      "path": "tools/test_race_filter_checkbox.py",
+      "bytes": 5401,
+      "sha256": "016cd1be142ed3b97addc83815ea8889afab2b7fee54d6dbae698a80343b3d79"
+    },
+    {
+      "path": "tools/test_readonly_device.py",
+      "bytes": 9776,
+      "sha256": "ddf202d2aae3e4e454d23c3ed9dddbf37dedbe2b0d4d93b60991a3ca0a4a4cb6"
+    },
+    {
+      "path": "tools/test_record_phase.py",
+      "bytes": 1935,
+      "sha256": "86882523ac2cbaaf6aa7448420618ded2008006f3723b47ad79d032a1b2a5358"
+    },
+    {
+      "path": "tools/test_refill_policy.py",
+      "bytes": 2196,
+      "sha256": "f40bb1df66f58bf0f1a76005a08d6fc0520b877e24a3110d98f78156230c9849"
+    },
+    {
+      "path": "tools/test_refill_safety.py",
+      "bytes": 876,
+      "sha256": "e429136c2dced570bbeda7392b0f463e36f77d29a38f7f8066f88a7b09a1022b"
+    },
+    {
+      "path": "tools/test_required_task_failure.py",
+      "bytes": 2201,
+      "sha256": "97fa7b2536c0b7609388dc7da20cfbe632512fb790eff4776b8483381b44068b"
+    },
+    {
+      "path": "tools/test_research_overlay.py",
+      "bytes": 650,
+      "sha256": "72b249226058f36e6925b65a1a075fd1766d14df6a5faf5eeb98bd3e481ee265"
+    },
+    {
+      "path": "tools/test_resource_ocr.py",
+      "bytes": 1410,
+      "sha256": "cb39db6ee49cb577f443ef2a4ac18d050e32e7e9a0e0cb4f93abfebd7ad72d21"
+    },
+    {
+      "path": "tools/test_resource_schedule.py",
+      "bytes": 820,
+      "sha256": "c96247e774b662c73de0b3f204a5a8d613912213bc1e7c1673ca2c029da1c47d"
+    },
+    {
+      "path": "tools/test_restart_settlement.py",
+      "bytes": 3215,
+      "sha256": "3beba42a8a3ef4046d4d45a28b6885a74fb52fd3e7a41a1b55a728c2cc97b124"
+    },
+    {
+      "path": "tools/test_resume_scheduler.py",
+      "bytes": 1480,
+      "sha256": "c15b7035daf0f73293128f081c93f044c25a319d69cdb31343d824829cb7e11c"
+    },
+    {
+      "path": "tools/test_rp_evidence.py",
+      "bytes": 981,
+      "sha256": "f1f9ebfd20dbc0b79a44da5356c7758efcf9295b138f91ea1680d27e4726d32c"
+    },
+    {
+      "path": "tools/test_run_now_quota_guard.py",
+      "bytes": 1499,
+      "sha256": "85827c3f5323522c6290fb5affc8ba62b9fb0dbfbea829b40ee21a33c3919466"
+    },
+    {
+      "path": "tools/test_runs_multiprocess.py",
+      "bytes": 746,
+      "sha256": "5e64e35a7559d8e9b5f9d0c465ee903a212ed2fc23e5b518da5ba2ca974461a3"
+    },
+    {
+      "path": "tools/test_runs_snapshot.py",
+      "bytes": 484,
+      "sha256": "7af82c6bffe29e3345f37d34a671fa3d27edb16dbdf53f3c558248f7c9ad962a"
+    },
+    {
+      "path": "tools/test_safety_audit.py",
+      "bytes": 1724,
+      "sha256": "f05fd2be3b7cb14789c6c345f08887741d91012224d3ac43d1857abc1afbc8f4"
+    },
+    {
+      "path": "tools/test_scenario_wait.py",
+      "bytes": 658,
+      "sha256": "7bb01b7f258417746b206ebc327d526e49cf9574375eb434c5461dff7bb631a0"
+    },
+    {
+      "path": "tools/test_schedule_dialogs.py",
+      "bytes": 1065,
+      "sha256": "4bd8e1f53d00a23370c94248880139cca28e77ffb5cea7072c0f960ae5b72c92"
+    },
+    {
+      "path": "tools/test_scheduler_boot_preserve.py",
+      "bytes": 2004,
+      "sha256": "b40239a85931e295038d28207b05f9d7e098d9e89e7f4252f21f4cd9720f94bf"
+    },
+    {
+      "path": "tools/test_scheduler_config_safety.py",
+      "bytes": 2621,
+      "sha256": "e580a25f037e4b0cf04898b9a6755593036e572559e8265c8e44526861eb63df"
+    },
+    {
+      "path": "tools/test_scheduler_dead_worker.py",
+      "bytes": 1019,
+      "sha256": "345f749cb720861f9efe2e77c17960cf9b8a8fcb15d6d7ad1e42bf300c1a54f2"
+    },
+    {
+      "path": "tools/test_scheduler_device_lease.py",
+      "bytes": 9845,
+      "sha256": "3bab8a9dcbeca9cce20e06433bf6d4b98eb10d4d08e98e107575d05128478840"
+    },
+    {
+      "path": "tools/test_scheduler_resume_boot.py",
+      "bytes": 2273,
+      "sha256": "7b18fe9890b1f172965293c8a11847e33cf45d7880f7e68e66574c2967ebb469"
+    },
+    {
+      "path": "tools/test_scheduler_worker_recovery.py",
+      "bytes": 8112,
+      "sha256": "e39bd06009d3193779552eb285ecd8844f046f3233888d69e7476659af87fcc8"
+    },
+    {
+      "path": "tools/test_script_cancel.py",
+      "bytes": 746,
+      "sha256": "c6a90bd9514637ceea68f0505cd3a0e69de723aa4de233c057125bb7e0b673fb"
+    },
+    {
+      "path": "tools/test_script_lifecycle.py",
+      "bytes": 8531,
+      "sha256": "fd28f6c6eb3aac32fdb2135ca8d4cfc4a284b7b3f00ffabb0c3146d74e392db1"
+    },
+    {
+      "path": "tools/test_selfheal.py",
+      "bytes": 5233,
+      "sha256": "94e7b2618265e889767a71ee47926da9c6e89dd41ab00f8cfbb6137f7aff5091"
+    },
+    {
+      "path": "tools/test_settings_http.py",
+      "bytes": 4866,
+      "sha256": "48541da745302f7b00a72dff12ef504b4f77eaf5667efd42033e04ac038a8b46"
+    },
+    {
+      "path": "tools/test_settle_arena_guard.py",
+      "bytes": 957,
+      "sha256": "88301d82884550932d729ca54934587b1ed4c5b904172e3ccbb30ed3db7eaff6"
+    },
+    {
+      "path": "tools/test_settle_only_recovery.py",
+      "bytes": 1541,
+      "sha256": "c4f89f479cc58b4fcfb838f875a060ca381053d697d42d3042c1d0923144816c"
+    },
+    {
+      "path": "tools/test_settle_reward_receipt.py",
+      "bytes": 5290,
+      "sha256": "69db3391fcdc918b9045be4466423250364669147950c7ce0ac15aad25caea64"
+    },
+    {
+      "path": "tools/test_settle_timer.py",
+      "bytes": 417,
+      "sha256": "8a8e51062f70f1411f443e3c8f9cf41f0f51a39be2f39a9f4c70ec23fb0b582e"
+    },
+    {
+      "path": "tools/test_shop.py",
+      "bytes": 960,
+      "sha256": "20fdd273d68ef59fee4bac23a2f5a6b5125a4473cbebe020ecc2ae2f95ae6db6"
+    },
+    {
+      "path": "tools/test_shop_catalog.py",
+      "bytes": 2385,
+      "sha256": "2c0bcd02ab5bba6cf47b5e8d1bf3a0960a77daea17fb5021991c05b079f80d17"
+    },
+    {
+      "path": "tools/test_shop_catalog_integrity.py",
+      "bytes": 6954,
+      "sha256": "f08accc4764a36e6d3ae1ee3f477b1a7089853a3a2e1b7b148490f8f6559e21e"
+    },
+    {
+      "path": "tools/test_shop_catalog_plans.py",
+      "bytes": 2594,
+      "sha256": "c56374696075a7c2382ecc60ad03b75e8dbd0e8e3d8a3fa1622855aff37b8b1a"
+    },
+    {
+      "path": "tools/test_shop_catalog_render.cjs",
+      "bytes": 2653,
+      "sha256": "72d6a9e5853a3f729764314edd94553711a19048dcf6c4115d3c98b19f1e7dad"
+    },
+    {
+      "path": "tools/test_shop_catalog_resolutions.py",
+      "bytes": 5218,
+      "sha256": "31e9e0921c8dadccab79e85fecc5a4d48d5cd2366eb2ddb9b8bf3ba25bc8c6af"
+    },
+    {
+      "path": "tools/test_shop_catalog_status.py",
+      "bytes": 4773,
+      "sha256": "c3f54c8b5946ce7d5faf2ecf6bd3307e48356411fa3ea4089fa9898e9c71673e"
+    },
+    {
+      "path": "tools/test_shop_clover_receipt.py",
+      "bytes": 10237,
+      "sha256": "955f67fce5c4d5ecc7fd02a4c037ddadc8d707778a016de190a7c4494ded119f"
+    },
+    {
+      "path": "tools/test_shop_coin_preview.py",
+      "bytes": 2837,
+      "sha256": "79e04a05ac708bfd18c6778c30bb98582841d4138f7a90bb584ac396139af05b"
+    },
+    {
+      "path": "tools/test_shop_driver.py",
+      "bytes": 10990,
+      "sha256": "3d03b8ae28333f72d46caa60de6ab902a9422698d81f2339b201385d461fc117"
+    },
+    {
+      "path": "tools/test_shop_exchange_limit.py",
+      "bytes": 10527,
+      "sha256": "25563a22d230820b1b039b7c55514cf369aff509068b39d41e9066afde4a2f77"
+    },
+    {
+      "path": "tools/test_shop_history_integrity.py",
+      "bytes": 8833,
+      "sha256": "16065871f0487fe59451e5a6f581f2dadf4d73327bc9380c76fb17cba590abd1"
+    },
+    {
+      "path": "tools/test_shop_ledger.py",
+      "bytes": 6318,
+      "sha256": "9b739b899d280e4f2515ad7d58dff93b84832b485a2fec2202b08a7fa303db49"
+    },
+    {
+      "path": "tools/test_shop_live_adapters.py",
+      "bytes": 29394,
+      "sha256": "18476a29c7ad596d9b4fa2cf8f419a57ae1ca7917795bcdffc8d594a1628252f"
+    },
+    {
+      "path": "tools/test_shop_prepare.py",
+      "bytes": 8807,
+      "sha256": "4d470fbd75748b597cf8698ba7a48ad97bc5d785ab419ddee1542a9dd8ee6747"
+    },
+    {
+      "path": "tools/test_shop_prepare_store.py",
+      "bytes": 6643,
+      "sha256": "062c8a4d16e4aa9303bdcd493d36022d429144c5c8b7148a06243c55d3b3be94"
+    },
+    {
+      "path": "tools/test_shop_preview_run.py",
+      "bytes": 6619,
+      "sha256": "deecadc5e8285e88d7bbb2a9252474e9405388744c7210ebc533d4063b3d7504"
+    },
+    {
+      "path": "tools/test_shop_product_selection.py",
+      "bytes": 8354,
+      "sha256": "a85e2d82e18d29f454ddf3771060cbb825f2f67bb1983b27fce904edaefc8170"
+    },
+    {
+      "path": "tools/test_shop_progress_state.py",
+      "bytes": 7120,
+      "sha256": "1c1b914b631664c8a7da1d304ad1d62c5c2fbd4a3c34761820a8105d6d682a34"
+    },
+    {
+      "path": "tools/test_shop_quantity_preview.py",
+      "bytes": 2955,
+      "sha256": "1388594a153b97fb5363a77f1f311001e15c4c3abc4fef1b5960c24ab19663b4"
+    },
+    {
+      "path": "tools/test_shop_quantity_selection.py",
+      "bytes": 6586,
+      "sha256": "f0302d691513e88c4d6b40ab02f79e70f87470394c5e0cc353afb721cec92c16"
+    },
+    {
+      "path": "tools/test_shop_request_api.py",
+      "bytes": 5637,
+      "sha256": "d5a593dc834096dab721b42edf105e8f2f0ddb75b91915b9e313aa714fe67587"
+    },
+    {
+      "path": "tools/test_shop_route.py",
+      "bytes": 12984,
+      "sha256": "73e59105b1b6d2239f3035399f1878819abf87d86ad435e04a8a0c73b9b194b3"
+    },
+    {
+      "path": "tools/test_shop_run.py",
+      "bytes": 8947,
+      "sha256": "86efaa534d51d7cbb63f939b66411c9584d007277d454bc0dd899410c292c619"
+    },
+    {
+      "path": "tools/test_shop_submit.py",
+      "bytes": 13852,
+      "sha256": "8a2ec5bce0690951189be4dfb026e54d381a2c98274f97ebd843e8e9c5b67b02"
+    },
+    {
+      "path": "tools/test_skill_buy_loop.py",
+      "bytes": 8571,
+      "sha256": "9d80918c213145b10a15ff7d1afb6c67a4ae3182dac29448e12e8cbd86a89f50"
+    },
+    {
+      "path": "tools/test_skill_leave_guard.py",
+      "bytes": 682,
+      "sha256": "102e6d65e48a325581495584640f7428936ea5d56b844ba12f077a9948dec5cf"
+    },
+    {
+      "path": "tools/test_skill_pt_record.py",
+      "bytes": 408,
+      "sha256": "91ef9d007c2e871a956a4bbc9a24ef5d72d24f23596f84bbea8326752dd7e718"
+    },
+    {
+      "path": "tools/test_skill_purchase_verification.py",
+      "bytes": 1727,
+      "sha256": "900948d873044512e9ead23d6c31f00ad97372327f0c5e42e2a6e7579d4e4083"
+    },
+    {
+      "path": "tools/test_spend_resource_direction.py",
+      "bytes": 2204,
+      "sha256": "b691e51c157417c1fa193cd13dc49af2b83daf3a2617364a70a2408fa2b08edd"
+    },
+    {
+      "path": "tools/test_start_handoff.py",
+      "bytes": 1896,
+      "sha256": "4a3f54b225ffcabd981ca7b2ca2459df8b97d66bab000b905bf28ecbd0258216"
+    },
+    {
+      "path": "tools/test_start_login_reward.py",
+      "bytes": 749,
+      "sha256": "71db6b1b286134d19d97688ea0da821f1d79ee171af8aaab5309916326b04a86"
+    },
+    {
+      "path": "tools/test_start_no_blind.py",
+      "bytes": 606,
+      "sha256": "1c699055675bebb41c3b1b8e31d47b9b5bdf18162dfabc11a2b471e866587a5c"
+    },
+    {
+      "path": "tools/test_startup_notice.py",
+      "bytes": 774,
+      "sha256": "27bedb4308e32422011f1986fc4880b1ed32787bc056e36d923869e9c35e9b04"
+    },
+    {
+      "path": "tools/test_state_screen_cache.py",
+      "bytes": 6533,
+      "sha256": "29632accec5d49670559273e4875413aebbf90b5e39d35f040af6ce8a0d5a823"
+    },
+    {
+      "path": "tools/test_story_action_submit.py",
+      "bytes": 28962,
+      "sha256": "c6d8c8a2e777f4dc9e37dee0703b21fd5011b02c230f796519c89a4dbb4f5c76"
+    },
+    {
+      "path": "tools/test_story_actions.py",
+      "bytes": 14497,
+      "sha256": "ef567e090225716e9d1745f53f8f113e21a4f0c34ee56262c9802d27a537d1f1"
+    },
+    {
+      "path": "tools/test_story_catalog_content.py",
+      "bytes": 2675,
+      "sha256": "a5dd2beb6275a07eeae7ce2b14fc791e912f4545083c20a7495ee2f167f0b153"
+    },
+    {
+      "path": "tools/test_story_catalog_entry.py",
+      "bytes": 8339,
+      "sha256": "0750b4e2b4ac1c927c79c34dc83627cc0690388a49e656c33bcc43675f3f0e0e"
+    },
+    {
+      "path": "tools/test_story_catalog_navigate.py",
+      "bytes": 7118,
+      "sha256": "4d103fedff420db3bab7a7a0f16ea7fe3ebd1acf96826cf79b019ca9e723e76d"
+    },
+    {
+      "path": "tools/test_story_catalog_ocr.py",
+      "bytes": 12574,
+      "sha256": "75401b65c396b373b18208d42e565c4b3fd89e0b4de4c40cf73672cb7315ca0b"
+    },
+    {
+      "path": "tools/test_story_character_batch.py",
+      "bytes": 8478,
+      "sha256": "829112ea2bf0df1e9266f89d07c1ce424be26b1e944a63fcef34197b41567415"
+    },
+    {
+      "path": "tools/test_story_character_chain.py",
+      "bytes": 2730,
+      "sha256": "0b1da8752fb969878470afc0db8447eea97553fd1fc3c6392e610c8e271225f9"
+    },
+    {
+      "path": "tools/test_story_character_entry.py",
+      "bytes": 2720,
+      "sha256": "85784b52d410bf44e289e84bcc5efffb1e1dca840389365a5544316b3b0ac1a0"
+    },
+    {
+      "path": "tools/test_story_character_live.py",
+      "bytes": 4906,
+      "sha256": "c5b6f51eed99b93a879072f0b8d209360ac8a89e7197b0a5ffe8b36f50ae32e6"
+    },
+    {
+      "path": "tools/test_story_character_order.py",
+      "bytes": 11065,
+      "sha256": "7f12871c9045740b99ea2fa4ec454a6727f2937aa0f21b9d4f298abd92f4abbe"
+    },
+    {
+      "path": "tools/test_story_character_preview.py",
+      "bytes": 4182,
+      "sha256": "7a3301fdea51a428d0faea97c829349cfaf3b649db10241f7d5dfd1c4e8ffdf5"
+    },
+    {
+      "path": "tools/test_story_character_route.py",
+      "bytes": 17617,
+      "sha256": "5b4ac50ea4e781a32d1ff4e194bfd95fe1ac3aff11e0b9720fca35cdcee677b8"
+    },
+    {
+      "path": "tools/test_story_character_rows.py",
+      "bytes": 4647,
+      "sha256": "56440bdb32c0e6e6ef7e720f1fd6267fef3f9d86af98e93a4c5dc876ac65d0a0"
+    },
+    {
+      "path": "tools/test_story_character_screen.py",
+      "bytes": 1723,
+      "sha256": "6b3077fc8ed71d7f5f289c611fc068adc707a8fb2e0c158ffe64ec6e13c77628"
+    },
+    {
+      "path": "tools/test_story_character_start.py",
+      "bytes": 14329,
+      "sha256": "edf6c2a28f782d47d63b15d472d5fe9e7c97d3cd6053bde0ae22678c7254bdf6"
+    },
+    {
+      "path": "tools/test_story_character_status.py",
+      "bytes": 7915,
+      "sha256": "44850126fb631987bace9e820b4367719faa6243a82cb2c06465ce2b126a6be2"
+    },
+    {
+      "path": "tools/test_story_dialogs.py",
+      "bytes": 2387,
+      "sha256": "c63584244d5e1f9824e39ffb526840f0613f135f69bef10d3315489d6b08a1a2"
+    },
+    {
+      "path": "tools/test_story_discovery.py",
+      "bytes": 11011,
+      "sha256": "1b7388e396ad76d37c2b9f78273f73b6e63b688221a8b32cb1a2d1c400c4fd0f"
+    },
+    {
+      "path": "tools/test_story_driver.py",
+      "bytes": 11773,
+      "sha256": "bd5ec9e4e6a0dd0d7d46e37b7487f176a04d25516ea2a744d9101ad796d3e0b2"
+    },
+    {
+      "path": "tools/test_story_followup.py",
+      "bytes": 9338,
+      "sha256": "156ddfe1e0c1e1834995ec03096eb318c68b297cd7feb83c1faf0acebe054cde"
+    },
+    {
+      "path": "tools/test_story_landscape_hold.py",
+      "bytes": 7660,
+      "sha256": "322ee4581aa9e4f57729f7e936577135919d7dc2b2a86bb94787aa11621987b8"
+    },
+    {
+      "path": "tools/test_story_main_race_live.py",
+      "bytes": 9080,
+      "sha256": "0addb336571bb2d89070ae9e676a4b0495569702dcf1900808426b4e5e932651"
+    },
+    {
+      "path": "tools/test_story_notifications.py",
+      "bytes": 3857,
+      "sha256": "7c5585e823964c817d971182e20f88a4140360729c7b6940f45981bdec646b10"
+    },
+    {
+      "path": "tools/test_story_player_live.py",
+      "bytes": 20684,
+      "sha256": "300594e4ae1fde39f339e62eef8e792dd797bbdae2f25c76e8075c49d413a07d"
+    },
+    {
+      "path": "tools/test_story_probe_review.py",
+      "bytes": 8730,
+      "sha256": "b3e4dc7130a2cdc33d6ef63f3b8348de3ab2972c34b5146f584fa9e099d993b4"
+    },
+    {
+      "path": "tools/test_story_progress_state.py",
+      "bytes": 8192,
+      "sha256": "93251adec441a29b187d7307e1b1b40e01e99ab307904aefd20330168d795d3e"
+    },
+    {
+      "path": "tools/test_story_queue.py",
+      "bytes": 6900,
+      "sha256": "ef6616c288f19468bdc0b1514993bdc2b1399d2277a550ac090de7323959bc89"
+    },
+    {
+      "path": "tools/test_story_race_evidence.py",
+      "bytes": 3803,
+      "sha256": "f6d251c4cead249d8b3e84ca9c57ec9caab1e282525176bc072b0dbe24b3d159"
+    },
+    {
+      "path": "tools/test_story_race_request.py",
+      "bytes": 7268,
+      "sha256": "bb72b35f20cd914870810284ee81c4ebb54049a73e1d2adea02109fff98efba0"
+    },
+    {
+      "path": "tools/test_story_race_selection.py",
+      "bytes": 8789,
+      "sha256": "de3e3fdaf0af3982dfe195b6a899f44086b5745f4e642919555f0a8bef72967f"
+    },
+    {
+      "path": "tools/test_story_race_status.py",
+      "bytes": 5045,
+      "sha256": "0f855b55c240f2befba73dcdb923a6cbcca2b6e5804e61b093d49019663333dd"
+    },
+    {
+      "path": "tools/test_story_route.py",
+      "bytes": 11670,
+      "sha256": "6308e187853b88c0c07fa235fe4b3d1457e6957e5cc8a420b51f0112a8b35512"
+    },
+    {
+      "path": "tools/test_story_run.py",
+      "bytes": 9981,
+      "sha256": "6a71ac8eadbce1c5f0f0644963dad6b15f59b8e16863c02956dce1ca615d22d2"
+    },
+    {
+      "path": "tools/test_story_scheduler_integration.py",
+      "bytes": 19705,
+      "sha256": "f1d59b262d74320a79422c72e86c235c56ed56c65e4e76f501724836c734e806"
+    },
+    {
+      "path": "tools/test_story_submit.py",
+      "bytes": 12831,
+      "sha256": "e682b837a30d9b491e62a0dd1fff8f81f94c7095b36d181349e5cee1a4585bca"
+    },
+    {
+      "path": "tools/test_submit_cancel.py",
+      "bytes": 965,
+      "sha256": "ff4a97d58bf3b05ebaea83129a88a129e4cb71a10c2e7cf426b4d1423627d1e5"
+    },
+    {
+      "path": "tools/test_submit_outcome.py",
+      "bytes": 1670,
+      "sha256": "3a4ea67ce802771f9f4d7acc9492d72a6a0296a562182bdffb8e5ddcbc29aaab"
+    },
+    {
+      "path": "tools/test_tour_announcement.py",
+      "bytes": 2142,
+      "sha256": "74c1d52df7327d9b192850c24391e8eb247f91ed685e5bcee116dd2ef81d67ee"
+    },
+    {
+      "path": "tools/test_tour_capacity.py",
+      "bytes": 4043,
+      "sha256": "c5bc72fff1166373930b02be2cf04fa8624744e8b8ffb3381cc8a686e44b273f"
+    },
+    {
+      "path": "tools/test_tour_capacity_integration.py",
+      "bytes": 16941,
+      "sha256": "0f4a4dff3f26b831e1bbaad035c10e2be47345bbcc127a29005830c0d3cacbbc"
+    },
+    {
+      "path": "tools/test_tour_catalog.py",
+      "bytes": 5604,
+      "sha256": "761b9870502df0efd0bb6de55ae284ffc1e79dbff771ff9bc02c868147a3d131"
+    },
+    {
+      "path": "tools/test_tour_check.py",
+      "bytes": 9761,
+      "sha256": "e12bd54d96b658912b732528e0750fe8553bfa53a7dca904de4e77df67ece129"
+    },
+    {
+      "path": "tools/test_tour_coin_receipt.py",
+      "bytes": 5173,
+      "sha256": "7a3212abb40ad03e4362719528eed5f038b7aebc39570f01f7ea2be426d12d3e"
+    },
+    {
+      "path": "tools/test_tour_confirmation.py",
+      "bytes": 5365,
+      "sha256": "9194146d62b042f806ac4273a760184215de7f7ab057e4fd8bf882f6eefe870c"
+    },
+    {
+      "path": "tools/test_tour_date_notice.py",
+      "bytes": 2234,
+      "sha256": "0e64a8a623fdb1e84520471ccba85e6988d4925855aae9ea8a1cbf2f77049f51"
+    },
+    {
+      "path": "tools/test_tour_driver.py",
+      "bytes": 10535,
+      "sha256": "6a9ff0ca5332883f37a5ee8cc5b6a7c3dace1a437d55eb6189f82dc20bf13cd5"
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "bytes": 2260,
+      "sha256": "0f34358764441709141f0646767c0418c08d3b72d6440558b25f4b23129c2f25"
+    },
+    {
+      "path": "tools/test_tour_due_navigate.py",
+      "bytes": 6765,
+      "sha256": "93ade23bee82805f14c0d6c1c98c544d0d22d08ce4f43172df41155fb9b90314"
+    },
+    {
+      "path": "tools/test_tour_due_recovery.py",
+      "bytes": 8044,
+      "sha256": "e77cc98b93d8d0ec1ee4b0f253dc651a5339980dfff406825e01f3b37f27537c"
+    },
+    {
+      "path": "tools/test_tour_history_integrity.py",
+      "bytes": 11354,
+      "sha256": "b7d5bd7ba7efb4dc55a3a575240ee406abe464ed4d37eab3ab43d62d76aae590"
+    },
+    {
+      "path": "tools/test_tour_live_adapters.py",
+      "bytes": 23147,
+      "sha256": "6108d53b76708ddef71807b4cc2c38177922b49345b8d42b1374f099626a5792"
+    },
+    {
+      "path": "tools/test_tour_login_reward.py",
+      "bytes": 4285,
+      "sha256": "640e42ad2e14f5586087ec41e75a561a017311dd68ea93e1e3fd624d48fc462d"
+    },
+    {
+      "path": "tools/test_tour_result_chain.py",
+      "bytes": 8350,
+      "sha256": "036b03e24894ee6c0bbd71dcbb91dd3d051c3f75860292ebb5c1f76d9553ba49"
+    },
+    {
+      "path": "tools/test_tour_result_readiness.py",
+      "bytes": 6034,
+      "sha256": "7c4f27587cd0e200d415a0a7020a6c9ddf60664bc907514340aa0a40c5f0836a"
+    },
+    {
+      "path": "tools/test_tour_route.py",
+      "bytes": 12253,
+      "sha256": "6fbc3f16e73133b0ad2ade4ac00daccd25ab9d12c10d905f844ddfdb3350964d"
+    },
+    {
+      "path": "tools/test_tour_run.py",
+      "bytes": 9838,
+      "sha256": "6e36478c69204f137db63893a8668d3c041466b7a0f7344f8cc98b496b46c350"
+    },
+    {
+      "path": "tools/test_tour_setup.py",
+      "bytes": 6091,
+      "sha256": "87f378b5108c7b14dfd4f66f9e63dc53a77eeb2a24d9cc514a8c2160b4c73275"
+    },
+    {
+      "path": "tools/test_tour_submit.py",
+      "bytes": 19619,
+      "sha256": "8a3c6432ee1df27133c7f833cd7ac030f7befeb39b9ffa9ad0dbe9dd77ce6189"
+    },
+    {
+      "path": "tools/test_tour_tutorial.py",
+      "bytes": 4677,
+      "sha256": "b6e1c63d8981373dcead1e5319851a1ebe64565babe3b8468b319c7ede775058"
+    },
+    {
+      "path": "tools/test_tour_venue_archive.py",
+      "bytes": 13783,
+      "sha256": "2781399ea8d2683ea5b9e6e4d71565de24bcf1dcca022a5b3bbbfd0603f6beb6"
+    },
+    {
+      "path": "tools/test_tour_venue_claim.py",
+      "bytes": 13412,
+      "sha256": "39b87e4bdb21e6fdb75f97428f4ce55833b744efa362c695739b0a56e570f70d"
+    },
+    {
+      "path": "tools/test_tour_venue_due.py",
+      "bytes": 11353,
+      "sha256": "dfb6ba00e0936f470794233b638e6405df6b51462f865687b2db0850d6e66b4e"
+    },
+    {
+      "path": "tools/test_tour_venue_start.py",
+      "bytes": 10350,
+      "sha256": "855ebcd2cca9f10956409264899d7f784828fb3bcc334b068d290f5615888f56"
+    },
+    {
+      "path": "tools/test_tour_venue_submit.py",
+      "bytes": 22011,
+      "sha256": "d7bff0a9e296c1bbb754886ede97376b9fc6d83cfc9e474219a2de7a60d1e2f4"
+    },
+    {
+      "path": "tools/test_tp_decline_guard.py",
+      "bytes": 701,
+      "sha256": "b63647d60f9022c1bae1805254bf986e0b6e6deba7e7c41efa63005935912c2c"
+    },
+    {
+      "path": "tools/test_tp_insufficient.py",
+      "bytes": 3474,
+      "sha256": "c0aecc52ad2d2673cc80c11ac3461327a3221b7a26e6ad18cf0a15510c1fb8ce"
+    },
+    {
+      "path": "tools/test_train_modes.py",
+      "bytes": 2345,
+      "sha256": "bdfadf98d91e2e837a164f7e3331ccdb5a60760b5a95b161f2aeb2cd6bb6812f"
+    },
+    {
+      "path": "tools/test_train_start_dry_run.py",
+      "bytes": 475,
+      "sha256": "42e30cc47f694be773f9350ca586af39e26fb33d06e7da69e135a59df1d79b6b"
+    },
+    {
+      "path": "tools/test_training_tp_cost.py",
+      "bytes": 3220,
+      "sha256": "a54f5b18a631510e0e9b8d873701aaba92b77d10076798fbcb5bb2706e767c78"
+    },
+    {
+      "path": "tools/test_uma_selected.py",
+      "bytes": 742,
+      "sha256": "ce5c16043e44b9533c4c8cb83089f76c495bd50537b75db63c982fe37e8de228"
+    },
+    {
+      "path": "tools/test_wake_cancel.py",
+      "bytes": 793,
+      "sha256": "38cbf720dfd94dd64733630765b5ad07675dcab62049bb8fadc41f7a35cd57a3"
+    },
+    {
+      "path": "tools/tour_announcement.py",
+      "bytes": 2472,
+      "sha256": "a1f2f3a6c48d784b5e84df19844c29befc43f3ea16a529374b453e78269a06dc"
+    },
+    {
+      "path": "tools/tour_catalog_navigate.py",
+      "bytes": 4198,
+      "sha256": "df58e1b400e6a7c783011923951944c5cf7f5d64c75188ae67755bfd20cf6e6f"
+    },
+    {
+      "path": "tools/tour_catalog_ocr.py",
+      "bytes": 3064,
+      "sha256": "70407d302507ca0f14cfd1806ba9d77530b95abb9aaa0c61a8842c1b278f9e0e"
+    },
+    {
+      "path": "tools/tour_character_detail.py",
+      "bytes": 1417,
+      "sha256": "536b21c6974814ff7160347a10639a634015d955ae17105152eeba95a523d580"
+    },
+    {
+      "path": "tools/tour_character_ocr.py",
+      "bytes": 6166,
+      "sha256": "0ddeb5c733b8fccae1e08119fdd80fb20125da96e6fe3a5e25e531727a560b92"
+    },
+    {
+      "path": "tools/tour_check.py",
+      "bytes": 3853,
+      "sha256": "6e853ee6cf84aee66165b4228deae6c1af8353894d14f70a85060df51d0d711c"
+    },
+    {
+      "path": "tools/tour_choice_plan.py",
+      "bytes": 4547,
+      "sha256": "953c35248b2647b909f43784c31faa28e3f5b9c454cc6ae94f10eaba97c42502"
+    },
+    {
+      "path": "tools/tour_claim_results.py",
+      "bytes": 8954,
+      "sha256": "6f09ec8ec3c407f58978dcb4bf3a9adc74811eb78e7840fd12a3b7ea0dc6bc7b"
+    },
+    {
+      "path": "tools/tour_coin_receipt.py",
+      "bytes": 1938,
+      "sha256": "9cdcc96f03a9433ddb4c28363d1982e752dbe8300d2ac665fe8e74027e785dcb"
+    },
+    {
+      "path": "tools/tour_configuration.py",
+      "bytes": 1630,
+      "sha256": "dbe51cfdd76046da66d817388c7163f738635b19db8073159d7590910b2f58e7"
+    },
+    {
+      "path": "tools/tour_daily_login_control.py",
+      "bytes": 1382,
+      "sha256": "c3f3e382a9ce92899e9dc57f0d44dc1d558711deae8a28dee6f8068f8eeea203"
+    },
+    {
+      "path": "tools/tour_date_notice.py",
+      "bytes": 1752,
+      "sha256": "a1a7176ad71df97e12a6aec660cf6e115bdbebeae9400c08d8b293ddf916d534"
+    },
+    {
+      "path": "tools/tour_driver.py",
+      "bytes": 5183,
+      "sha256": "8f9b2dc6a2efd752d3b492bfc101d0cc1d00fc4c85ffdda40ceb333a5e426533"
+    },
+    {
+      "path": "tools/tour_due_binding.py",
+      "bytes": 2786,
+      "sha256": "9f2818e06715e92ad6f196448cb0b7f7ff0da9de9907d2c5ac31cf2543cfd712"
+    },
+    {
+      "path": "tools/tour_due_controls.py",
+      "bytes": 1967,
+      "sha256": "a8174fe41029fe263d1e3800dbae29c02a63989330135aa8d38bfb2b0e47c1fd"
+    },
+    {
+      "path": "tools/tour_due_navigate.py",
+      "bytes": 8033,
+      "sha256": "4274eeea8d7bc3837e21ecf60a2b5172fa85cdade3f0349987f34720ba2b1a7b"
+    },
+    {
+      "path": "tools/tour_due_recovery.py",
+      "bytes": 5841,
+      "sha256": "ff91a6cc3667a20a45a2fa6674d63da977636d87ef1bafac87d045e8004212c0"
+    },
+    {
+      "path": "tools/tour_hub_ocr.py",
+      "bytes": 2504,
+      "sha256": "d1162818926fb6f7e9ca3fd2cd7c0a8101f34e6a4d77ada24a913f5cd0227097"
+    },
+    {
+      "path": "tools/tour_live_adapters.py",
+      "bytes": 27338,
+      "sha256": "b70d2ca0ff02e78c7dbc3234e3f548cb9e442a3f956ff8dbd30ca82721f53e83"
+    },
+    {
+      "path": "tools/tour_live_binding.py",
+      "bytes": 10198,
+      "sha256": "ee6d16e766a53df413f3736b59b9b5f064b2424294ed4ad3b19ce076af1c982f"
+    },
+    {
+      "path": "tools/tour_login_reward.py",
+      "bytes": 3689,
+      "sha256": "23195599e50d39d2c60bfad5826e4709517bf79ec0ae52465105f094c0396a02"
+    },
+    {
+      "path": "tools/tour_position_selection.py",
+      "bytes": 2966,
+      "sha256": "b5a4fdbfc2cbe388ef5854584829fa3ec3d689bc011a2561e80f4eeecc7dbfe0"
+    },
+    {
+      "path": "tools/tour_prepare.py",
+      "bytes": 11827,
+      "sha256": "8798698fa81a957fe0213cf0df0fca425040f2bd55dc3c9660c12297e490d9af"
+    },
+    {
+      "path": "tools/tour_prepare_resume.py",
+      "bytes": 8009,
+      "sha256": "ddf20ce7d449b52656ba65d37b10d614e59529816007fbf89ad2f0cbaf7b7c6e"
+    },
+    {
+      "path": "tools/tour_random_selection.py",
+      "bytes": 3478,
+      "sha256": "90d8dfa888608f24a81da336751d9b53f842b2896dd0d13c5614019186bd6689"
+    },
+    {
+      "path": "tools/tour_result_ocr.py",
+      "bytes": 6874,
+      "sha256": "cf74033336801539943caf05f8dd4a9ffa6250b82f1aba40e71b1f2d076c683b"
+    },
+    {
+      "path": "tools/tour_route.py",
+      "bytes": 4733,
+      "sha256": "e9961a06e1ba6c4675476bd81d9565a5454b6bacb0172017e4e3eff7549312ca"
+    },
+    {
+      "path": "tools/tour_run.py",
+      "bytes": 7799,
+      "sha256": "5bccd6086fae20f7dbc4afd8ac0ee08dcc7af2a913228cd6336b12e3dfa08769"
+    },
+    {
+      "path": "tools/tour_running_origin.py",
+      "bytes": 3040,
+      "sha256": "ac9f96fda930bacd73b37f9c7f80eccd72ceacb5f4bceb0255e5c84e962c2465"
+    },
+    {
+      "path": "tools/tour_settings.py",
+      "bytes": 2087,
+      "sha256": "e6edae158958fe3118eb68b028cbea1c25db8cd5e448894bbe80e633e3cf48a2"
+    },
+    {
+      "path": "tools/tour_setup_navigate.py",
+      "bytes": 5486,
+      "sha256": "46f4d0632bc08701243ebd347d384837391bcb66e914bd390662a490204f0677"
+    },
+    {
+      "path": "tools/tour_setup_ocr.py",
+      "bytes": 4180,
+      "sha256": "80a7dd299adc9c6933e0969baac01e7c8a6cdca9e14eb0334ef208c06b9cccf7"
+    },
+    {
+      "path": "tools/tour_submit.py",
+      "bytes": 10519,
+      "sha256": "42de8c98678256698b2f83738f85f43f42a9e8f69b20e4f4a6527470fb9e314b"
+    },
+    {
+      "path": "tools/tour_tutorial_ocr.py",
+      "bytes": 2964,
+      "sha256": "69a9af3f1d31da69953b9ba967b0a3604d72e2e961a81c0c5cf30693fdbd5f5c"
+    },
+    {
+      "path": "tools/tour_venue_start.py",
+      "bytes": 18850,
+      "sha256": "632c1d4e1d3f9dc41f1ad22b2bc038d2664c71721956c09231fe472fea3dd92f"
+    },
+    {
+      "path": "tools/tour_venue_submit.py",
+      "bytes": 13817,
+      "sha256": "f9846afe2da78b8ec904b6e8c6cec65a82f718ecdb174015ca4d3373e64060e5"
+    },
+    {
+      "path": "tools/tour_verified_source.py",
+      "bytes": 8339,
+      "sha256": "7adddc97f3f819233b962808bae19b5581cecb82e5825cb3f622d7041675dbac"
+    },
+    {
+      "path": "tools/train_settle.py",
+      "bytes": 51942,
+      "sha256": "7e975632481c4f4ad0ef1a22272a406bc501adf7750ce363ea017bb286707d2f"
+    },
+    {
+      "path": "tools/train_start.py",
+      "bytes": 34303,
+      "sha256": "c3fe55ad59616be38b9500ef4932d8f5b4adbefe3d3330836cbb75403afd3b2f"
+    },
+    {
+      "path": "tools/training.py",
+      "bytes": 8666,
+      "sha256": "1da52a0e3ad510c59756a3f16ec705a033c5fc7950193ca37a4da6cc9d078020"
+    },
+    {
+      "path": "tools/uma.py",
+      "bytes": 7185,
+      "sha256": "178b9e35a6a4b98185d9323527b01c6a4acce24a27d0468d4f91ec6592ada08a"
+    },
+    {
+      "path": "tools/webui/index.html",
+      "bytes": 131858,
+      "sha256": "3dfa214be04f0e9120f3e324f7490f67c1c67ed6bcec3fa9f740cfbf1a31a170"
+    },
+    {
+      "path": "tools/webui/launcher.py",
+      "bytes": 10622,
+      "sha256": "960c73de4039df0b999ce0f6bf2e068990b23cee8cbd7be476f73e4c127a763c"
+    },
+    {
+      "path": "tools/webui/run_via_api.py",
+      "bytes": 2616,
+      "sha256": "fe3b5d175025b3c6a25bfede6c65d8b3e443eb19727e85077250996feecde48e"
+    },
+    {
+      "path": "tools/webui/scheduler.py",
+      "bytes": 161062,
+      "sha256": "8de4614e05c4bd56ab2d7bb75954a1cf7e45c12533c7a9a39bde001f99b8f72d"
+    },
+    {
+      "path": "tools/webui/server.py",
+      "bytes": 92244,
+      "sha256": "98b73541aa9e6558c0f77596bb28f1afc989ce8322e2a40a4397fae023210166"
+    },
+    {
+      "path": "停止控制台.bat",
+      "bytes": 387,
+      "sha256": "5467ae043942630e6188cdfaba47b3bb4a26d465901baef4af77a2fec5500f6c"
+    },
+    {
+      "path": "启动控制台.bat",
+      "bytes": 405,
+      "sha256": "b4b851375f24e179e93cea22d5c409e39a7220cf326f3fa62b8d35a66a2ff8ce"
+    },
+    {
+      "path": "启动控制台.vbs",
+      "bytes": 1320,
+      "sha256": "68ff9fd9b13e83279255bdef1fd772a84156823eab068b2c49b800d9e3317c5b"
+    }
+  ],
+  "candidate_count": 629,
+  "rejected_candidates": [],
+  "findings": [
+    {
+      "path": ".gitignore",
+      "category": "private-evidence-reference",
+      "line": 2
+    },
+    {
+      "path": ".gitignore",
+      "category": "private-evidence-reference",
+      "line": 12
+    },
+    {
+      "path": ".gitignore",
+      "category": "private-evidence-reference",
+      "line": 13
+    },
+    {
+      "path": ".gitignore",
+      "category": "private-evidence-reference",
+      "line": 14
+    },
+    {
+      "path": "MaaUma/assets/interface.json",
+      "category": "personal-or-machine-path",
+      "line": 17
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_home/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 2
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 4
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 26
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 37
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 48
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 59
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 70
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 81
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 92
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 103
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 114
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 125
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 136
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 147
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 158
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 169
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 180
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 191
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 202
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 213
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 224
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 235
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 246
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 257
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 268
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 279
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 290
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 301
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 312
+    },
+    {
+      "path": "MaaUma/assets/templates/daily_race/provenance.json",
+      "category": "private-evidence-reference",
+      "line": 323
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 4
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 26
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 37
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 48
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 59
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 70
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 81
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 92
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 103
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 114
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 125
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 136
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 147
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 158
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 169
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 180
+    },
+    {
+      "path": "MaaUma/assets/templates/story/manifest.json",
+      "category": "private-evidence-reference",
+      "line": 191
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 7
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 107
+    },
+    {
+      "path": "README.md",
+      "category": "personal-or-machine-path",
+      "line": 109
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 125
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 126
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 141
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 173
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 176
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 177
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 194
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 196
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 208
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 230
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 245
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 274
+    },
+    {
+      "path": "README.md",
+      "category": "personal-or-machine-path",
+      "line": 286
+    },
+    {
+      "path": "README.md",
+      "category": "private-evidence-reference",
+      "line": 290
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 100
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 155
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 221
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 222
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 278
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 279
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 280
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 283
+    },
+    {
+      "path": "docs/development.md",
+      "category": "private-evidence-reference",
+      "line": 330
+    },
+    {
+      "path": "docs/feature-supervision-checklist.md",
+      "category": "private-evidence-reference",
+      "line": 142
+    },
+    {
+      "path": "docs/feature-supervision-checklist.md",
+      "category": "private-evidence-reference",
+      "line": 160
+    },
+    {
+      "path": "docs/feature-supervision-checklist.md",
+      "category": "private-evidence-reference",
+      "line": 161
+    },
+    {
+      "path": "docs/feature-supervision-checklist.md",
+      "category": "private-evidence-reference",
+      "line": 195
+    },
+    {
+      "path": "docs/feature-supervision-checklist.md",
+      "category": "private-evidence-reference",
+      "line": 199
+    },
+    {
+      "path": "docs/feature-supervision-checklist.md",
+      "category": "private-evidence-reference",
+      "line": 201
+    },
+    {
+      "path": "docs/github-publishing.md",
+      "category": "private-evidence-reference",
+      "line": 8
+    },
+    {
+      "path": "tools/arena.py",
+      "category": "private-evidence-reference",
+      "line": 95
+    },
+    {
+      "path": "tools/check_pipeline.py",
+      "category": "private-evidence-reference",
+      "line": 1134
+    },
+    {
+      "path": "tools/crop.py",
+      "category": "private-evidence-reference",
+      "line": 4
+    },
+    {
+      "path": "tools/crop.py",
+      "category": "private-evidence-reference",
+      "line": 5
+    },
+    {
+      "path": "tools/crop.py",
+      "category": "private-evidence-reference",
+      "line": 27
+    },
+    {
+      "path": "tools/daily_filter_acceptance.py",
+      "category": "private-evidence-reference",
+      "line": 23
+    },
+    {
+      "path": "tools/daily_filter_correction.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/daily_race_run.py",
+      "category": "private-evidence-reference",
+      "line": 200
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 34
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 35
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 36
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 37
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 38
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 39
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 40
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 41
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 42
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 43
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 44
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 45
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 46
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 47
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 48
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 49
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 50
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 51
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 52
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 53
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 54
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 55
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 56
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 57
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 58
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 59
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 60
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 61
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 62
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 63
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 90
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 91
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 92
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 93
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 94
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 95
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 96
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 97
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 98
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 99
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 100
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 101
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 102
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 103
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 104
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 105
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 106
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 107
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 108
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 109
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 110
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 111
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 112
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 113
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 230
+    },
+    {
+      "path": "tools/daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 265
+    },
+    {
+      "path": "tools/daily_selection_research.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/device.py",
+      "category": "personal-or-machine-path",
+      "line": 37
+    },
+    {
+      "path": "tools/device.py",
+      "category": "personal-or-machine-path",
+      "line": 45
+    },
+    {
+      "path": "tools/grid.py",
+      "category": "private-evidence-reference",
+      "line": 3
+    },
+    {
+      "path": "tools/grid.py",
+      "category": "private-evidence-reference",
+      "line": 18
+    },
+    {
+      "path": "tools/gui.py",
+      "category": "personal-or-machine-path",
+      "line": 21
+    },
+    {
+      "path": "tools/legend_catalog_handoff.py",
+      "category": "private-evidence-reference",
+      "line": 20
+    },
+    {
+      "path": "tools/legend_catalog_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 128
+    },
+    {
+      "path": "tools/legend_catalog_research.py",
+      "category": "private-evidence-reference",
+      "line": 141
+    },
+    {
+      "path": "tools/legend_catalog_research.py",
+      "category": "private-evidence-reference",
+      "line": 179
+    },
+    {
+      "path": "tools/legend_name_run.py",
+      "category": "private-evidence-reference",
+      "line": 76
+    },
+    {
+      "path": "tools/legend_race_chain.py",
+      "category": "private-evidence-reference",
+      "line": 21
+    },
+    {
+      "path": "tools/legend_race_research.py",
+      "category": "private-evidence-reference",
+      "line": 57
+    },
+    {
+      "path": "tools/legend_relocation_research.py",
+      "category": "private-evidence-reference",
+      "line": 36
+    },
+    {
+      "path": "tools/legend_relocation_research.py",
+      "category": "private-evidence-reference",
+      "line": 52
+    },
+    {
+      "path": "tools/legend_return_research.py",
+      "category": "private-evidence-reference",
+      "line": 53
+    },
+    {
+      "path": "tools/legend_run.py",
+      "category": "private-evidence-reference",
+      "line": 108
+    },
+    {
+      "path": "tools/legend_selection_research.py",
+      "category": "private-evidence-reference",
+      "line": 40
+    },
+    {
+      "path": "tools/monthly_shop_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 142
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 23
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 25
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 29
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 30
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 33
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 34
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 35
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 39
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 40
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 41
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 42
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 43
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 50
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 53
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 54
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 55
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 56
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 57
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 58
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 59
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 60
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 61
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 64
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 65
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 67
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 68
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 69
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 70
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 75
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 77
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 86
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 87
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 88
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 90
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 93
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 95
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 97
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 99
+    },
+    {
+      "path": "tools/nav/build_templates.py",
+      "category": "private-evidence-reference",
+      "line": 101
+    },
+    {
+      "path": "tools/nav/imgmatch.py",
+      "category": "private-evidence-reference",
+      "line": 6
+    },
+    {
+      "path": "tools/nav/screens.py",
+      "category": "private-evidence-reference",
+      "line": 3
+    },
+    {
+      "path": "tools/nav/screens.py",
+      "category": "private-evidence-reference",
+      "line": 26
+    },
+    {
+      "path": "tools/nav/selfcheck.py",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "tools/nav/selfcheck.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/nav/selfcheck.py",
+      "category": "private-evidence-reference",
+      "line": 22
+    },
+    {
+      "path": "tools/nav/selfcheck.py",
+      "category": "private-evidence-reference",
+      "line": 90
+    },
+    {
+      "path": "tools/navtrace.py",
+      "category": "private-evidence-reference",
+      "line": 14
+    },
+    {
+      "path": "tools/navtrace.py",
+      "category": "private-evidence-reference",
+      "line": 118
+    },
+    {
+      "path": "tools/ocr_dump.py",
+      "category": "personal-or-machine-path",
+      "line": 16
+    },
+    {
+      "path": "tools/ocr_server.py",
+      "category": "personal-or-machine-path",
+      "line": 23
+    },
+    {
+      "path": "tools/power.py",
+      "category": "personal-or-machine-path",
+      "line": 28
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 118
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 355
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 356
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 357
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 358
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 359
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 360
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 388
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "category": "private-evidence-reference",
+      "line": 390
+    },
+    {
+      "path": "tools/refill.py",
+      "category": "private-evidence-reference",
+      "line": 280
+    },
+    {
+      "path": "tools/release/THIRD_PARTY.md",
+      "category": "private-evidence-reference",
+      "line": 7
+    },
+    {
+      "path": "tools/release/THIRD_PARTY.md",
+      "category": "private-evidence-reference",
+      "line": 8
+    },
+    {
+      "path": "tools/release/THIRD_PARTY.md",
+      "category": "private-evidence-reference",
+      "line": 11
+    },
+    {
+      "path": "tools/release/check.py",
+      "category": "personal-or-machine-path",
+      "line": 36
+    },
+    {
+      "path": "tools/release/requirements-observed.txt",
+      "category": "private-evidence-reference",
+      "line": 1
+    },
+    {
+      "path": "tools/release/test_check.py",
+      "category": "private-evidence-reference",
+      "line": 58
+    },
+    {
+      "path": "tools/release/test_check.py",
+      "category": "private-evidence-reference",
+      "line": 59
+    },
+    {
+      "path": "tools/release/test_check.py",
+      "category": "private-evidence-reference",
+      "line": 71
+    },
+    {
+      "path": "tools/replay.py",
+      "category": "private-evidence-reference",
+      "line": 7
+    },
+    {
+      "path": "tools/replay.py",
+      "category": "private-evidence-reference",
+      "line": 260
+    },
+    {
+      "path": "tools/replay.py",
+      "category": "private-evidence-reference",
+      "line": 297
+    },
+    {
+      "path": "tools/research_offline_nav_ocr.py",
+      "category": "personal-or-machine-path",
+      "line": 12
+    },
+    {
+      "path": "tools/restart_game.py",
+      "category": "personal-or-machine-path",
+      "line": 27
+    },
+    {
+      "path": "tools/run_task.py",
+      "category": "personal-or-machine-path",
+      "line": 14
+    },
+    {
+      "path": "tools/runs.py",
+      "category": "private-evidence-reference",
+      "line": 55
+    },
+    {
+      "path": "tools/selfheal.py",
+      "category": "private-evidence-reference",
+      "line": 16
+    },
+    {
+      "path": "tools/shop_catalog.py",
+      "category": "private-evidence-reference",
+      "line": 3
+    },
+    {
+      "path": "tools/shop_catalog.py",
+      "category": "private-evidence-reference",
+      "line": 4
+    },
+    {
+      "path": "tools/shop_catalog_integrity.py",
+      "category": "private-evidence-reference",
+      "line": 243
+    },
+    {
+      "path": "tools/shop_clover_modal.py",
+      "category": "private-evidence-reference",
+      "line": 10
+    },
+    {
+      "path": "tools/skill_buy.py",
+      "category": "personal-or-machine-path",
+      "line": 36
+    },
+    {
+      "path": "tools/skill_buy.py",
+      "category": "private-evidence-reference",
+      "line": 308
+    },
+    {
+      "path": "tools/skill_buy.py",
+      "category": "private-evidence-reference",
+      "line": 385
+    },
+    {
+      "path": "tools/skill_probe.py",
+      "category": "private-evidence-reference",
+      "line": 11
+    },
+    {
+      "path": "tools/story_catalog_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 101
+    },
+    {
+      "path": "tools/story_catalog_ocr_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 120
+    },
+    {
+      "path": "tools/story_dialogs.py",
+      "category": "private-evidence-reference",
+      "line": 91
+    },
+    {
+      "path": "tools/story_run.py",
+      "category": "private-evidence-reference",
+      "line": 167
+    },
+    {
+      "path": "tools/team_race.py",
+      "category": "personal-or-machine-path",
+      "line": 20
+    },
+    {
+      "path": "tools/test_arena_done_identify.py",
+      "category": "private-evidence-reference",
+      "line": 12
+    },
+    {
+      "path": "tools/test_arena_done_identify.py",
+      "category": "private-evidence-reference",
+      "line": 13
+    },
+    {
+      "path": "tools/test_arena_done_identify.py",
+      "category": "private-evidence-reference",
+      "line": 14
+    },
+    {
+      "path": "tools/test_arena_done_identify.py",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "tools/test_arena_done_identify.py",
+      "category": "private-evidence-reference",
+      "line": 16
+    },
+    {
+      "path": "tools/test_arena_done_identify.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/test_daily_date_notice.py",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "tools/test_daily_date_notice.py",
+      "category": "private-evidence-reference",
+      "line": 52
+    },
+    {
+      "path": "tools/test_daily_final_confirmation.py",
+      "category": "private-evidence-reference",
+      "line": 62
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 11
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 13
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 14
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 16
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 18
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 20
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 23
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 24
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 25
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 26
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 27
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 28
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 29
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 30
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 31
+    },
+    {
+      "path": "tools/test_daily_home_identity.py",
+      "category": "private-evidence-reference",
+      "line": 32
+    },
+    {
+      "path": "tools/test_daily_home_start.py",
+      "category": "private-evidence-reference",
+      "line": 9
+    },
+    {
+      "path": "tools/test_daily_home_start.py",
+      "category": "private-evidence-reference",
+      "line": 55
+    },
+    {
+      "path": "tools/test_daily_home_start.py",
+      "category": "private-evidence-reference",
+      "line": 60
+    },
+    {
+      "path": "tools/test_daily_login_reward.py",
+      "category": "private-evidence-reference",
+      "line": 11
+    },
+    {
+      "path": "tools/test_daily_popup.py",
+      "category": "private-evidence-reference",
+      "line": 8
+    },
+    {
+      "path": "tools/test_daily_race_control_ocr.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/test_daily_race_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 23
+    },
+    {
+      "path": "tools/test_daily_race_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 268
+    },
+    {
+      "path": "tools/test_daily_race_run.py",
+      "category": "private-evidence-reference",
+      "line": 32
+    },
+    {
+      "path": "tools/test_daily_race_run.py",
+      "category": "private-evidence-reference",
+      "line": 144
+    },
+    {
+      "path": "tools/test_daily_race_run.py",
+      "category": "private-evidence-reference",
+      "line": 151
+    },
+    {
+      "path": "tools/test_daily_race_settle.py",
+      "category": "private-evidence-reference",
+      "line": 21
+    },
+    {
+      "path": "tools/test_daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 160
+    },
+    {
+      "path": "tools/test_daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 161
+    },
+    {
+      "path": "tools/test_daily_race_vision.py",
+      "category": "private-evidence-reference",
+      "line": 169
+    },
+    {
+      "path": "tools/test_daily_selection_run.py",
+      "category": "private-evidence-reference",
+      "line": 29
+    },
+    {
+      "path": "tools/test_daily_settlement_control_ocr.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/test_evo_radios.py",
+      "category": "private-evidence-reference",
+      "line": 24
+    },
+    {
+      "path": "tools/test_evo_radios.py",
+      "category": "private-evidence-reference",
+      "line": 25
+    },
+    {
+      "path": "tools/test_game_exit_recovery.py",
+      "category": "private-evidence-reference",
+      "line": 107
+    },
+    {
+      "path": "tools/test_legend_catalog_bounds.py",
+      "category": "private-evidence-reference",
+      "line": 7
+    },
+    {
+      "path": "tools/test_legend_catalog_handoff.py",
+      "category": "private-evidence-reference",
+      "line": 16
+    },
+    {
+      "path": "tools/test_legend_catalog_marker.py",
+      "category": "private-evidence-reference",
+      "line": 13
+    },
+    {
+      "path": "tools/test_legend_catalog_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 155
+    },
+    {
+      "path": "tools/test_legend_catalog_ocr.py",
+      "category": "private-evidence-reference",
+      "line": 135
+    },
+    {
+      "path": "tools/test_legend_catalog_return.py",
+      "category": "private-evidence-reference",
+      "line": 14
+    },
+    {
+      "path": "tools/test_legend_catalog_return.py",
+      "category": "private-evidence-reference",
+      "line": 150
+    },
+    {
+      "path": "tools/test_legend_catalog_scan.py",
+      "category": "private-evidence-reference",
+      "line": 139
+    },
+    {
+      "path": "tools/test_legend_catalog_scroll.py",
+      "category": "private-evidence-reference",
+      "line": 153
+    },
+    {
+      "path": "tools/test_legend_catalog_target.py",
+      "category": "private-evidence-reference",
+      "line": 91
+    },
+    {
+      "path": "tools/test_legend_catalog_target_name.py",
+      "category": "private-evidence-reference",
+      "line": 44
+    },
+    {
+      "path": "tools/test_legend_name_run.py",
+      "category": "private-evidence-reference",
+      "line": 22
+    },
+    {
+      "path": "tools/test_legend_name_run.py",
+      "category": "private-evidence-reference",
+      "line": 101
+    },
+    {
+      "path": "tools/test_legend_name_run.py",
+      "category": "private-evidence-reference",
+      "line": 347
+    },
+    {
+      "path": "tools/test_legend_new_select.py",
+      "category": "private-evidence-reference",
+      "line": 185
+    },
+    {
+      "path": "tools/test_legend_relocation_research.py",
+      "category": "private-evidence-reference",
+      "line": 22
+    },
+    {
+      "path": "tools/test_legend_return_research.py",
+      "category": "private-evidence-reference",
+      "line": 16
+    },
+    {
+      "path": "tools/test_legend_return_research.py",
+      "category": "private-evidence-reference",
+      "line": 25
+    },
+    {
+      "path": "tools/test_legend_return_select.py",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "tools/test_legend_return_sequence.py",
+      "category": "private-evidence-reference",
+      "line": 14
+    },
+    {
+      "path": "tools/test_legend_selection_research.py",
+      "category": "private-evidence-reference",
+      "line": 34
+    },
+    {
+      "path": "tools/test_legend_target_marker_recheck.py",
+      "category": "private-evidence-reference",
+      "line": 105
+    },
+    {
+      "path": "tools/test_monthly_shop_ocr.py",
+      "category": "private-evidence-reference",
+      "line": 55
+    },
+    {
+      "path": "tools/test_monthly_shop_ocr.py",
+      "category": "private-evidence-reference",
+      "line": 63
+    },
+    {
+      "path": "tools/test_monthly_shop_ocr.py",
+      "category": "private-evidence-reference",
+      "line": 76
+    },
+    {
+      "path": "tools/test_monthly_shop_ocr.py",
+      "category": "private-evidence-reference",
+      "line": 247
+    },
+    {
+      "path": "tools/test_ocr_file_scaled.py",
+      "category": "private-evidence-reference",
+      "line": 7
+    },
+    {
+      "path": "tools/test_race_character_filter.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/test_race_character_filter.py",
+      "category": "private-evidence-reference",
+      "line": 26
+    },
+    {
+      "path": "tools/test_race_filter_checkbox.py",
+      "category": "private-evidence-reference",
+      "line": 13
+    },
+    {
+      "path": "tools/test_shop_catalog.py",
+      "category": "private-evidence-reference",
+      "line": 12
+    },
+    {
+      "path": "tools/test_shop_catalog_resolutions.py",
+      "category": "private-evidence-reference",
+      "line": 18
+    },
+    {
+      "path": "tools/test_shop_catalog_resolutions.py",
+      "category": "private-evidence-reference",
+      "line": 21
+    },
+    {
+      "path": "tools/test_shop_catalog_resolutions.py",
+      "category": "private-evidence-reference",
+      "line": 44
+    },
+    {
+      "path": "tools/test_shop_clover_receipt.py",
+      "category": "private-evidence-reference",
+      "line": 20
+    },
+    {
+      "path": "tools/test_story_catalog_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 20
+    },
+    {
+      "path": "tools/test_story_catalog_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 82
+    },
+    {
+      "path": "tools/test_story_catalog_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 93
+    },
+    {
+      "path": "tools/test_story_character_route.py",
+      "category": "private-evidence-reference",
+      "line": 39
+    },
+    {
+      "path": "tools/test_story_character_rows.py",
+      "category": "private-evidence-reference",
+      "line": 60
+    },
+    {
+      "path": "tools/test_story_character_start.py",
+      "category": "private-evidence-reference",
+      "line": 17
+    },
+    {
+      "path": "tools/test_story_character_start.py",
+      "category": "private-evidence-reference",
+      "line": 18
+    },
+    {
+      "path": "tools/test_story_character_start.py",
+      "category": "private-evidence-reference",
+      "line": 207
+    },
+    {
+      "path": "tools/test_story_dialogs.py",
+      "category": "private-evidence-reference",
+      "line": 45
+    },
+    {
+      "path": "tools/test_story_landscape_hold.py",
+      "category": "private-evidence-reference",
+      "line": 14
+    },
+    {
+      "path": "tools/test_story_player_live.py",
+      "category": "private-evidence-reference",
+      "line": 21
+    },
+    {
+      "path": "tools/test_tour_announcement.py",
+      "category": "private-evidence-reference",
+      "line": 10
+    },
+    {
+      "path": "tools/test_tour_catalog.py",
+      "category": "private-evidence-reference",
+      "line": 42
+    },
+    {
+      "path": "tools/test_tour_coin_receipt.py",
+      "category": "private-evidence-reference",
+      "line": 56
+    },
+    {
+      "path": "tools/test_tour_confirmation.py",
+      "category": "private-evidence-reference",
+      "line": 42
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 10
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 11
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 12
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 13
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 14
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 23
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 24
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 25
+    },
+    {
+      "path": "tools/test_tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 29
+    },
+    {
+      "path": "tools/test_tour_due_recovery.py",
+      "category": "private-evidence-reference",
+      "line": 22
+    },
+    {
+      "path": "tools/test_tour_login_reward.py",
+      "category": "private-evidence-reference",
+      "line": 11
+    },
+    {
+      "path": "tools/test_tour_login_reward.py",
+      "category": "private-evidence-reference",
+      "line": 36
+    },
+    {
+      "path": "tools/test_tour_login_reward.py",
+      "category": "private-evidence-reference",
+      "line": 39
+    },
+    {
+      "path": "tools/tour_catalog_navigate.py",
+      "category": "private-evidence-reference",
+      "line": 82
+    },
+    {
+      "path": "tools/tour_daily_login_control.py",
+      "category": "private-evidence-reference",
+      "line": 7
+    },
+    {
+      "path": "tools/tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 15
+    },
+    {
+      "path": "tools/tour_due_controls.py",
+      "category": "private-evidence-reference",
+      "line": 18
+    },
+    {
+      "path": "tools/tour_run.py",
+      "category": "private-evidence-reference",
+      "line": 131
+    },
+    {
+      "path": "tools/tour_run.py",
+      "category": "private-evidence-reference",
+      "line": 143
+    },
+    {
+      "path": "tools/train_settle.py",
+      "category": "private-evidence-reference",
+      "line": 109
+    },
+    {
+      "path": "tools/uma.py",
+      "category": "personal-or-machine-path",
+      "line": 17
+    },
+    {
+      "path": "tools/webui/index.html",
+      "category": "private-evidence-reference",
+      "line": 454
+    },
+    {
+      "path": "tools/webui/scheduler.py",
+      "category": "private-evidence-reference",
+      "line": 1383
+    },
+    {
+      "path": "tools/webui/server.py",
+      "category": "personal-or-machine-path",
+      "line": 37
+    },
+    {
+      "path": "tools/webui/server.py",
+      "category": "private-evidence-reference",
+      "line": 452
+    },
+    {
+      "path": "tools/webui/server.py",
+      "category": "private-evidence-reference",
+      "line": 602
+    }
+  ],
+  "private_scan_findings": [],
+  "structural_and_content_check_passed": false,
+  "release_ready": false,
+  "unverified": [
+    "git-history",
+    "67-item-device-E2E",
+    "clean-install-and-startup",
+    "template-and-model-distribution-rights",
+    "project-license-user-choice",
+    "runtime-local-device-config-migration"
+  ],
+  "limits": [
+    "Heuristic text scan is not proof of absence of secrets.",
+    "PNG size checks do not establish privacy or redistribution rights.",
+    "Static evidence references include documentation and optional branches.",
+    "Read consistency checks are not a hostile concurrent-filesystem sandbox.",
+    "No package was created; no business modules were imported."
+  ]
+}

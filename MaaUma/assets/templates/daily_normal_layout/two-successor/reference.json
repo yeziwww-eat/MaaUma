@@ -1,0 +1,52 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "20,518,668,83": {
+      "bytes": 7631,
+      "crop": "20-518-668-83.png",
+      "sha256": "a7d501a4776f12537400d5e8990b1cbaafc41743f7aefbace57f5e891ab2c9ff",
+      "shape": [
+        83,
+        668,
+        3
+      ]
+    },
+    "214,1140,291,89": {
+      "bytes": 10827,
+      "crop": "214-1140-291-89.png",
+      "sha256": "382d90afea264bca29fa1e978f063d99989ef1a6879970e9e719d780d8d51a54",
+      "shape": [
+        89,
+        291,
+        3
+      ]
+    },
+    "28,617,396,128": {
+      "bytes": 63133,
+      "crop": "28-617-396-128.png",
+      "sha256": "a223ce99b84361bdb322426937fc6159a747808b7ee96eab710cd72a6c36a082",
+      "shape": [
+        128,
+        396,
+        3
+      ]
+    },
+    "427,574,272,220": {
+      "bytes": 22420,
+      "crop": "427-574-272-220.png",
+      "sha256": "dcaf5b36a070f9b838049d8db48d902b5aced673c4813aabb8dd9d44386c01c6",
+      "shape": [
+        220,
+        272,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_debug/daily-normal-experiment/2026-12-07/normal-two-tickets/continue-confirmation/first-readonly-successor/successor.png",
+  "source_sha256": "d76bff8eeebd8461fbf4621a8ba9a71fba0ff1bffcaff26c5b44c591a3c2d39e"
+}

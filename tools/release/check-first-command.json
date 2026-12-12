@@ -1,0 +1,12 @@
+{
+  "exit_code": 1,
+  "candidate_count": 627,
+  "findings": {
+    "required-source-not-allowed": 1,
+    "private-evidence-reference": 357,
+    "personal-or-machine-path": 17
+  },
+  "private_scan_counts": {},
+  "rejected": [],
+  "stderr_present": false
+}

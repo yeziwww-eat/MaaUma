@@ -1,0 +1,42 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "0,615,720,413": {
+      "bytes": 189205,
+      "crop": "0-615-720-413.png",
+      "sha256": "954d8ba119b42e5323a00734824729dc76535af4c12a073e37ab6b524a819d8a",
+      "shape": [
+        413,
+        720,
+        3
+      ]
+    },
+    "75,819,140,90": {
+      "bytes": 15164,
+      "crop": "75-819-140-90.png",
+      "sha256": "dbb0e01acd99f8783e1e3680fadd842b9bafccc998485b23a77a70f83f76e41d",
+      "shape": [
+        90,
+        140,
+        3
+      ]
+    },
+    "80,674,135,88": {
+      "bytes": 13998,
+      "crop": "80-674-135-88.png",
+      "sha256": "915cf24c6ca6660c81b4715c26952cceeb98ba49609b7e2749a6fc4be1bfd810",
+      "shape": [
+        88,
+        135,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_research/feature-evidence/live400/difficulty-scroll-origin.png",
+  "source_sha256": "969d32860118b63fcabb6723c08462511683eb9e205d5eab60696df3fe1b7070"
+}

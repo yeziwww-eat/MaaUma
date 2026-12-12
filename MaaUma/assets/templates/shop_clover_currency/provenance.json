@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "purpose": "四叶草店顶栏专用币图标校准资产（43×33 只读参考裁片），不是预览图、不含余额。",
+  "derivation": "先核原全屏归档帧的固定 SHA-256，再在该帧上取 ICON 框 (487,9)-(530,42)；资产即该框，未缩放、未调色、不含余额或全屏内容。",
+  "icon_xyxy": [
+    487,
+    9,
+    530,
+    42
+  ],
+  "icon_pixel_size": [
+    43,
+    33
+  ],
+  "rgb_bytes_per_asset": 4257,
+  "thresholds": {
+    "max_score": 8.0
+  },
+  "assets": [
+    {
+      "shop": "clover",
+      "currency": "clover_token",
+      "file": "clover_icon.png",
+      "sha256": "ef682dcf512f7b2ac78dd42ec43b0bf402b3862afe243d4106c035c251c3cdc5",
+      "bytes": 2296,
+      "pixel_size": [
+        43,
+        33
+      ],
+      "rgb_bytes": 4257,
+      "rgb_sha256": "3ffc42d10ad1789bce9f67c4ed80ab05c6cc87ed80937e654ec6d36591ecd2b0",
+      "source": "_research/feature-evidence/live347/clover-p0-c751d724aa.png",
+      "source_sha256": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+      "crop_xyxy": [
+        487,
+        9,
+        530,
+        42
+      ]
+    }
+  ],
+  "game_material": {
+    "work": "《赛马娘 Pretty Derby》",
+    "copyright": "Cygames",
+    "usage": "仅用于本地图像识别",
+    "notice": "模板截取自游戏《赛马娘 Pretty Derby》，版权归 Cygames 所有，仅用于本地图像识别，本项目开源仅供学习交流，严禁商业用途。见仓库根 THIRD_PARTY.md。"
+  }
+}

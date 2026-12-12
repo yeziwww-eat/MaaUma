@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "purpose": "蹄铁店顶栏专用币图标校准资产（31×30 只读参考补丁），不是预览图。",
+  "derivation": "先核原全屏归档帧的固定 SHA-256，再在该帧上取 ICON 盒 (485,10)-(516,40)；资产即该盒，未缩放、未调色、不含余额或全屏内容。",
+  "icon_xyxy": [
+    485,
+    10,
+    516,
+    40
+  ],
+  "icon_pixel_size": [
+    31,
+    30
+  ],
+  "rgb_bytes_per_asset": 2790,
+  "thresholds": {
+    "max_score": 4.0,
+    "min_margin": 6.0
+  },
+  "assets": [
+    {
+      "shop": "rainbow",
+      "currency": "rainbow_token",
+      "file": "rainbow_icon.png",
+      "sha256": "08c9796c0a2056bf904547fbd74a43c1593e8ee981fd6b4403728d593d85a937",
+      "bytes": 2269,
+      "pixel_size": [
+        31,
+        30
+      ],
+      "rgb_bytes": 2790,
+      "rgb_sha256": "123c9202acb7d49e39b5ad6aef69a52ad96bf7cdc66701a1afbef3981b9d91f2",
+      "source": "_research/feature-evidence/live373/rainbow/004-top.png",
+      "source_sha256": "0a02921ddcf72d5f36a233f07719635d7a445c78c434c6192ba3a18ce1106a33",
+      "crop_xyxy": [
+        485,
+        10,
+        516,
+        40
+      ]
+    },
+    {
+      "shop": "gold",
+      "currency": "gold_token",
+      "file": "gold_icon.png",
+      "sha256": "217638c400631271b95ef8c1cadfc96ed1ee66cf235e11bde5d071773baa2ab3",
+      "bytes": 2198,
+      "pixel_size": [
+        31,
+        30
+      ],
+      "rgb_bytes": 2790,
+      "rgb_sha256": "652ab24bdb9ab830a5db0d23d37fc15fbf78b43579f9637e51134c463780b763",
+      "source": "_research/feature-evidence/live374/gold/004-top.png",
+      "source_sha256": "4df4fe6f0bd06d9ecd4808dd048af2598549a797aa65148a472fbc06187298bc",
+      "crop_xyxy": [
+        485,
+        10,
+        516,
+        40
+      ]
+    },
+    {
+      "shop": "silver",
+      "currency": "silver_token",
+      "file": "silver_icon.png",
+      "sha256": "f9b2120f5736b6d1cca51209a4dae797e4772b5445e468dedf73523b85311d72",
+      "bytes": 2269,
+      "pixel_size": [
+        31,
+        30
+      ],
+      "rgb_bytes": 2790,
+      "rgb_sha256": "10c3faf2313ef2ec495d29700428c270af9037660951be9d76aba7e13af0afc6",
+      "source": "_research/feature-evidence/live375/silver-bound/004-top.png",
+      "source_sha256": "f21a9304df5424e080b2f02927770473fd2790bd9ee0bf78afcbc23f75604a01",
+      "crop_xyxy": [
+        485,
+        10,
+        516,
+        40
+      ]
+    }
+  ],
+  "game_material": {
+    "work": "《赛马娘 Pretty Derby》",
+    "copyright": "Cygames",
+    "usage": "仅用于本地图像识别",
+    "notice": "模板截取自游戏《赛马娘 Pretty Derby》，版权归 Cygames 所有，仅用于本地图像识别，本项目开源仅供学习交流，严禁商业用途。见仓库根 THIRD_PARTY.md。"
+  }
+}

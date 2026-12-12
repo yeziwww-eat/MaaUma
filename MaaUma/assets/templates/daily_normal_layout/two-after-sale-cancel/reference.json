@@ -1,0 +1,62 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "12,11,105,31": {
+      "bytes": 4973,
+      "crop": "12-11-105-31.png",
+      "sha256": "a6d12224043acd30e7683c36f347c011afa002e4d9acd9aac380750d50099542",
+      "shape": [
+        31,
+        105,
+        3
+      ]
+    },
+    "13,1042,128,80": {
+      "bytes": 6891,
+      "crop": "13-1042-128-80.png",
+      "sha256": "e1ecb0a54e22d1d16b3cf5f5b343cb31b8dc7e8888ad28f06a145ac94f99fd6f",
+      "shape": [
+        80,
+        128,
+        3
+      ]
+    },
+    "37,635,214,119": {
+      "bytes": 22491,
+      "crop": "37-635-214-119.png",
+      "sha256": "0fd10d7d270d371c9d1ce2822783bd76b9bb6a9982fb9568ffa04edb5a28dbe9",
+      "shape": [
+        119,
+        214,
+        3
+      ]
+    },
+    "39,781,212,116": {
+      "bytes": 23234,
+      "crop": "39-781-212-116.png",
+      "sha256": "73b2e107cf2d7779b6b14da157edcfd84ad6334dc27147ad6f1f2b905fc0b4d7",
+      "shape": [
+        116,
+        212,
+        3
+      ]
+    },
+    "528,8,40,32": {
+      "bytes": 2046,
+      "crop": "528-8-40-32.png",
+      "sha256": "48f64a6a2ced4fbc63b7c369bf29c51980a91d0ad338a43b4416bb9cd46440e2",
+      "shape": [
+        32,
+        40,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_debug/daily-normal-experiment/2026-12-07/normal-two-tickets/continue-confirmation/verified-return/after-sale_cancel.png",
+  "source_sha256": "2e367fbc44f3a9044f0834ae8a3263a30a09fb5481ddec1295b7ee37f1c9e60e"
+}

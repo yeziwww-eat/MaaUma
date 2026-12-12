@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "python",
+      "-B",
+      "tools/release/test_check.py"
+    ],
+    "exit_code": 0,
+    "output": "tools/release/tests-final.txt"
+  },
+  {
+    "command": [
+      "python",
+      "-B",
+      "tools/release/check.py"
+    ],
+    "exit_code": 1,
+    "output": "tools/release/check-final.json"
+  }
+]

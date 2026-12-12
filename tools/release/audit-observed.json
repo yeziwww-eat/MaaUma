@@ -1,0 +1,1394 @@
+{
+  "timestamp_utc": "2026-12-07T04:20:15.734209+00:00",
+  "python": "3.15.2",
+  "manifest_count": 627,
+  "excluded_images": [],
+  "dependencies": [
+    {
+      "name": "MaaAgentBinary",
+      "version": "1.0.1",
+      "requires_python": null,
+      "license_expression": null,
+      "requires_dist": [],
+      "metadata_sha256": "6830c0e95ca6e8e218128d5631258076f947f7528ff2780cb0e1c08a9f4449a8",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "license_files": [
+        {
+          "path": "py_libs/MaaAgentBinary-1.0.1.dist-info/LICENSE",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+        }
+      ]
+    },
+    {
+      "name": "MaaFw",
+      "version": "v5.14.3",
+      "requires_python": ">=3.9",
+      "license_expression": null,
+      "requires_dist": [
+        "maaagentbinary",
+        "numpy",
+        "strenum"
+      ],
+      "metadata_sha256": "68327b3da9a37d989db37725607a741b92ac27fe5af718ba1fc07320530160d8",
+      "wheel_tags": [
+        "py3-none-win_amd64"
+      ],
+      "license_files": [
+        {
+          "path": "py_libs/maafw-5.14.3.dist-info/licenses/LICENSE.md",
+          "sha256": "446e755fae55ff034bbb21be44670b5f116c2b2667947e7036f2bfe6632539a8"
+        }
+      ]
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.4",
+      "requires_python": ">=3.12",
+      "license_expression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "requires_dist": [],
+      "metadata_sha256": "e2b909d6a37d76c2bc130f528d7fed0c517322bce16dc7846b6a6df30e200403",
+      "wheel_tags": [
+        "cp315-cp315-win_amd64"
+      ],
+      "license_files": [
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/LICENSE.txt",
+          "sha256": "a804dff0ead9fadc5293456410bcbfc32bf024be9c4513459663fb7b442d2341"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/ma/LICENSE",
+          "sha256": "d78dbb208b80d92b4d333e41a4baae50d12444f46e53199fa7726a91de6e2da7"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/random/LICENSE.md",
+          "sha256": "b4bc2f4fa1c95778f1ed3dd8f14706bece399475b978f9f34b5d3cd72521b48a"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+          "sha256": "d208152e2777ffd0126eacc1bd21c0320d69e4e6b622d21a2a12a47e8ef73763"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+          "sha256": "b0fd592d4ead563148e3977e7b589169d46a5ef2ff133c755a81af880a3fc919"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+          "sha256": "585483905b13d4b42f800c55ba99e89d6e2e33ccd5f503e201c07531d148ff41"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+          "sha256": "a732977853530066790c42817087f4829b518dd98d340c916acbfd227e39d3cb"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+          "sha256": "aea41976c720f91bd19725c16916a1ace40eb1ea42620d340e587a5de4bbcea0"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+          "sha256": "d544761558b510866c21f7e8a2d5716fca76e0b98117e3b6b86314db7244d150"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+          "sha256": "cf5619f25b112d5ce7c896efffc8e610bcb345dfadcc19f2c1460aa48fff2c9e"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+          "sha256": "92c10699884321f1c2947fe2a70ab23b0fbf1507f756d89dd08f38c61fc3d4fa"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+          "sha256": "41190663b77bee5302386495a07b7eabfbfa571aa0ae2f11da6764162062fc4f"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+          "sha256": "322ac46d870c8aeead6c53adcccc839296fb3c8e456eae155081297daf7f8013"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+          "sha256": "28cad82ce1379dc529df30da78ec012d7d0d1d576b03ddcb93388aee53659f59"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+          "sha256": "454ec7350e478e037061850b67395753b425b1cb0a34bbc26290b020bf89d763"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+          "sha256": "19060ef465e1797d682ee0fc3081bd25ab1395e995e43d25c9d13c95d9a3cd6b"
+        },
+        {
+          "path": "py_libs/numpy-2.5.4.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+          "sha256": "8db000e158c162e7249787852d8c69764706502ccee725c06641b31c1e95c8af"
+        }
+      ]
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "requires_python": ">=3.11",
+      "license_expression": "MIT-CMU",
+      "requires_dist": [
+        "furo; extra == \"docs\"",
+        "olefile; extra == \"docs\"",
+        "sphinx>=8.2; extra == \"docs\"",
+        "sphinx-autobuild; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "sphinx-inline-tabs; extra == \"docs\"",
+        "sphinxext-opengraph; extra == \"docs\"",
+        "olefile; extra == \"fpx\"",
+        "olefile; extra == \"mic\"",
+        "arro3-compute; extra == \"test-arrow\"",
+        "arro3-core; extra == \"test-arrow\"",
+        "nanoarrow; extra == \"test-arrow\"",
+        "pyarrow; extra == \"test-arrow\"",
+        "coverage>=7.4.2; extra == \"tests\"",
+        "defusedxml; extra == \"tests\"",
+        "markdown2; extra == \"tests\"",
+        "olefile; extra == \"tests\"",
+        "packaging; extra == \"tests\"",
+        "psutil; (sys_platform == \"linux\" or sys_platform == \"darwin\") and extra == \"tests\"",
+        "pytest; extra == \"tests\"",
+        "pytest-cov; extra == \"tests\"",
+        "pytest-timeout; extra == \"tests\"",
+        "pytest-xdist; extra == \"tests\"",
+        "setuptools; extra == \"tests\"",
+        "trove-classifiers>=2024.10.12; extra == \"tests\"",
+        "defusedxml; extra == \"xmp\""
+      ],
+      "metadata_sha256": "140f39cb31ec9b46109828a6286f034a4848621263d6aab38d2f142083dd06c5",
+      "wheel_tags": [
+        "cp315-cp315-win_amd64"
+      ],
+      "license_files": [
+        {
+          "path": "py_libs/pillow-13.0.0.dist-info/licenses/LICENSE",
+          "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236"
+        }
+      ]
+    },
+    {
+      "name": "StrEnum",
+      "version": "0.4.15",
+      "requires_python": null,
+      "license_expression": null,
+      "requires_dist": [
+        "sphinx ; extra == 'docs'",
+        "sphinx-rtd-theme ; extra == 'docs'",
+        "myst-parser[linkify] ; extra == 'docs'",
+        "twine ; extra == 'release'",
+        "pytest ; extra == 'test'",
+        "pytest-black ; extra == 'test'",
+        "pytest-cov ; extra == 'test'",
+        "pytest-pylint ; extra == 'test'",
+        "pylint ; extra == 'test'"
+      ],
+      "metadata_sha256": "c4b84f36c9f689e57d051f0bf85bc54cc3211bac7df518f9dfa3ccda17f52882",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "license_files": [
+        {
+          "path": "py_libs/StrEnum-0.4.15.dist-info/LICENSE",
+          "sha256": "bcd733d0a46522162b95dbab61f7cdc1c3e36861dfa127d68a4435240d36ad36"
+        }
+      ]
+    }
+  ],
+  "external_imports": {
+    "maa": [
+      {
+        "path": "MaaUma/assets/agent/main.py",
+        "line": 34
+      },
+      {
+        "path": "MaaUma/assets/agent/main.py",
+        "line": 35
+      },
+      {
+        "path": "MaaUma/assets/agent/main.py",
+        "line": 36
+      },
+      {
+        "path": "MaaUma/assets/agent/main.py",
+        "line": 37
+      },
+      {
+        "path": "tools/check_readonly_native.py",
+        "line": 27
+      },
+      {
+        "path": "tools/device.py",
+        "line": 109
+      },
+      {
+        "path": "tools/device.py",
+        "line": 120
+      },
+      {
+        "path": "tools/device.py",
+        "line": 121
+      },
+      {
+        "path": "tools/gui.py",
+        "line": 34
+      },
+      {
+        "path": "tools/gui.py",
+        "line": 35
+      },
+      {
+        "path": "tools/gui.py",
+        "line": 93
+      },
+      {
+        "path": "tools/gui.py",
+        "line": 94
+      },
+      {
+        "path": "tools/legend_saved_ocr.py",
+        "line": 9
+      },
+      {
+        "path": "tools/legend_saved_ocr.py",
+        "line": 10
+      },
+      {
+        "path": "tools/legend_saved_ocr.py",
+        "line": 11
+      },
+      {
+        "path": "tools/legend_saved_ocr.py",
+        "line": 12
+      },
+      {
+        "path": "tools/loading_controller.py",
+        "line": 7
+      },
+      {
+        "path": "tools/loading_controller.py",
+        "line": 8
+      },
+      {
+        "path": "tools/ocr_dump.py",
+        "line": 29
+      },
+      {
+        "path": "tools/ocr_dump.py",
+        "line": 30
+      },
+      {
+        "path": "tools/ocr_dump.py",
+        "line": 31
+      },
+      {
+        "path": "tools/ocr_dump.py",
+        "line": 32
+      },
+      {
+        "path": "tools/ocr_dump.py",
+        "line": 33
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 33
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 34
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 35
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 36
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 37
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 104
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 105
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 106
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 107
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 108
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 155
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 156
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 157
+      },
+      {
+        "path": "tools/research_offline_nav_ocr.py",
+        "line": 6
+      },
+      {
+        "path": "tools/research_offline_nav_ocr.py",
+        "line": 7
+      },
+      {
+        "path": "tools/research_offline_nav_ocr.py",
+        "line": 8
+      },
+      {
+        "path": "tools/research_offline_nav_ocr.py",
+        "line": 9
+      },
+      {
+        "path": "tools/research_offline_nav_ocr.py",
+        "line": 10
+      },
+      {
+        "path": "tools/run_task.py",
+        "line": 22
+      },
+      {
+        "path": "tools/run_task.py",
+        "line": 23
+      },
+      {
+        "path": "tools/run_task.py",
+        "line": 24
+      },
+      {
+        "path": "tools/run_task.py",
+        "line": 25
+      },
+      {
+        "path": "tools/run_task.py",
+        "line": 53
+      },
+      {
+        "path": "tools/team_race.py",
+        "line": 45
+      },
+      {
+        "path": "tools/team_race.py",
+        "line": 46
+      },
+      {
+        "path": "tools/team_race.py",
+        "line": 47
+      },
+      {
+        "path": "tools/team_race.py",
+        "line": 48
+      },
+      {
+        "path": "tools/team_race.py",
+        "line": 49
+      },
+      {
+        "path": "tools/uma.py",
+        "line": 39
+      },
+      {
+        "path": "tools/uma.py",
+        "line": 40
+      },
+      {
+        "path": "tools/uma.py",
+        "line": 41
+      },
+      {
+        "path": "tools/uma.py",
+        "line": 42
+      },
+      {
+        "path": "tools/uma.py",
+        "line": 43
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 220
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 221
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 222
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 223
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 259
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 350
+      }
+    ],
+    "PIL": [
+      {
+        "path": "tools/crop.py",
+        "line": 11
+      },
+      {
+        "path": "tools/daily_home_identity.py",
+        "line": 4
+      },
+      {
+        "path": "tools/daily_race_vision.py",
+        "line": 19
+      },
+      {
+        "path": "tools/game_loading.py",
+        "line": 53
+      },
+      {
+        "path": "tools/grid.py",
+        "line": 9
+      },
+      {
+        "path": "tools/gui.py",
+        "line": 50
+      },
+      {
+        "path": "tools/legend_catalog_bottom.py",
+        "line": 3
+      },
+      {
+        "path": "tools/legend_catalog_bounds.py",
+        "line": 4
+      },
+      {
+        "path": "tools/legend_catalog_layout.py",
+        "line": 2
+      },
+      {
+        "path": "tools/legend_catalog_marker.py",
+        "line": 3
+      },
+      {
+        "path": "tools/legend_catalog_name.py",
+        "line": 3
+      },
+      {
+        "path": "tools/legend_catalog_overlap.py",
+        "line": 3
+      },
+      {
+        "path": "tools/legend_detail_ocr.py",
+        "line": 2
+      },
+      {
+        "path": "tools/legend_race_chain.py",
+        "line": 12
+      },
+      {
+        "path": "tools/legend_race_ocr.py",
+        "line": 66
+      },
+      {
+        "path": "tools/legend_saved_ocr.py",
+        "line": 8
+      },
+      {
+        "path": "tools/monthly_shop_capture.py",
+        "line": 62
+      },
+      {
+        "path": "tools/nav/build_templates.py",
+        "line": 111
+      },
+      {
+        "path": "tools/nav/identify.py",
+        "line": 43
+      },
+      {
+        "path": "tools/nav/identify.py",
+        "line": 53
+      },
+      {
+        "path": "tools/nav/identify.py",
+        "line": 119
+      },
+      {
+        "path": "tools/nav/selfcheck.py",
+        "line": 43
+      },
+      {
+        "path": "tools/nav/selfcheck.py",
+        "line": 50
+      },
+      {
+        "path": "tools/nav_lib.py",
+        "line": 511
+      },
+      {
+        "path": "tools/ocr_dump.py",
+        "line": 49
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 67
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 117
+      },
+      {
+        "path": "tools/race_character_filter.py",
+        "line": 8
+      },
+      {
+        "path": "tools/race_character_navigate.py",
+        "line": 7
+      },
+      {
+        "path": "tools/readonly_device.py",
+        "line": 145
+      },
+      {
+        "path": "tools/research_arena_nav_corpus.py",
+        "line": 4
+      },
+      {
+        "path": "tools/research_offline_nav_ocr.py",
+        "line": 5
+      },
+      {
+        "path": "tools/run_task.py",
+        "line": 149
+      },
+      {
+        "path": "tools/shop_clover_receipt.py",
+        "line": 6
+      },
+      {
+        "path": "tools/shop_locked_coverage.py",
+        "line": 5
+      },
+      {
+        "path": "tools/shop_product_selection.py",
+        "line": 6
+      },
+      {
+        "path": "tools/skill_buy.py",
+        "line": 30
+      },
+      {
+        "path": "tools/skill_probe.py",
+        "line": 24
+      },
+      {
+        "path": "tools/story_character_cards.py",
+        "line": 3
+      },
+      {
+        "path": "tools/story_character_discovery.py",
+        "line": 5
+      },
+      {
+        "path": "tools/story_character_entry.py",
+        "line": 6
+      },
+      {
+        "path": "tools/story_character_navigate.py",
+        "line": 6
+      },
+      {
+        "path": "tools/story_character_rows.py",
+        "line": 6
+      },
+      {
+        "path": "tools/story_character_screen.py",
+        "line": 2
+      },
+      {
+        "path": "tools/story_character_start.py",
+        "line": 32
+      },
+      {
+        "path": "tools/story_character_status.py",
+        "line": 9
+      },
+      {
+        "path": "tools/story_dialogs.py",
+        "line": 7
+      },
+      {
+        "path": "tools/story_main_discovery.py",
+        "line": 4
+      },
+      {
+        "path": "tools/task_loading_monitor.py",
+        "line": 5
+      },
+      {
+        "path": "tools/test_arena_nav_template_research.py",
+        "line": 5
+      },
+      {
+        "path": "tools/test_daily_d6_selection_boundary.py",
+        "line": 11
+      },
+      {
+        "path": "tools/test_daily_home_identity.py",
+        "line": 8
+      },
+      {
+        "path": "tools/test_evo_radios.py",
+        "line": 16
+      },
+      {
+        "path": "tools/test_legend_catalog_marker.py",
+        "line": 9
+      },
+      {
+        "path": "tools/test_login_reward_overlay.py",
+        "line": 8
+      },
+      {
+        "path": "tools/test_race_character_filter.py",
+        "line": 15
+      },
+      {
+        "path": "tools/test_race_character_filter.py",
+        "line": 142
+      },
+      {
+        "path": "tools/test_race_filter_checkbox.py",
+        "line": 8
+      },
+      {
+        "path": "tools/test_state_screen_cache.py",
+        "line": 12
+      },
+      {
+        "path": "tools/tour_character_detail.py",
+        "line": 6
+      },
+      {
+        "path": "tools/tour_character_ocr.py",
+        "line": 10
+      },
+      {
+        "path": "tools/tour_daily_login_control.py",
+        "line": 5
+      },
+      {
+        "path": "tools/tour_due_controls.py",
+        "line": 6
+      },
+      {
+        "path": "tools/tour_position_selection.py",
+        "line": 1
+      },
+      {
+        "path": "tools/tour_verified_source.py",
+        "line": 7
+      },
+      {
+        "path": "tools/train_settle.py",
+        "line": 37
+      },
+      {
+        "path": "tools/uma.py",
+        "line": 126
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 1483
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 317
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 360
+      }
+    ],
+    "numpy": [
+      {
+        "path": "tools/daily_final_confirmation.py",
+        "line": 4
+      },
+      {
+        "path": "tools/daily_home_identity.py",
+        "line": 3
+      },
+      {
+        "path": "tools/daily_race_vision.py",
+        "line": 18
+      },
+      {
+        "path": "tools/device.py",
+        "line": 88
+      },
+      {
+        "path": "tools/gui.py",
+        "line": 17
+      },
+      {
+        "path": "tools/legend_catalog_layout.py",
+        "line": 1
+      },
+      {
+        "path": "tools/legend_catalog_marker.py",
+        "line": 2
+      },
+      {
+        "path": "tools/legend_catalog_overlap.py",
+        "line": 2
+      },
+      {
+        "path": "tools/legend_race_chain.py",
+        "line": 11
+      },
+      {
+        "path": "tools/legend_saved_ocr.py",
+        "line": 7
+      },
+      {
+        "path": "tools/loading_controller.py",
+        "line": 6
+      },
+      {
+        "path": "tools/nav/identify.py",
+        "line": 27
+      },
+      {
+        "path": "tools/nav/imgmatch.py",
+        "line": 34
+      },
+      {
+        "path": "tools/nav/selfcheck.py",
+        "line": 44
+      },
+      {
+        "path": "tools/nav/selfcheck.py",
+        "line": 51
+      },
+      {
+        "path": "tools/nav_lib.py",
+        "line": 510
+      },
+      {
+        "path": "tools/ocr_dump.py",
+        "line": 12
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 68
+      },
+      {
+        "path": "tools/ocr_server.py",
+        "line": 118
+      },
+      {
+        "path": "tools/race_character_filter.py",
+        "line": 7
+      },
+      {
+        "path": "tools/research_arena_nav_corpus.py",
+        "line": 3
+      },
+      {
+        "path": "tools/research_offline_nav_ocr.py",
+        "line": 4
+      },
+      {
+        "path": "tools/shop_locked_coverage.py",
+        "line": 4
+      },
+      {
+        "path": "tools/skill_buy.py",
+        "line": 31
+      },
+      {
+        "path": "tools/skill_probe.py",
+        "line": 23
+      },
+      {
+        "path": "tools/story_dialogs.py",
+        "line": 6
+      },
+      {
+        "path": "tools/test_arena_nav_template_research.py",
+        "line": 6
+      },
+      {
+        "path": "tools/test_daily_final_confirmation.py",
+        "line": 6
+      },
+      {
+        "path": "tools/test_daily_home_identity.py",
+        "line": 7
+      },
+      {
+        "path": "tools/test_daily_race_vision.py",
+        "line": 10
+      },
+      {
+        "path": "tools/test_evo_radios.py",
+        "line": 15
+      },
+      {
+        "path": "tools/test_legend_catalog_marker.py",
+        "line": 8
+      },
+      {
+        "path": "tools/test_race_character_filter.py",
+        "line": 14
+      },
+      {
+        "path": "tools/test_race_filter_checkbox.py",
+        "line": 7
+      },
+      {
+        "path": "tools/test_skill_buy_loop.py",
+        "line": 18
+      },
+      {
+        "path": "tools/test_state_screen_cache.py",
+        "line": 11
+      },
+      {
+        "path": "tools/test_story_dialogs.py",
+        "line": 3
+      },
+      {
+        "path": "tools/tour_daily_login_control.py",
+        "line": 4
+      },
+      {
+        "path": "tools/tour_due_controls.py",
+        "line": 5
+      },
+      {
+        "path": "tools/train_settle.py",
+        "line": 36
+      },
+      {
+        "path": "tools/webui/server.py",
+        "line": 359
+      }
+    ]
+  },
+  "history_review": "unverified: Git absent from PATH and four common Windows installation entries; no .git visible at workspace or MaaUma root",
+  "source_baseline": {
+    "MaaUma/assets/agent/main.py": "2460c26834d5c437ba5e48fe2734e9ab189a4379d5248b142677700802a45afc",
+    "tools/arena.py": "8abd922b21d57cd08aeb3f8615dd928643ea980478ec17c4441459023f708177",
+    "tools/check_pipeline.py": "9f6e4b0a4dfd4e20c13797404abc59f918ea33e29578992ebcd93d34f926b84a",
+    "tools/check_readonly_native.py": "c9542e46862746ac48d19584baee023a4b8986a29fb81a5cf0e7b946a0ef115b",
+    "tools/crop.py": "5eeec0ee8885ea36b7167034561f9bce265db1ce103e26b3344cd0cb6a31d3f2",
+    "tools/daily.py": "ccae0e6b7172f59c489256c625730a3c5deb49a1dc350977da63314b40032153",
+    "tools/daily_batch_driver.py": "538632489fc398e543efa2177a424d993c4702ba0e7646330fb99557800f02d9",
+    "tools/daily_batch_plan.py": "b0347a3f0c4a787d6098018fbeabd2199a804bfb3cace9578c7a7caa022589bc",
+    "tools/daily_batch_reconcile.py": "954a92454efc65f6f0f79b3b8dbf50ab8473f92b5948afacbffa92d931c5ded4",
+    "tools/daily_batch_submit.py": "188dba59487e9f5d8cd21012902258c0ea5bab4cb00df78160e76b6d11dcfe32",
+    "tools/daily_date_notice.py": "b5927e3f4f4ea6193980f9af1e5fc795e88ce026d276fb3b16cc2fc10cd2235f",
+    "tools/daily_device_source.py": "f6967f81455f7286b4f98fbd7d6761e8af7ddb6ce0037360f4db50fb9ef1b359",
+    "tools/daily_difficulty_catalog.py": "8268426bae709be03922b6ba8412ad7d33bfb16b6dbc54415ca76f7e806ee289",
+    "tools/daily_execution_test_fixtures.py": "c6d68f41500c0891ce40b32b6f26fbdadb6f314897315b5c41843fa2a7aec454",
+    "tools/daily_filter_acceptance.py": "c38c59af6ce829a9e2510d25069d1cf56a4ae9461ef7784f91f3ef478fa3a958",
+    "tools/daily_filter_correction.py": "1861ebdc12bbb5a9420fefcac69dcecdf4e36da3068b70bb5a10ab2cb278fff5",
+    "tools/daily_final_confirmation.py": "8131b014d709363ddc4afa8c29452148bbe825d481ff1086ce36deb597da5089",
+    "tools/daily_home_identity.py": "fa7aecefbe59cfb44bc9a5f5082ec0b9f25c8c9b760c70b9a50a91a8c6981e83",
+    "tools/daily_home_start.py": "50ec19162e90b1fa0528f3bcbd1e50bff57529e2e42631a6cb67f24e4c1fd564",
+    "tools/daily_login_reward.py": "b388a6c3470ac0b0b105cd90b15c2f6c5b71ff808ca555861ae2f861da3b1ea6",
+    "tools/daily_race_content.py": "0874f53336782925302c3e5e107a6c6c926814874516beeffbee2cce6a1e9e93",
+    "tools/daily_race_control_ocr.py": "2c760f77fde99e6c0780b970bd7959a86bd9b73410cc6686e69b4e8cae740b61",
+    "tools/daily_race_entry_ocr.py": "157b5a1c776cabd4e68818593b5cef3271e7379ee78701450f66def4b4efcaa1",
+    "tools/daily_race_navigate.py": "51e184d611e61c38876e4b2fd6fa2e62ac36ea3872dddbb0a2c69b7c538f4169",
+    "tools/daily_race_plan.py": "21a45024fc1426069dc8aae84bd055b5b39a74ca36dddf696aa926fb64e290bc",
+    "tools/daily_race_probe.py": "04eaed7d45baac71d404da455bca78e0adcb9c15f49731230796da04330d9a0f",
+    "tools/daily_race_run.py": "482b1d7137b55a7d046cf6426403b001412a258ac52052d1564656704c7e7829",
+    "tools/daily_race_settings.py": "7d5425521af8693a8298d360dcaee7358f5e8c82c2f9906236796b92c5cd43d2",
+    "tools/daily_race_settle.py": "00e8217b024bd8e487f3b0c87a86c422586c96e22d59135385a329721946c47f",
+    "tools/daily_race_vision.py": "90b1bcf8c99f11be59ee7173c9a663b880da50723f373a4fe389cefc1be88506",
+    "tools/daily_selection_handoff.py": "6858ff0a300f765cbaf42613d6ea180ab7aa33a9e53935fc7c47b1a98b048e29",
+    "tools/daily_selection_research.py": "9a86298f1a9856f55b09b083ce2c5cacc5e3295c632e9ef4b6d6362588c9ed01",
+    "tools/device.py": "73dfde7cb4842ce0948cfb8c5d7f35b05e5f4fa17862d0126150c7f261a19f33",
+    "tools/device_lease.py": "b190e5dcef587e228e9eaa41c37176d738d430b2428db36b447a9895bc0b4799",
+    "tools/feature_runtime.py": "2306d9c84221506d61da28617aa99f4fda3d1ef2119d8a1c4f0a90bac9f2298c",
+    "tools/feature_state.py": "2404ce0870794d26aeb546fc8a9fcd5a2bff9211f776d0288eda58accaf05793",
+    "tools/fetch_wheel.py": "1be7502abe682bbba758446386b64a767bedfb38860e5ee8bdb32521d0cb1976",
+    "tools/game_loading.py": "5065e43344738759255dc84d592833d54aaa225138e2abc9d617e79136d9d7e7",
+    "tools/game_maintenance.py": "79694f3df8d9c2fc2d41bb5353d6ea57c6b52a3751aefff666ea5912d101af80",
+    "tools/grid.py": "5845088b5e9398d9a4d8ba861757111cb03d131674c9281f38d49bacc3d285aa",
+    "tools/gui.py": "38845c127a6eeb31795fceec92c56968ee24a4fe4c3ca72828c96d47b23abca6",
+    "tools/legend_catalog_bottom.py": "185b470c214c034217a3c9d3f8460fab5ab80d639165a6acd7f571fb4e833149",
+    "tools/legend_catalog_bounds.py": "f3974f01753e96f88897468717c0cfe8f98c964ec6a349ee69c565c025caaa80",
+    "tools/legend_catalog_capture.py": "62d8bf1b6b5a6c316417d8480586da68a75e32f44b67cdf3d295fb769b8e34d0",
+    "tools/legend_catalog_handoff.py": "9d4e4c7d0e0431fb07509098065aff7fe9964c3f692e125e9e636ac3b59bf2ee",
+    "tools/legend_catalog_layout.py": "90264ebd9c04280f836e10e345c60998b7100c3737174d6aee7b10a24283cb5c",
+    "tools/legend_catalog_marker.py": "2cba323f152e74b179ae12762c2e4d2b05def6faf38e220a6f99b101c9d2b90d",
+    "tools/legend_catalog_name.py": "47a5817a76cbc29225082efe2993c6d6b46faf70abef7f52b11cefb90d56a5a3",
+    "tools/legend_catalog_navigate.py": "1b8d7c2a0bafa2d4baf85c2df31a1ebcc9124ca124df9940bcc17ba159624311",
+    "tools/legend_catalog_no_new.py": "59bc4d9261970472e9dee300c1b2bb6eb5547c02a1be7209b21b1e80ae700136",
+    "tools/legend_catalog_ocr.py": "61a7b9d46293abc81cecf25a733c3b43aa7c246a9d2de845a429534e2586dd3b",
+    "tools/legend_catalog_overlap.py": "0ed64f6e8e0f2058c22d734930d27ee071038627c350d41d509fb05e8a32c7a4",
+    "tools/legend_catalog_research.py": "02463218767d8eec3eb7f3cd910f2d22a082cff29e8ad6429ad93a8071c17e32",
+    "tools/legend_catalog_return.py": "2de65a81fa693cf6f2e1d323368219ae07da5fbb103cd6fbfa37c02bfbfe49f2",
+    "tools/legend_catalog_scan.py": "606b2883636a30b487c0ca9f1deb9c5ac6efcf110ea5cbdcf7c569ff48e07997",
+    "tools/legend_catalog_scroll.py": "e9df1da8a6ab7a1d017c18dfff0eebff1a1ac07dc8cd8590b552a6c861d41b76",
+    "tools/legend_catalog_sequence.py": "8650fe28bc3fc150d7d945f04b09b03b259fdc2ecb3b35cd3feec7698c6b80ea",
+    "tools/legend_catalog_target.py": "3246469e5e6218ce032b714e7f884f1f5474a386dd688b8049576760ea0f8140",
+    "tools/legend_catalog_target_name.py": "4755173bbc8aaac1937633f3dbe816c4235e444f583a8700314bf3d3fc871a3d",
+    "tools/legend_detail_ocr.py": "7d1205c68ac5b53463d1e5db944d933a239a90a0387f553a9448538a186bdeda",
+    "tools/legend_driver.py": "cfd7a02c2715071ed59cc23703af5981fb0dd0b7c435a23994204560464d3819",
+    "tools/legend_live_adapters.py": "5309d37f6495432a589b16711f24441ad1b20ec6f455a233bd558776374a0fc7",
+    "tools/legend_named_catalog.py": "916f5ac76d3ce234f4804cb4f3ca830a88f92da54892f796657a00a1b001004e",
+    "tools/legend_new_run.py": "552301472ed4eaf6a6390975d5082338dc072e68090d9487f3031d4de77b3a5a",
+    "tools/legend_new_select.py": "ecd4a7ca6979f646a11528d27ca4619dd3ce0c88a628efb419c32006dd46f3ec",
+    "tools/legend_outcome.py": "9d90bb29028fa530fe29f77d3c0a01c2a7eb717dab589f087b63219f7b2e81e0",
+    "tools/legend_plan.py": "ed010602efaf733c4563b8e74bca5b19d79990e4a53bc59d1cee3e5a1e246c16",
+    "tools/legend_race_chain.py": "27ceee7da138221dec77e6a26f18c19605baa52763ef853abe4e3a8f37c8508b",
+    "tools/legend_race_ocr.py": "4f33a637a2a2762d651206610b79219584f9cf75cb59f78841960daf23bfb463",
+    "tools/legend_race_research.py": "73427141445ebe82b473f738577a3b1de6d581efcd17b866ebae1cc0d72f2d19",
+    "tools/legend_relocation_research.py": "5026a05d41c9382d8f0b86899c19b27980eaacc270501ad4e3b9c33d44644a3a",
+    "tools/legend_return_research.py": "55f95ca3ed20d7d9c731b49653a8db1aa6bc8fc65facdc2f944e1c3b5870739b",
+    "tools/legend_return_select.py": "0d10653938853c5b4bb40b4aef7d824942171a04700d203ec0f301bde62b3d7f",
+    "tools/legend_return_sequence.py": "c892728b09738c3891bac824f15ea06ae8242efd1f4bd2ff715e4721707a1d8e",
+    "tools/legend_run.py": "82179887a1428224837857975d5cd23f43f557e67d2d6aa3667bf814e7ce561a",
+    "tools/legend_saved_ocr.py": "a3963b806cca808f2f389cff79afe3a4cceb6b3208e3ee8140d0a9c59aee49f2",
+    "tools/legend_selected_handoff.py": "5bd35b6a83e845610c660ed44b5797ef5c1dcb5177769cac19596f6bc56d9dce",
+    "tools/legend_selected_run.py": "7431b275f65f326eee502731708fb8dde86cf7a9daae40b28ab3f9a87f37e11e",
+    "tools/legend_selection_research.py": "28ca3b0aa18757e6b10f0f7f86f807818fcc14170194ffc7d631ef4830bb4a56",
+    "tools/legend_store.py": "8e0128199616cb1994686ff093e9a024fa2d7accd387f5e4554e3ce1e5653725",
+    "tools/legend_submit.py": "d1dd23f427d46ab04ca6e6f650c8bac6295d40c69e259ef97cdbd7ee27155e51",
+    "tools/legend_target_relocation.py": "156a27f1399baeab21f7e2a0f9e76a377160cd4e431d863f42cf1d3825e77010",
+    "tools/loading_controller.py": "ba439f89e8a7d93e0984bdbdaa87272a60ed2e8c6bff5b3a79fed1b13de77e8e",
+    "tools/monthly_shop.py": "8c8831754420db3f483902982c669b35c8023a9e06efeaaf69ef6f2253d2e8b6",
+    "tools/monthly_shop_capture.py": "cd46fd2253ccefe967fef57326d6aff91ab04a16d1747aa4ec5b278c8d16816d",
+    "tools/monthly_shop_navigate.py": "8e06c066dadaad19aadb77b25dea00d47541e18828dd1e86e6fbdb6b1328e73b",
+    "tools/monthly_shop_ocr.py": "17859d0190184147bfc7af67a2c4b5b128109e02498320d8d269c716b1713f4d",
+    "tools/nationwide_tour.py": "e51e9ad780ef7775384e59b2a215b98077da2f4e897f3a302fb54418cf2c3d11",
+    "tools/nav/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/nav/build_templates.py": "7a8e192d9b47e495c56c91538673dc40147b2e75e8a3c16c2ca2f07c89500c4e",
+    "tools/nav/capture.py": "b575f8d3ba4d0987fad655ed7f2c694ab53e1fd45d1284973811a5a0868ee3bf",
+    "tools/nav/identify.py": "2277bedde20425f859b62bdf673b00cd03bb0290a9762458f507f15c7f1c7e06",
+    "tools/nav/imgmatch.py": "bc35f6b23a1b7342243d5983949bfbf1429f3a031c384941d21d3ace27cf28e4",
+    "tools/nav/screens.py": "9380879aab418b42db9540f1adb66e4ce5fc8f8089ce5491ba01f4c75cc96616",
+    "tools/nav/selfcheck.py": "aaa48ab88da60ab7eb44cedefeb53969f69435d102d701520a528d91b7300ef6",
+    "tools/nav_lib.py": "6a63da5d4e8726b99acb010a878cc15af2a9ac8ddadfb9bd6102d11ca63057fa",
+    "tools/navtrace.py": "b178972665efd99b742f53a0b554b2bea212a7303b825e812eb7a0b08e1e6f97",
+    "tools/ocr_dump.py": "43e8fab5943c890a4a92b7ff2283ef569e049343bf0da9b4eea3ab636b56df1d",
+    "tools/ocr_server.py": "e6c256752274f95a64321818cae3c0d1a130bbc311fb06474337e488d5bc41c4",
+    "tools/power.py": "673deb37bb4f74532f822336d083749ed69442f57b3fd83067fbdb7fa7d90b74",
+    "tools/race_character_filter.py": "aeaff08f907da52bf5c58ec0534ac92fd2abe3be222d3e96de732ea9ccbfc575",
+    "tools/race_character_navigate.py": "d1dc30b0a130ba3c6e2b1ece37b604f6645adf8a3b5c9831e9b6d85c3b11d4d9",
+    "tools/readonly_device.py": "fa377d2a5cf6a044c9dc1829bd15c21c5e553df94938b82806486c465ca55c92",
+    "tools/refill.py": "d37a5e576cd813564d0a5b99552a2c8b7208f8a821ccf9b29c7c4c37c793317b",
+    "tools/release/check.py": "b8ea1e8a20d88b4d2c41fce0cc936c4fefa176dbc1bea5647f9180f3e1d31114",
+    "tools/release/test_check.py": "66ec8e2ac72c339465a31a061ad934520ab5c7485ac49cdd8f50f29369170fce",
+    "tools/replay.py": "37883765dfe273b598695c1c9b4b7f105d2bd1d23473b8e07ea068758cfad1de",
+    "tools/research_arena_nav_corpus.py": "06a64c75a6237f2ff2d1a9861f1949b9fc1c475d7e36d396b52dc1875cf48f8d",
+    "tools/research_arena_same_frame.py": "9a64dc32452e67c0c3b39651ab32b6b46bb4562fcc87389010bb133210ba582b",
+    "tools/research_offline_nav_ocr.py": "d3914c2895548f70295a601175c95346a9c7ecf129b7c16ade35d436b7797512",
+    "tools/restart_game.py": "fc1c67467ed31800b73fd0a60663d9372924000294a8c5d2222a2dda27932fc0",
+    "tools/run_task.py": "d0978f7831f11bef192fa04058ca4e1db7f60c0ab977032251081192b78b7c58",
+    "tools/runs.py": "98d66ee79907d14a43475fe734b5c2172158e5433faeac60ac0ed1aa85564930",
+    "tools/selfheal.py": "e72d8a98f6e4472a2f4e58fdaba963ddede276e1f60d15037d00aebcc526032c",
+    "tools/shop_catalog.py": "b5a9ccf122c6781d078038541c2b40674f99a9bd26c4ae3824fb05c2b19bd7db",
+    "tools/shop_catalog_integrity.py": "ecae45e0c3668fb1c825e75f27eaf276736fc40c2f14fbcd15616f4f6b0b5862",
+    "tools/shop_catalog_rows.py": "14aa6f5f6e629c71210339142f7d579a0a57ea36c99265069054f7389d3dd117",
+    "tools/shop_catalog_status.py": "30b4102f892378df43b40af847ea718367f08dc27ead5d49896b4eb2178de5ed",
+    "tools/shop_clover_modal.py": "3417f155f80ee00dbb9b8a07f3e592476ac6467a67da5a73d63686101f446c1c",
+    "tools/shop_clover_receipt.py": "09c0b3e982a80d6b9a40335860061c91edeb6c236ce5a4b786f28389e342463a",
+    "tools/shop_config_status.py": "b7cbc786518a01fe379b32d4b6e480ae14568cb3c2bca84d00df7256b80c0d4d",
+    "tools/shop_driver.py": "c52adfdefd253405e36466c48d2e1e78dc7ed124e0c1daa001b175b209444775",
+    "tools/shop_ledger.py": "dcdaac4dbf8fda0977e5d4084d545fa601e8c314044cf5bc0455b49844f81c7d",
+    "tools/shop_live_adapters.py": "be595e9fc306915b8e98037bd13c76736509fb18ce6ca8097d7ddb7c03109d2e",
+    "tools/shop_locked_coverage.py": "6adcf3ce97758e29551a153235126977780c0922460ff38e4a0ae1e75ddd55e5",
+    "tools/shop_prepare.py": "7d019355b937385c7a276eaec76bdc8c0b836267fc14a5df5045a40e4784810b",
+    "tools/shop_prepare_store.py": "be81370ce58c63729d8dd35bfa2e6d2b8e8269110d6c1aa41ece56a1033b67c6",
+    "tools/shop_preview_run.py": "595cd9b0980794e96497b93f618461dbe49eccaac6a703fd8053d07bd5635cac",
+    "tools/shop_product_selection.py": "075e43bd594a95de7fad3fa78c546f4ed22181ab7cfe6b18649c9c899e03e4b9",
+    "tools/shop_quantity_preview.py": "e95ae015764d4d479c061c8391bb6ddbbe6662b3da48dc2f266939f114ce4b03",
+    "tools/shop_quantity_selection.py": "6a9fa44f292a005c46f0ebe3b7c772a9fd171b00ebd3f648857bce2e4d93bec5",
+    "tools/shop_request_api.py": "cc1022bd482c8795c3d9aa2a083e85eb5963ad39f6d29d496396a69c153ed4bb",
+    "tools/shop_route.py": "c1081fa300dd3b1c01fbe4edc662264c31d028a4bdc978ac5ab0482e121c9f1e",
+    "tools/shop_run.py": "daf98841d6cc04325fbd3b814e1538e196e422a50878e42b2a8a2d0c34669641",
+    "tools/shop_submit.py": "e4b843a6770603e4b1d1bd1deb41afcfdc664a4ff1ed6b69fc141f4d3cbe0ffa",
+    "tools/skill_buy.py": "fb967d5f2d28993a059fe5d333fd9fdff1b1fb46c69d00d1a5fd74865dd7cf44",
+    "tools/skill_probe.py": "419e71625f1497523e8c784593e14409a3d982f6f58446bd74db3f8a691779f6",
+    "tools/story_action_submit.py": "57b43a0b9cb28cde372d1c38104aca4baea8796de580509fc3f394ea0da9612b",
+    "tools/story_catalog_content.py": "1c2f7354cf5c55f3b860bd2a4a578444ca549c9c37789c2a72524416440a2dce",
+    "tools/story_catalog_navigate.py": "3c48e70655d083ac4e3940181b042200a1548f4df55399b4d784f0e6ce863507",
+    "tools/story_catalog_ocr.py": "98c3c813bf72d0f7636e01255960740d025ec4e6e8aaac2753bebcfc1e57a77f",
+    "tools/story_catalog_ocr_navigate.py": "17636bd8fe583b345007dcb3e32091cfd4102cf28c7e4074797ebf72be112e58",
+    "tools/story_character_batch.py": "36da3872159c3ba9c80121a51dd986fb432abb59d3255411987c386c88d24808",
+    "tools/story_character_cards.py": "97319f37156127f7e71231a0aa9b3b29ea846feec366d468f8f362508bd373a1",
+    "tools/story_character_chain.py": "8e90be57ed7ee597ec5e0b67d04ec2171a1436a09f37c140591f145fbd6a720e",
+    "tools/story_character_discovery.py": "e3efe7f4635e3da321e86eefd5ed873e5caee6faf32faf54bc62660c963e03f2",
+    "tools/story_character_entry.py": "7ff3420dc72a0194148ae0644a752846a83b5bc65294a68e245d877102905e13",
+    "tools/story_character_live.py": "8b95db2065bb7472604b2af45371ea47811799d8ad1d74108f47a91099800036",
+    "tools/story_character_navigate.py": "46d2719d72ba4567d9e2afe4e9480d97d452e0d066eb3825d8db13d37e3ce263",
+    "tools/story_character_pages.py": "e35e2435c323129432976b150767feb6fb6f9db8a66b9f378086841e63737d68",
+    "tools/story_character_preview.py": "33f8f8fe222b25a5ae6c989f4f2fe57500418ff64c60be1a3ae83876c04001ff",
+    "tools/story_character_route.py": "8a8e5feb537477df096155fb4c27fec3edf8e84af859699230941e04f3528ee1",
+    "tools/story_character_rows.py": "631eb77ea56a3296f18583a9848ed7c5a7c6b535e72b53af0be769c07cc3b9e1",
+    "tools/story_character_screen.py": "05ad81dbb14d92a6a35c4aab917677a6a89c3bc024dde985729ee75bbf9acb32",
+    "tools/story_character_start.py": "e8532ece352682e938181cdad179132fa4938dd91656cae160ff7bde2ce15008",
+    "tools/story_character_status.py": "f49d9121cd1c6f81f3615154965d0334840a30555e394477f0ab3f89cff484e8",
+    "tools/story_character_traverse.py": "577f616088f52f506f36380cd9c800a4fb340d643cd49e1f1f93944a6aceefd4",
+    "tools/story_dialogs.py": "075140721188bbe53cd93aef9de9bf9715fedb7b20fd3f06a0ade1264fa7f0b1",
+    "tools/story_discovery.py": "8ebec702d2bde7584d20aa2f51f09d7581c712cc00baa819458c97c0f563424d",
+    "tools/story_discovery_binding.py": "2a693a70d8b0d95c905a845665b13944a105d151736fe8de00a0862f56892d74",
+    "tools/story_driver.py": "d52e812cc18f2467ebb84a8e2c92ad9bdaeda1be48854405631bffab0865bce8",
+    "tools/story_followup.py": "2b01011d411a37c1222f37826516cd5474524b055e8d3c9ef0aaa25e47d853b2",
+    "tools/story_live_adapters.py": "5e61631ed5f141d46318f390ae8ae9fe10a11d943ca432a0ee4f92accb3996c0",
+    "tools/story_live_binding.py": "6209f06a5ced0dfa7c3e819efb677be32c330aeedf2676bc97d1c7c908a45cf3",
+    "tools/story_main_discovery.py": "6669fd5d38302c6bc500df1d75bfada9c88fca1697a2f1281f8f7d0d38612ef1",
+    "tools/story_player_ocr.py": "4488f47796f5693520e33a1d6890f2cdbfeef776a7a0f8598401886f964af754",
+    "tools/story_probe_review.py": "9ea0aeac15a84ca50c357d3830301be7b2ac53687ba62be45f32155697a1e209",
+    "tools/story_queue.py": "7bb87c7f3172bb6624611163aeaa28b5400d6d22d0982d200b2acfeb8f97e129",
+    "tools/story_race_evidence.py": "2a7a1fa79be97d3f36ced09840b23c7d755147a7856b7f1966c5d0359435b33e",
+    "tools/story_race_request.py": "ec0f967501cf89286115a60fd0f5f952fba3f9203bddaa8317280f56ad42e59d",
+    "tools/story_race_selection.py": "61783337b3fb95c3ac07ecb6187cdebb4bc67616dc2f6f8ed4d5562ac8da8532",
+    "tools/story_race_status.py": "09bb8e49562765ec8b72e1513315400533087154af86636e6aa7b8078394f210",
+    "tools/story_route.py": "b3abba097d4becb166c2b00e2122de9ba33e706587488904c2cdd0628e5160fa",
+    "tools/story_run.py": "24236edcef9a9b828843285b9810c6bff868d84e66b129e7c2905412f9babe05",
+    "tools/story_settings.py": "36398151c697e8cabb4adf54dd7519cfc6f41f765f53220088ab1023c656b3bc",
+    "tools/story_submit.py": "0b296e21fca8a52094c17c7694a9b09d1481a4fd452c424e126eb752293ad301",
+    "tools/story_verified_store.py": "ed52e103dc19b5b3010fbe110d5c43b64f260f209592d734c03425649a67b4a2",
+    "tools/task_click_chain.py": "ae391c22502f05e8ad7fa08b39aa1e2250000d0eb813b0581ea78bfe8dbd45e0",
+    "tools/task_input_gate.py": "ba062d82fb509060c6f73171e8363a89075370c65033c01e226d57990afd8c7a",
+    "tools/task_loading_monitor.py": "597f06e939080fdde6b9016630303300cf18a1865d3a43ffccc260f27e7fea74",
+    "tools/team_race.py": "7621de4ca317581301284a7dc3577135af2a2781e79a741a29c63dabc21d3501",
+    "tools/test_arena_anchor.py": "338652c265866b95ae0db7e9c7cf62f278f6dfae268e4059212c6075fce40842",
+    "tools/test_arena_completion.py": "7806354a06fcd3d260eddff5690092c920ea915e1357e0a2087023bc5a3fd00e",
+    "tools/test_arena_date_change.py": "af2c18e08bf738eab4d1dab7fbfbd0130dedce63f83267cba47f27b13f016c87",
+    "tools/test_arena_direct_results.py": "8fa598269a95370df38cd884a4ed14595a139a1d35b418e5f7b33d350364e282",
+    "tools/test_arena_done_identify.py": "35c833ae7ac123aaaa002487bfc4f8b230ee23231dcfdf07e17ba8bf6c53e206",
+    "tools/test_arena_dry_run.py": "f33c3ae779865bff484583722efb22a3df23f6b9b20bba56d5c6e64ccd18e341",
+    "tools/test_arena_entry_guard.py": "f7cbd70660a735c50b7cf1ec8ff57d25d376ae3b88f2cbdc8cc08b884dc3f15f",
+    "tools/test_arena_high_score.py": "5dccf1178cacb13d9799392cad80125cadcc8abef79997b53d9717e2a4307499",
+    "tools/test_arena_nav_template_research.py": "62eb5d95f46acff8d9f987e79ba16a42215550768d2f514a2c2a3949f7972b50",
+    "tools/test_arena_no_action.py": "2415643becc70842373243df6be10b5ce09103a486075db67c3793ed2ce4d818",
+    "tools/test_arena_opponent_fallback.py": "1024c7183d72fa6c42c9093f3ba29e312d66cfd398786c4f6fbc841cab2aa168",
+    "tools/test_arena_post_race.py": "156009efb79e7620db72174eff94bdfff7d1c6172bad766b0200a73d344d5ca6",
+    "tools/test_arena_promotion.py": "37c2a7ef318187842a834bdad8ac5fed7c44ea5a1081de724d6525ebcb95c876",
+    "tools/test_arena_same_frame.py": "3c494de9e10eae8a237d33e103b11bd052f6500175a23c44516a084d4d9e58ef",
+    "tools/test_arena_saved_continue.py": "73f13bf064e38413efbb476f778bca0c480fe0b9f55aa0e912fa330d87986ab0",
+    "tools/test_arena_shop_guard.py": "457032d8b874d5c70ce8c0dceca1f8fa5ffb71b7198b652de9fb27d704597f6d",
+    "tools/test_arena_shop_logic.py": "385592f4f078b51400b7bd8b61f3a3e48a35eaeeb00c7de2ef58c6168a6135ce",
+    "tools/test_consume_failure.py": "311e2617e2edd08a2430b72369b5e9157bfb460997e48eb2716aff7dcf6ae11c",
+    "tools/test_crossday_restart.py": "6c9ce5cb546fdccb13e6f2bb4c16863e3834f77b7c8f6b60e67bc41be9339956",
+    "tools/test_daily_batch_driver.py": "f64647a61ef25e9bdff797fcc5b6a10af12964c8cb7fdf5dea852767e73a11d3",
+    "tools/test_daily_batch_identity.py": "6534c24f66deccd904058b290795b298aa51527dead4c27260e49eb9a3170126",
+    "tools/test_daily_batch_plan.py": "2246ec9fdaa1f4752e101a6b76a626069ebcedb643be1e563446bb4856decbc4",
+    "tools/test_daily_batch_reconcile.py": "0b68cfa8974418c4b82eb32217cec5c2ddfa2ab716dbb4c55c52e9013dc7cdc2",
+    "tools/test_daily_batch_submit.py": "2eeef069241cd1f2501692e8dbc18e9d39ce605392e79ba30c961a5122b5f939",
+    "tools/test_daily_batch_summary.py": "c63f40bade85fa8be9568ac2a015dddaa1b65d18955439184cd3dd1f0666d2a1",
+    "tools/test_daily_catalog_publication.py": "a62ba870b43f797086b50a3043037d88815e13e73018d8513ae36ee97c4e2fe7",
+    "tools/test_daily_d2_binding.py": "6d00218c1ddd37986d4e2520462f96757f1aac6d9ec09a404eea5be207fb212d",
+    "tools/test_daily_d2_ui.cjs": "0dc2575eb33feddbea7a5c1a7fee24bd4856293c777d9c36922f8ceec30217f8",
+    "tools/test_daily_d6_selection_boundary.py": "a2b0782f7b2dac37ca8f988a230d151a078c36263efa8d8675aaa209af9b001f",
+    "tools/test_daily_d7_settlement_resume.py": "e83d5461ef62442c1aff7c71dc709d8737c90797c439f492700caaa0001ca38c",
+    "tools/test_daily_date_notice.py": "4db78db8d9f235133b7718e56f6f906adf78a3084b936d069a3d90ab3b7fbfb4",
+    "tools/test_daily_device_source.py": "5d8cbb166ea7b19ad110c98ef81da1ca4855161b02c79fedf4684c37663bbe26",
+    "tools/test_daily_difficulty_catalog.py": "cf6de2b409f0151c0aa209bead1c4acc42e005d8543875650d7ccf53f6f7122a",
+    "tools/test_daily_difficulty_http.py": "d39d0331f1274437d26c6ec52b6ec367a5ef118f9e059bee9c699f93c64dad6b",
+    "tools/test_daily_feature_state.py": "69f947cb77ca9cb02e0d131daeeb6004b3113c60a98c4117ab7afb34b25b361d",
+    "tools/test_daily_feature_ui.cjs": "bdb74b2e981603d559126ef41447e50a2f46db7c29aba9f087e99f6b6a71a39c",
+    "tools/test_daily_filter_acceptance.py": "346bdec847e5abfc7087efe101cf369faede87483f2b78a624c03b0dbe1ff615",
+    "tools/test_daily_filter_correction.py": "8fded371bd9fb207fa259633c5bc25bc20a5cd50c9bdb14155138edd32389774",
+    "tools/test_daily_final_confirmation.py": "2133ba56ed49d5cd3499b4428308bd500d83ca2f1af9df14c0e6724e29170f94",
+    "tools/test_daily_home_identity.py": "d674391d7931e68d681990110af17798796f44a4248eff237e16cb55001f7057",
+    "tools/test_daily_home_start.py": "4b025cebc19bdfeb22081ffcdaea9fbb06ccdfff863c30313859984e7bc4acdf",
+    "tools/test_daily_login_reward.py": "99a2dc8c9cfa3fa2a64e7dea6bc15d3099b0167bf0c940556e32475aab7321dd",
+    "tools/test_daily_popup.py": "53ad49e71c816d4df4a22b16a41d5f1c737c415c0a78a60ec19f22ffa71b3f17",
+    "tools/test_daily_probe_evidence.py": "f4ca17d03deeab5a691a934184511cf8435d33d03c53592510806eafabfb662e",
+    "tools/test_daily_quota_boundary.py": "12d97454698f5eac21a8d1e5b6582bbaeeb15e8c53e50714d89316685474f440",
+    "tools/test_daily_race_content.py": "9b9721e49625a070c30db97c9724a4bbd2fafa903d739e1391cfecb6564063d0",
+    "tools/test_daily_race_control_ocr.py": "51103b795996b4632f28d6269d2f0285922a13e8d7e0a8a8ed89baff5fa9fa91",
+    "tools/test_daily_race_entry_ocr.py": "6989c5bfd98b91cd988f0f485229e3774f827af2e457a35a4462a78d557d55ea",
+    "tools/test_daily_race_navigate.py": "1f4f7228c5a313a6002de4bee8ba8366c9c99e4094d8dd025789c3c98892420c",
+    "tools/test_daily_race_plan.py": "f953b4e1851e27eece7ae8fe6debc77b3a517854f341c9b2314a6dcf686ed583",
+    "tools/test_daily_race_probe.py": "49c3b1031ef379e7915ba2a55b7b3418018e7a9a57ee017fd7f7e3304595e378",
+    "tools/test_daily_race_run.py": "02c2f0187c5a233347b704463f23e52138918b21008dca2fc72ad147ef5b4f2a",
+    "tools/test_daily_race_settings.py": "778d9c0e0f9c2d1fa59fdcfc15bbbcbad23d194c5a76c34cd07f4c0934c78bd6",
+    "tools/test_daily_race_settle.py": "464f10353ecf2dfba5efef482e014147c7ad7e7c5cffd04679e34d5fa46f6e51",
+    "tools/test_daily_race_vision.py": "46fcc983c1b551b14eb212e75ddf39854fd1527c7cb20e7f09f18597ce2880d4",
+    "tools/test_daily_script_route.py": "700f5889aa6d9bb66bfe1ff795bce8a18af23a941058199726590ce3e858f661",
+    "tools/test_daily_selection_handoff.py": "581a7728eb572614a4124bb455b06937d96b16847c8ba159675b3d60a7278221",
+    "tools/test_daily_selection_run.py": "f6404991dd7b37666d8ff9a49bdec6d21731f878104a60c35141656284782938",
+    "tools/test_daily_settings_backend.py": "0fba21c425b963fc3a4a7f2daa76c2c539db4563cf2582ff2c08d78c9f96b46f",
+    "tools/test_daily_settlement_control_ocr.py": "ed57eadcedc76a1982b5f471717e0fddfbab55d7d882ddf87e2a06ed9c380f26",
+    "tools/test_device_lease.py": "a464f18bfa3297297b834590b783452dffe8b6854b85c73672c86defb88a7a02",
+    "tools/test_engine_admission.py": "ab96a3f5fae3786cf781019fec94c72de61364090c726e80b1eddf636ec73c38",
+    "tools/test_evo_radios.py": "f613c24568c699730aeb7c8a2134e7ab75e73f1340b2f6703425085b85ad14ed",
+    "tools/test_failed_pause_restart.py": "26d30b3eff75069951dbdfb0781dcb206ba1850b5c90d44720dedbd5475cf9ac",
+    "tools/test_fans_metrics.py": "0e219967579cc5a221a01d77a2a555e2effbbb6bdd7596952772102f55107c1d",
+    "tools/test_feature_integration.py": "86a189a33ee45539ad9f75719ef8d4c2f1153c362a93f736269b2cad874561ae",
+    "tools/test_feature_scheduling.py": "201b011a89a4920eee00d70c5ee742d0c3957bb18d6231a017eb196bfa53cdb5",
+    "tools/test_feature_state.py": "22ed03e691d863de3bc58ac220d2a145699c890ebe48ff7272ac9ceb7bb4e537",
+    "tools/test_finish_exception.py": "67d2ed65ecfd693990ddbcbfd9208aac99f566a58273b9320af2f6d2f4cf61f4",
+    "tools/test_finish_lock.py": "3e1a48869242d104bce3d0ee081ba0119d3e81fe6396e8ab776873ea0f2b8af7",
+    "tools/test_game_exit_recovery.py": "67a13ea838e217d333e40b488336c0d416cbc1e14032c91b891937321e1df9d3",
+    "tools/test_home_route.py": "03b5af40195512680339753ae748330afd8eea3d584b2133f5ddc084e5082d89",
+    "tools/test_idle_preserve_failed.py": "de5b5f423e941300028bb3892e5b1d4ed622e098a7dd03f6b849e9a959913914",
+    "tools/test_inflight_recovery.py": "eac1938e8d5c7e51f732ae8e2835b3f4b7ae1367037636ab5387f715cb297327",
+    "tools/test_is_home.py": "b63d366c6947ffdcdd3d9d47c9e0e77c0a1a761924518b8dbef21f12a6e69456",
+    "tools/test_ledger_backup.py": "6951f3ac2274d5d8c438116ceee09ccfce7daf69ef757e08b5f61ce6a7d02d9e",
+    "tools/test_ledger_calibration_progress.py": "853437eeaa612bea4c57e7aa8cb53921d9ead6a57e4bf51d7db17404fead1393",
+    "tools/test_ledger_countdown.py": "56bb9bd12594b197c42ca1779222dcee817eebf8a399229272bb46cdb912dac2",
+    "tools/test_ledger_partial_calibration.py": "174454182c2a4cd80266e949c5c6600a82943f59319f65d38db03404b7b3d46e",
+    "tools/test_ledger_uncalibrated.py": "c01c91d2a49159a08dbab835dcf049188c2233a67efe3143f8bc4e8dc724696f",
+    "tools/test_legend_catalog_bounds.py": "437088e8f01f3f28dd07cc7c484b9d14bd65dad16a2b23391c2b2affeb463a99",
+    "tools/test_legend_catalog_capture.py": "41596b7bc0200164b1f5278537d649583dd01e90455421998ca9979c1a4d6036",
+    "tools/test_legend_catalog_handoff.py": "95b6fb43182af31d3c7f4ff4860ae156cdb012e465a6215876283c61bce95716",
+    "tools/test_legend_catalog_marker.py": "698a2e9a00451b6cfa1e61203c9db6f45a8ff999dbe70007edfe31c2ff0f0852",
+    "tools/test_legend_catalog_navigate.py": "cc99c53e9db71a135f3cb24f75e8d664e722a995ea8509fb01b4609ed4b3f772",
+    "tools/test_legend_catalog_no_new.py": "6d83fffc8b9dc5a15b60c7f04136c9ba0ffe1e0cdf0a8ba71e6093de8ff155db",
+    "tools/test_legend_catalog_ocr.py": "ec852658f3a2a806f977d707cf61a8771fe6da40295d222247ea28b65f6494a4",
+    "tools/test_legend_catalog_research.py": "1880924b8d694e528c8cc4a0184cca756b4a351b7182a8225ad016f1586d40f5",
+    "tools/test_legend_catalog_return.py": "55469e964a6e5276688c31044e9b0628a2fa2cab8a98b0d1b9590f45ebbcb010",
+    "tools/test_legend_catalog_scan.py": "09a673436a8d9b0ebf6b8fc8a5a408a068d6089eab4ac19f6db4ad37e2a01051",
+    "tools/test_legend_catalog_scroll.py": "e7bdf5bb10c4807f7cac6c423843e89fa3090c0382bc54c7d723e37f278a48eb",
+    "tools/test_legend_catalog_target.py": "0214aece01c540aa974b96321b6c7d14897b17915f99f74c43f3bf45c4debb7c",
+    "tools/test_legend_catalog_target_name.py": "03a3ad27fd63cd77c74720b97c566b583eab3e1af1df59ee9ea5bb8b53d2e211",
+    "tools/test_legend_driver.py": "320540f995a554e4eab92df9bba4f078d9a21d6ef7f2a4c77153ebdb93c951b9",
+    "tools/test_legend_live_adapters.py": "14b7d6db031787a264805aca55fc5056cccced4f3ad86a58becb721f26db505c",
+    "tools/test_legend_new_select.py": "c47c13a61c811d465edcf0156bd0d7d9b03c66b6222850e48ecb869910106ec2",
+    "tools/test_legend_outcome.py": "56448688e64235a6a528eff2baa34796e19c1928c6349eccbd187e7a1788f8bb",
+    "tools/test_legend_plan.py": "527e4ebaae7e3b4c995bbec150f6305bd72158378307b27ceb04eadc2e51a436",
+    "tools/test_legend_race_research.py": "beed347e3b12bacd8a55b65599df1ba77292f669ab6df53955462e3641697a40",
+    "tools/test_legend_relocation_research.py": "e316dd8fe6cd641a5802cbbe7b20b20feb2c1211691e1b9afe68a1ac5759a2cb",
+    "tools/test_legend_return_research.py": "9ef16f030bfeeb131be0786bb2be46e42765c1a98bb358e0e76385e90f4ac498",
+    "tools/test_legend_return_select.py": "f5d3cf1b8a2bbbc7c5ff8d8e706da567ea6ebff0288cb67be413e1e99da96dd4",
+    "tools/test_legend_return_sequence.py": "9b077e3e55824ff81751f10fd54db8eb867fb313abee077ba62cfa873436b8d2",
+    "tools/test_legend_run.py": "51b5b2af8d36e3c2f1f421284e3b3beb598874adab573b6e956740f8831fc26b",
+    "tools/test_legend_script_route.py": "d74a90240a879df78de8a27aead92bb9d9d077119b71e0835ed78ee4cfe09ee9",
+    "tools/test_legend_selected_filter.py": "817d604e29881783bb45aa4f9f059829896ad99a38619e4dad3a507340c36515",
+    "tools/test_legend_selected_handoff.py": "db97e3376525737cf30459719b1c66bff9ab399378ea26b1869d35db18b010fb",
+    "tools/test_legend_selected_serial.py": "0e5e8b4fdad32a5a209c708090e25bbfecb689aed99e5ee6fcacc9834e95a7af",
+    "tools/test_legend_selection_research.py": "be46568997c1088d749f3f701f2024278398182950f4ab5d9669655a9fa7ebce",
+    "tools/test_legend_state.py": "d4962790292fb650e4c6ae99975fb7796556f9c29e3a9808cc968e713e309fc3",
+    "tools/test_legend_store.py": "10e46d31050c3734604b96e5a86bb4932c59117d117e71dbb01057a1016b22b6",
+    "tools/test_legend_submit.py": "71a808062c90f6e5d870fc2189b59ce07c9e79186a34c39b2538c83f585281be",
+    "tools/test_legend_target_marker_recheck.py": "0d86c3122782b07dfdc2a44c730aaab1914f475627ac31d7f91cb9a848fc9783",
+    "tools/test_legend_target_relocation.py": "71345a376977e2f6dcc33fcd7f6520433c55975f3ca40f09cca555f4d56f763a",
+    "tools/test_loading_pending.py": "78b012b9888055897bf4a5e2ac0295ea7e8f8b1f649e6d53a86bc66a28e8da12",
+    "tools/test_login_reward_overlay.py": "dcc544f5a93f988c4a77a5ec5d7cfd2e6f4eaab1fc78a9d141b1d0d8cd4420cb",
+    "tools/test_monthly_shop.py": "9aa670a6c56853bae664ac2d2d8e5c5a999bb382d9c9d7662833792118ab8879",
+    "tools/test_monthly_shop_navigate.py": "967878ea32846dd4f8de093920eeca5271bcdd0bf2cd32e3aa458d4936e5ebb7",
+    "tools/test_monthly_shop_ocr.py": "de7e26659ec1c229be71f5f95c012a4b094c60730a19328384eeb287e81b6c5a",
+    "tools/test_nationwide_tour.py": "e640b11f874d6364c3723f252ae468ff26a85775af4f836bbcbc25f3c62a3dac",
+    "tools/test_ocr_file_scaled.py": "1fbbc469bdcbe6863787375c51ffc41bcfed076e519f051022f76da71adb48d5",
+    "tools/test_ocr_name.py": "b1cc84955a7644ac83bacc2bb025ec4740525c76868d40790f5012c69a7177f3",
+    "tools/test_pending_settle_handoff.py": "9f9363d5b6f4768428cd442d52fe0facfe98058e70df3d21b7150e913a4fd54e",
+    "tools/test_preflight_silent_cancel.py": "f0f4cefecfe6aab37ba914d33073d65181e055cca92cd623cdda5d38b967408b",
+    "tools/test_race_calendar_state.py": "18f320b97bc454695a4306f1218f3f0d1957ee9cfef0739cb50d83e9f3852aa6",
+    "tools/test_race_calendar_ui.py": "fcd95b4b66ede67ead78d070363b38af87ec9f1d46391c295f41cd599c142e5b",
+    "tools/test_race_character_filter.py": "0002984f7681793b02d4f5afd55f4d681de8bafea41a2a51d016dba8cf720d07",
+    "tools/test_race_filter_checkbox.py": "016cd1be142ed3b97addc83815ea8889afab2b7fee54d6dbae698a80343b3d79",
+    "tools/test_readonly_device.py": "340ca5a0e7901d6b3d8dd8343ec769d8c5b591b615e7d7f4ce8b4fa6a5072bc7",
+    "tools/test_record_phase.py": "86882523ac2cbaaf6aa7448420618ded2008006f3723b47ad79d032a1b2a5358",
+    "tools/test_refill_policy.py": "f40bb1df66f58bf0f1a76005a08d6fc0520b877e24a3110d98f78156230c9849",
+    "tools/test_refill_safety.py": "e429136c2dced570bbeda7392b0f463e36f77d29a38f7f8066f88a7b09a1022b",
+    "tools/test_required_task_failure.py": "97fa7b2536c0b7609388dc7da20cfbe632512fb790eff4776b8483381b44068b",
+    "tools/test_research_overlay.py": "72b249226058f36e6925b65a1a075fd1766d14df6a5faf5eeb98bd3e481ee265",
+    "tools/test_resource_ocr.py": "cb39db6ee49cb577f443ef2a4ac18d050e32e7e9a0e0cb4f93abfebd7ad72d21",
+    "tools/test_resource_schedule.py": "c96247e774b662c73de0b3f204a5a8d613912213bc1e7c1673ca2c029da1c47d",
+    "tools/test_restart_settlement.py": "3beba42a8a3ef4046d4d45a28b6885a74fb52fd3e7a41a1b55a728c2cc97b124",
+    "tools/test_resume_scheduler.py": "c15b7035daf0f73293128f081c93f044c25a319d69cdb31343d824829cb7e11c",
+    "tools/test_rp_evidence.py": "f1f9ebfd20dbc0b79a44da5356c7758efcf9295b138f91ea1680d27e4726d32c",
+    "tools/test_run_now_quota_guard.py": "85827c3f5323522c6290fb5affc8ba62b9fb0dbfbea829b40ee21a33c3919466",
+    "tools/test_runs_multiprocess.py": "5e64e35a7559d8e9b5f9d0c465ee903a212ed2fc23e5b518da5ba2ca974461a3",
+    "tools/test_runs_snapshot.py": "7af82c6bffe29e3345f37d34a671fa3d27edb16dbdf53f3c558248f7c9ad962a",
+    "tools/test_safety_audit.py": "f05fd2be3b7cb14789c6c345f08887741d91012224d3ac43d1857abc1afbc8f4",
+    "tools/test_scenario_wait.py": "7bb01b7f258417746b206ebc327d526e49cf9574375eb434c5461dff7bb631a0",
+    "tools/test_schedule_dialogs.py": "4bd8e1f53d00a23370c94248880139cca28e77ffb5cea7072c0f960ae5b72c92",
+    "tools/test_scheduler_boot_preserve.py": "b40239a85931e295038d28207b05f9d7e098d9e89e7f4252f21f4cd9720f94bf",
+    "tools/test_scheduler_config_safety.py": "e580a25f037e4b0cf04898b9a6755593036e572559e8265c8e44526861eb63df",
+    "tools/test_scheduler_dead_worker.py": "345f749cb720861f9efe2e77c17960cf9b8a8fcb15d6d7ad1e42bf300c1a54f2",
+    "tools/test_scheduler_device_lease.py": "3bab8a9dcbeca9cce20e06433bf6d4b98eb10d4d08e98e107575d05128478840",
+    "tools/test_scheduler_resume_boot.py": "7b18fe9890b1f172965293c8a11847e33cf45d7880f7e68e66574c2967ebb469",
+    "tools/test_scheduler_worker_recovery.py": "e39bd06009d3193779552eb285ecd8844f046f3233888d69e7476659af87fcc8",
+    "tools/test_script_cancel.py": "c6a90bd9514637ceea68f0505cd3a0e69de723aa4de233c057125bb7e0b673fb",
+    "tools/test_script_lifecycle.py": "fd28f6c6eb3aac32fdb2135ca8d4cfc4a284b7b3f00ffabb0c3146d74e392db1",
+    "tools/test_selfheal.py": "94e7b2618265e889767a71ee47926da9c6e89dd41ab00f8cfbb6137f7aff5091",
+    "tools/test_settings_http.py": "48541da745302f7b00a72dff12ef504b4f77eaf5667efd42033e04ac038a8b46",
+    "tools/test_settle_arena_guard.py": "88301d82884550932d729ca54934587b1ed4c5b904172e3ccbb30ed3db7eaff6",
+    "tools/test_settle_only_recovery.py": "c4f89f479cc58b4fcfb838f875a060ca381053d697d42d3042c1d0923144816c",
+    "tools/test_settle_reward_receipt.py": "69db3391fcdc918b9045be4466423250364669147950c7ce0ac15aad25caea64",
+    "tools/test_settle_timer.py": "8a8e51062f70f1411f443e3c8f9cf41f0f51a39be2f39a9f4c70ec23fb0b582e",
+    "tools/test_shop.py": "20fdd273d68ef59fee4bac23a2f5a6b5125a4473cbebe020ecc2ae2f95ae6db6",
+    "tools/test_shop_catalog.py": "2c0bcd02ab5bba6cf47b5e8d1bf3a0960a77daea17fb5021991c05b079f80d17",
+    "tools/test_shop_catalog_integrity.py": "f08accc4764a36e6d3ae1ee3f477b1a7089853a3a2e1b7b148490f8f6559e21e",
+    "tools/test_shop_catalog_plans.py": "c56374696075a7c2382ecc60ad03b75e8dbd0e8e3d8a3fa1622855aff37b8b1a",
+    "tools/test_shop_catalog_render.cjs": "72d6a9e5853a3f729764314edd94553711a19048dcf6c4115d3c98b19f1e7dad",
+    "tools/test_shop_catalog_resolutions.py": "31e9e0921c8dadccab79e85fecc5a4d48d5cd2366eb2ddb9b8bf3ba25bc8c6af",
+    "tools/test_shop_catalog_status.py": "c3f54c8b5946ce7d5faf2ecf6bd3307e48356411fa3ea4089fa9898e9c71673e",
+    "tools/test_shop_clover_receipt.py": "955f67fce5c4d5ecc7fd02a4c037ddadc8d707778a016de190a7c4494ded119f",
+    "tools/test_shop_coin_preview.py": "79e04a05ac708bfd18c6778c30bb98582841d4138f7a90bb584ac396139af05b",
+    "tools/test_shop_driver.py": "3d03b8ae28333f72d46caa60de6ab902a9422698d81f2339b201385d461fc117",
+    "tools/test_shop_exchange_limit.py": "25563a22d230820b1b039b7c55514cf369aff509068b39d41e9066afde4a2f77",
+    "tools/test_shop_history_integrity.py": "16065871f0487fe59451e5a6f581f2dadf4d73327bc9380c76fb17cba590abd1",
+    "tools/test_shop_ledger.py": "9b739b899d280e4f2515ad7d58dff93b84832b485a2fec2202b08a7fa303db49",
+    "tools/test_shop_live_adapters.py": "407ca4b32c734aaf11633936ac92b0c45851c0bb52421c04253900839f9ba875",
+    "tools/test_shop_prepare.py": "4d470fbd75748b597cf8698ba7a48ad97bc5d785ab419ddee1542a9dd8ee6747",
+    "tools/test_shop_prepare_store.py": "062c8a4d16e4aa9303bdcd493d36022d429144c5c8b7148a06243c55d3b3be94",
+    "tools/test_shop_preview_run.py": "deecadc5e8285e88d7bbb2a9252474e9405388744c7210ebc533d4063b3d7504",
+    "tools/test_shop_product_selection.py": "a85e2d82e18d29f454ddf3771060cbb825f2f67bb1983b27fce904edaefc8170",
+    "tools/test_shop_progress_state.py": "1c1b914b631664c8a7da1d304ad1d62c5c2fbd4a3c34761820a8105d6d682a34",
+    "tools/test_shop_quantity_preview.py": "1388594a153b97fb5363a77f1f311001e15c4c3abc4fef1b5960c24ab19663b4",
+    "tools/test_shop_quantity_selection.py": "f0302d691513e88c4d6b40ab02f79e70f87470394c5e0cc353afb721cec92c16",
+    "tools/test_shop_request_api.py": "d5a593dc834096dab721b42edf105e8f2f0ddb75b91915b9e313aa714fe67587",
+    "tools/test_shop_route.py": "73e59105b1b6d2239f3035399f1878819abf87d86ad435e04a8a0c73b9b194b3",
+    "tools/test_shop_run.py": "86efaa534d51d7cbb63f939b66411c9584d007277d454bc0dd899410c292c619",
+    "tools/test_shop_submit.py": "8a2ec5bce0690951189be4dfb026e54d381a2c98274f97ebd843e8e9c5b67b02",
+    "tools/test_skill_buy_loop.py": "9d80918c213145b10a15ff7d1afb6c67a4ae3182dac29448e12e8cbd86a89f50",
+    "tools/test_skill_leave_guard.py": "102e6d65e48a325581495584640f7428936ea5d56b844ba12f077a9948dec5cf",
+    "tools/test_skill_pt_record.py": "91ef9d007c2e871a956a4bbc9a24ef5d72d24f23596f84bbea8326752dd7e718",
+    "tools/test_skill_purchase_verification.py": "900948d873044512e9ead23d6c31f00ad97372327f0c5e42e2a6e7579d4e4083",
+    "tools/test_spend_resource_direction.py": "b691e51c157417c1fa193cd13dc49af2b83daf3a2617364a70a2408fa2b08edd",
+    "tools/test_start_handoff.py": "4a3f54b225ffcabd981ca7b2ca2459df8b97d66bab000b905bf28ecbd0258216",
+    "tools/test_start_login_reward.py": "71db6b1b286134d19d97688ea0da821f1d79ee171af8aaab5309916326b04a86",
+    "tools/test_start_no_blind.py": "1c699055675bebb41c3b1b8e31d47b9b5bdf18162dfabc11a2b471e866587a5c",
+    "tools/test_startup_notice.py": "27bedb4308e32422011f1986fc4880b1ed32787bc056e36d923869e9c35e9b04",
+    "tools/test_state_screen_cache.py": "29632accec5d49670559273e4875413aebbf90b5e39d35f040af6ce8a0d5a823",
+    "tools/test_story_action_submit.py": "c6d8c8a2e777f4dc9e37dee0703b21fd5011b02c230f796519c89a4dbb4f5c76",
+    "tools/test_story_actions.py": "ef567e090225716e9d1745f53f8f113e21a4f0c34ee56262c9802d27a537d1f1",
+    "tools/test_story_catalog_content.py": "a5dd2beb6275a07eeae7ce2b14fc791e912f4545083c20a7495ee2f167f0b153",
+    "tools/test_story_catalog_entry.py": "0750b4e2b4ac1c927c79c34dc83627cc0690388a49e656c33bcc43675f3f0e0e",
+    "tools/test_story_catalog_navigate.py": "4d103fedff420db3bab7a7a0f16ea7fe3ebd1acf96826cf79b019ca9e723e76d",
+    "tools/test_story_catalog_ocr.py": "75401b65c396b373b18208d42e565c4b3fd89e0b4de4c40cf73672cb7315ca0b",
+    "tools/test_story_character_batch.py": "829112ea2bf0df1e9266f89d07c1ce424be26b1e944a63fcef34197b41567415",
+    "tools/test_story_character_chain.py": "0b1da8752fb969878470afc0db8447eea97553fd1fc3c6392e610c8e271225f9",
+    "tools/test_story_character_entry.py": "85784b52d410bf44e289e84bcc5efffb1e1dca840389365a5544316b3b0ac1a0",
+    "tools/test_story_character_live.py": "c5b6f51eed99b93a879072f0b8d209360ac8a89e7197b0a5ffe8b36f50ae32e6",
+    "tools/test_story_character_order.py": "7f12871c9045740b99ea2fa4ec454a6727f2937aa0f21b9d4f298abd92f4abbe",
+    "tools/test_story_character_preview.py": "7a3301fdea51a428d0faea97c829349cfaf3b649db10241f7d5dfd1c4e8ffdf5",
+    "tools/test_story_character_route.py": "5b4ac50ea4e781a32d1ff4e194bfd95fe1ac3aff11e0b9720fca35cdcee677b8",
+    "tools/test_story_character_rows.py": "56440bdb32c0e6e6ef7e720f1fd6267fef3f9d86af98e93a4c5dc876ac65d0a0",
+    "tools/test_story_character_screen.py": "6b3077fc8ed71d7f5f289c611fc068adc707a8fb2e0c158ffe64ec6e13c77628",
+    "tools/test_story_character_start.py": "edf6c2a28f782d47d63b15d472d5fe9e7c97d3cd6053bde0ae22678c7254bdf6",
+    "tools/test_story_character_status.py": "44850126fb631987bace9e820b4367719faa6243a82cb2c06465ce2b126a6be2",
+    "tools/test_story_dialogs.py": "c63584244d5e1f9824e39ffb526840f0613f135f69bef10d3315489d6b08a1a2",
+    "tools/test_story_discovery.py": "1b7388e396ad76d37c2b9f78273f73b6e63b688221a8b32cb1a2d1c400c4fd0f",
+    "tools/test_story_driver.py": "bd5ec9e4e6a0dd0d7d46e37b7487f176a04d25516ea2a744d9101ad796d3e0b2",
+    "tools/test_story_followup.py": "56bd7e65379ab5b3f855de7e74c2a870db0b1117318f05b3718d3c18427c33db",
+    "tools/test_story_landscape_hold.py": "322ee4581aa9e4f57729f7e936577135919d7dc2b2a86bb94787aa11621987b8",
+    "tools/test_story_main_race_live.py": "0addb336571bb2d89070ae9e676a4b0495569702dcf1900808426b4e5e932651",
+    "tools/test_story_notifications.py": "7c5585e823964c817d971182e20f88a4140360729c7b6940f45981bdec646b10",
+    "tools/test_story_player_live.py": "300594e4ae1fde39f339e62eef8e792dd797bbdae2f25c76e8075c49d413a07d",
+    "tools/test_story_probe_review.py": "b3e4dc7130a2cdc33d6ef63f3b8348de3ab2972c34b5146f584fa9e099d993b4",
+    "tools/test_story_progress_state.py": "93251adec441a29b187d7307e1b1b40e01e99ab307904aefd20330168d795d3e",
+    "tools/test_story_queue.py": "ef6616c288f19468bdc0b1514993bdc2b1399d2277a550ac090de7323959bc89",
+    "tools/test_story_race_evidence.py": "f6d251c4cead249d8b3e84ca9c57ec9caab1e282525176bc072b0dbe24b3d159",
+    "tools/test_story_race_request.py": "bb72b35f20cd914870810284ee81c4ebb54049a73e1d2adea02109fff98efba0",
+    "tools/test_story_race_selection.py": "de3e3fdaf0af3982dfe195b6a899f44086b5745f4e642919555f0a8bef72967f",
+    "tools/test_story_race_status.py": "0f855b55c240f2befba73dcdb923a6cbcca2b6e5804e61b093d49019663333dd",
+    "tools/test_story_route.py": "6308e187853b88c0c07fa235fe4b3d1457e6957e5cc8a420b51f0112a8b35512",
+    "tools/test_story_run.py": "6a71ac8eadbce1c5f0f0644963dad6b15f59b8e16863c02956dce1ca615d22d2",
+    "tools/test_story_scheduler_integration.py": "4fcf3320e5f971aa602691bcf506f3a9b2250ce4525f9736aa5887cf4765c0ee",
+    "tools/test_story_submit.py": "e682b837a30d9b491e62a0dd1fff8f81f94c7095b36d181349e5cee1a4585bca",
+    "tools/test_submit_cancel.py": "ff4a97d58bf3b05ebaea83129a88a129e4cb71a10c2e7cf426b4d1423627d1e5",
+    "tools/test_submit_outcome.py": "3a4ea67ce802771f9f4d7acc9492d72a6a0296a562182bdffb8e5ddcbc29aaab",
+    "tools/test_tour_announcement.py": "74c1d52df7327d9b192850c24391e8eb247f91ed685e5bcee116dd2ef81d67ee",
+    "tools/test_tour_capacity.py": "c5bc72fff1166373930b02be2cf04fa8624744e8b8ffb3381cc8a686e44b273f",
+    "tools/test_tour_capacity_integration.py": "0f4a4dff3f26b831e1bbaad035c10e2be47345bbcc127a29005830c0d3cacbbc",
+    "tools/test_tour_catalog.py": "761b9870502df0efd0bb6de55ae284ffc1e79dbff771ff9bc02c868147a3d131",
+    "tools/test_tour_check.py": "e12bd54d96b658912b732528e0750fe8553bfa53a7dca904de4e77df67ece129",
+    "tools/test_tour_coin_receipt.py": "7a3212abb40ad03e4362719528eed5f038b7aebc39570f01f7ea2be426d12d3e",
+    "tools/test_tour_confirmation.py": "9194146d62b042f806ac4273a760184215de7f7ab057e4fd8bf882f6eefe870c",
+    "tools/test_tour_date_notice.py": "0e64a8a623fdb1e84520471ccba85e6988d4925855aae9ea8a1cbf2f77049f51",
+    "tools/test_tour_driver.py": "6a9ff0ca5332883f37a5ee8cc5b6a7c3dace1a437d55eb6189f82dc20bf13cd5",
+    "tools/test_tour_due_controls.py": "0f34358764441709141f0646767c0418c08d3b72d6440558b25f4b23129c2f25",
+    "tools/test_tour_due_navigate.py": "93ade23bee82805f14c0d6c1c98c544d0d22d08ce4f43172df41155fb9b90314",
+    "tools/test_tour_due_recovery.py": "e77cc98b93d8d0ec1ee4b0f253dc651a5339980dfff406825e01f3b37f27537c",
+    "tools/test_tour_history_integrity.py": "b7d5bd7ba7efb4dc55a3a575240ee406abe464ed4d37eab3ab43d62d76aae590",
+    "tools/test_tour_live_adapters.py": "6108d53b76708ddef71807b4cc2c38177922b49345b8d42b1374f099626a5792",
+    "tools/test_tour_login_reward.py": "640e42ad2e14f5586087ec41e75a561a017311dd68ea93e1e3fd624d48fc462d",
+    "tools/test_tour_result_chain.py": "036b03e24894ee6c0bbd71dcbb91dd3d051c3f75860292ebb5c1f76d9553ba49",
+    "tools/test_tour_result_readiness.py": "7c4f27587cd0e200d415a0a7020a6c9ddf60664bc907514340aa0a40c5f0836a",
+    "tools/test_tour_route.py": "6fbc3f16e73133b0ad2ade4ac00daccd25ab9d12c10d905f844ddfdb3350964d",
+    "tools/test_tour_run.py": "6e36478c69204f137db63893a8668d3c041466b7a0f7344f8cc98b496b46c350",
+    "tools/test_tour_setup.py": "87f378b5108c7b14dfd4f66f9e63dc53a77eeb2a24d9cc514a8c2160b4c73275",
+    "tools/test_tour_submit.py": "8a3c6432ee1df27133c7f833cd7ac030f7befeb39b9ffa9ad0dbe9dd77ce6189",
+    "tools/test_tour_tutorial.py": "b6e1c63d8981373dcead1e5319851a1ebe64565babe3b8468b319c7ede775058",
+    "tools/test_tour_venue_archive.py": "2781399ea8d2683ea5b9e6e4d71565de24bcf1dcca022a5b3bbbfd0603f6beb6",
+    "tools/test_tour_venue_claim.py": "39b87e4bdb21e6fdb75f97428f4ce55833b744efa362c695739b0a56e570f70d",
+    "tools/test_tour_venue_due.py": "dfb6ba00e0936f470794233b638e6405df6b51462f865687b2db0850d6e66b4e",
+    "tools/test_tour_venue_start.py": "855ebcd2cca9f10956409264899d7f784828fb3bcc334b068d290f5615888f56",
+    "tools/test_tour_venue_submit.py": "d7bff0a9e296c1bbb754886ede97376b9fc6d83cfc9e474219a2de7a60d1e2f4",
+    "tools/test_tp_decline_guard.py": "b63647d60f9022c1bae1805254bf986e0b6e6deba7e7c41efa63005935912c2c",
+    "tools/test_tp_insufficient.py": "c0aecc52ad2d2673cc80c11ac3461327a3221b7a26e6ad18cf0a15510c1fb8ce",
+    "tools/test_train_modes.py": "bdfadf98d91e2e837a164f7e3331ccdb5a60760b5a95b161f2aeb2cd6bb6812f",
+    "tools/test_train_start_dry_run.py": "42e30cc47f694be773f9350ca586af39e26fb33d06e7da69e135a59df1d79b6b",
+    "tools/test_training_tp_cost.py": "a54f5b18a631510e0e9b8d873701aaba92b77d10076798fbcb5bb2706e767c78",
+    "tools/test_uma_selected.py": "ce5c16043e44b9533c4c8cb83089f76c495bd50537b75db63c982fe37e8de228",
+    "tools/test_wake_cancel.py": "38cbf720dfd94dd64733630765b5ad07675dcab62049bb8fadc41f7a35cd57a3",
+    "tools/tour_announcement.py": "a1f2f3a6c48d784b5e84df19844c29befc43f3ea16a529374b453e78269a06dc",
+    "tools/tour_catalog_navigate.py": "df58e1b400e6a7c783011923951944c5cf7f5d64c75188ae67755bfd20cf6e6f",
+    "tools/tour_catalog_ocr.py": "70407d302507ca0f14cfd1806ba9d77530b95abb9aaa0c61a8842c1b278f9e0e",
+    "tools/tour_character_detail.py": "536b21c6974814ff7160347a10639a634015d955ae17105152eeba95a523d580",
+    "tools/tour_character_ocr.py": "0ddeb5c733b8fccae1e08119fdd80fb20125da96e6fe3a5e25e531727a560b92",
+    "tools/tour_check.py": "6e853ee6cf84aee66165b4228deae6c1af8353894d14f70a85060df51d0d711c",
+    "tools/tour_choice_plan.py": "953c35248b2647b909f43784c31faa28e3f5b9c454cc6ae94f10eaba97c42502",
+    "tools/tour_claim_results.py": "6f09ec8ec3c407f58978dcb4bf3a9adc74811eb78e7840fd12a3b7ea0dc6bc7b",
+    "tools/tour_coin_receipt.py": "9cdcc96f03a9433ddb4c28363d1982e752dbe8300d2ac665fe8e74027e785dcb",
+    "tools/tour_configuration.py": "dbe51cfdd76046da66d817388c7163f738635b19db8073159d7590910b2f58e7",
+    "tools/tour_daily_login_control.py": "c3f3e382a9ce92899e9dc57f0d44dc1d558711deae8a28dee6f8068f8eeea203",
+    "tools/tour_date_notice.py": "a1a7176ad71df97e12a6aec660cf6e115bdbebeae9400c08d8b293ddf916d534",
+    "tools/tour_driver.py": "8f9b2dc6a2efd752d3b492bfc101d0cc1d00fc4c85ffdda40ceb333a5e426533",
+    "tools/tour_due_binding.py": "9f2818e06715e92ad6f196448cb0b7f7ff0da9de9907d2c5ac31cf2543cfd712",
+    "tools/tour_due_controls.py": "a8174fe41029fe263d1e3800dbae29c02a63989330135aa8d38bfb2b0e47c1fd",
+    "tools/tour_due_navigate.py": "4274eeea8d7bc3837e21ecf60a2b5172fa85cdade3f0349987f34720ba2b1a7b",
+    "tools/tour_due_recovery.py": "ff91a6cc3667a20a45a2fa6674d63da977636d87ef1bafac87d045e8004212c0",
+    "tools/tour_hub_ocr.py": "d1162818926fb6f7e9ca3fd2cd7c0a8101f34e6a4d77ada24a913f5cd0227097",
+    "tools/tour_live_adapters.py": "b70d2ca0ff02e78c7dbc3234e3f548cb9e442a3f956ff8dbd30ca82721f53e83",
+    "tools/tour_live_binding.py": "ee6d16e766a53df413f3736b59b9b5f064b2424294ed4ad3b19ce076af1c982f",
+    "tools/tour_login_reward.py": "23195599e50d39d2c60bfad5826e4709517bf79ec0ae52465105f094c0396a02",
+    "tools/tour_position_selection.py": "b5a4fdbfc2cbe388ef5854584829fa3ec3d689bc011a2561e80f4eeecc7dbfe0",
+    "tools/tour_prepare.py": "8798698fa81a957fe0213cf0df0fca425040f2bd55dc3c9660c12297e490d9af",
+    "tools/tour_prepare_resume.py": "ddf20ce7d449b52656ba65d37b10d614e59529816007fbf89ad2f0cbaf7b7c6e",
+    "tools/tour_random_selection.py": "90d8dfa888608f24a81da336751d9b53f842b2896dd0d13c5614019186bd6689",
+    "tools/tour_result_ocr.py": "cf74033336801539943caf05f8dd4a9ffa6250b82f1aba40e71b1f2d076c683b",
+    "tools/tour_route.py": "e9961a06e1ba6c4675476bd81d9565a5454b6bacb0172017e4e3eff7549312ca",
+    "tools/tour_run.py": "5bccd6086fae20f7dbc4afd8ac0ee08dcc7af2a913228cd6336b12e3dfa08769",
+    "tools/tour_running_origin.py": "ac9f96fda930bacd73b37f9c7f80eccd72ceacb5f4bceb0255e5c84e962c2465",
+    "tools/tour_settings.py": "e6edae158958fe3118eb68b028cbea1c25db8cd5e448894bbe80e633e3cf48a2",
+    "tools/tour_setup_navigate.py": "46f4d0632bc08701243ebd347d384837391bcb66e914bd390662a490204f0677",
+    "tools/tour_setup_ocr.py": "80a7dd299adc9c6933e0969baac01e7c8a6cdca9e14eb0334ef208c06b9cccf7",
+    "tools/tour_submit.py": "42de8c98678256698b2f83738f85f43f42a9e8f69b20e4f4a6527470fb9e314b",
+    "tools/tour_tutorial_ocr.py": "69a9af3f1d31da69953b9ba967b0a3604d72e2e961a81c0c5cf30693fdbd5f5c",
+    "tools/tour_venue_start.py": "632c1d4e1d3f9dc41f1ad22b2bc038d2664c71721956c09231fe472fea3dd92f",
+    "tools/tour_venue_submit.py": "f9846afe2da78b8ec904b6e8c6cec65a82f718ecdb174015ca4d3373e64060e5",
+    "tools/tour_verified_source.py": "7adddc97f3f819233b962808bae19b5581cecb82e5825cb3f622d7041675dbac",
+    "tools/train_settle.py": "7e975632481c4f4ad0ef1a22272a406bc501adf7750ce363ea017bb286707d2f",
+    "tools/train_start.py": "c3fe55ad59616be38b9500ef4932d8f5b4adbefe3d3330836cbb75403afd3b2f",
+    "tools/training.py": "1da52a0e3ad510c59756a3f16ec705a033c5fc7950193ca37a4da6cc9d078020",
+    "tools/uma.py": "178b9e35a6a4b98185d9323527b01c6a4acce24a27d0468d4f91ec6592ada08a",
+    "tools/webui/index.html": "3dfa214be04f0e9120f3e324f7490f67c1c67ed6bcec3fa9f740cfbf1a31a170",
+    "tools/webui/launcher.py": "960c73de4039df0b999ce0f6bf2e068990b23cee8cbd7be476f73e4c127a763c",
+    "tools/webui/run_via_api.py": "fe3b5d175025b3c6a25bfede6c65d8b3e443eb19727e85077250996feecde48e",
+    "tools/webui/scheduler.py": "8de4614e05c4bd56ab2d7bb75954a1cf7e45c12533c7a9a39bde001f99b8f72d",
+    "tools/webui/server.py": "98b73541aa9e6558c0f77596bb28f1afc989ce8322e2a40a4397fae023210166"
+  }
+}

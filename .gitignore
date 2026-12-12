@@ -1,0 +1,99 @@
+# 本机 Python 依赖及缓存（发布时按依赖说明安装）
+/py_libs/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 实机截图、日志、资源账本、个人育成记录、备份及研究素材
+/_debug/
+/_shots/
+/_research/
+/_refill_selfcheck/
+/*.png
+/*.jpg
+/*.jpeg
+/MaaUma/logs/
+/MaaUma/assets/logs/
+*.log
+*.pid
+
+# 拍平后的机器生成夹具与临时验证目录（均为本机产物）
+/_fixtures/
+/.tmp_test/
+# 测试 scratch（跑测试会重建，勿提交）
+/_tmp_test/
+
+# GitHub 公开版不带 tools 下的测试脚本
+/tools/test_*.py
+
+# 本机调度和通知配置：样例另存为 scheduler.example.json 等
+/tools/webui/scheduler.json
+/tools/webui/scheduler.json.bak
+/tools/webui/scheduler.json.*.tmp
+# 新功能运行状态统一放在此目录（包括SQLite附属文件与初始化标记）
+/tools/webui/state/
+/device.local.json
+/config.local.json
+.env
+.env.*
+!.env.example
+*.secrets.json
+
+# 编辑器与临时文件
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# ===== 追加：公开仓库只含代码，以下均不进仓 =====
+# 本机配置与运行态
+/device.local.json
+/tools/webui/scheduler.json
+/tools/webui/state/
+/_debug/
+/_research/
+/_delivery/
+/_shots/
+/_fixtures/
+/.tmp_test/
+/_tmp_test/
+/_backup/
+/_tmp/
+/_pytmp*/
+__pycache__/
+*.pyc
+*.log
+*.pid
+
+# 依赖不进仓（获取方式见 README「从源码运行」）
+/py_libs/
+
+# 模板图片资产与 OCR 模型为运行必需，随仓入库
+/MaaUma/assets/**/*.png
+/MaaUma/assets/**/*.jpg
+/MaaUma/assets/**/*.ico
+/MaaUma/assets/**/*.onnx
+# 上面四条整体保留，便于按需改回“资产不进仓”；当前为全量入库
+!/MaaUma/assets/**/*.png
+!/MaaUma/assets/**/*.jpg
+!/MaaUma/assets/**/*.ico
+!/MaaUma/assets/**/*.onnx
+
+# 额外：本机运行态残渣（浏览器 profile、测试 scratch、驱动空目录）
+/.tmp_chrome_probe/
+/tmp*/
+/NVIDIA Corporation/
+/Doubao/
+
+# ===== 追加：回退点基线补充 =====
+# 实机验收截图目录（/ _shots/ 只挡了 _shots，未覆盖 _shots_accept）
+/_shots_accept/
+# 任意备份文件
+*.bak
+

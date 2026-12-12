@@ -1,0 +1,15 @@
+{
+  "example_only": true,
+  "runtime_loader_implemented": false,
+  "device": {
+    "adb_executable": "",
+    "mumu_manager_executable": "",
+    "instance_index": null,
+    "adb_address": "",
+    "package": "com.komoe.umamusumeofficial",
+    "screen_width": 720,
+    "screen_height": 1280
+  },
+  "start_service": false,
+  "enable_scheduler": false
+}

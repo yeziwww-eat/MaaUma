@@ -1,0 +1,44 @@
+{
+    "probe_home_badge": {
+        "recognition": "TemplateMatch",
+        "template": "home_badge.png"
+    },
+    "probe_btn_menu": {
+        "recognition": "TemplateMatch",
+        "template": "btn_menu.png"
+    },
+    "probe_nav_home": {
+        "recognition": "TemplateMatch",
+        "template": "nav_home.png"
+    },
+    "probe_btn_train": {
+        "recognition": "TemplateMatch",
+        "template": "btn_train.png"
+    },
+    "probe_icon_shop": {
+        "recognition": "TemplateMatch",
+        "template": "icon_shop.png"
+    },
+    "probe_icon_mission": {
+        "recognition": "TemplateMatch",
+        "template": "icon_mission.png"
+    },
+    "probe_icon_gift": {
+        "recognition": "TemplateMatch",
+        "template": "icon_gift.png"
+    },
+    "probe_icon_mail": {
+        "recognition": "TemplateMatch",
+        "template": "icon_mail.png"
+    },
+    "probe_ocr_menu": {
+        "recognition": "OCR",
+        "expected": "選單",
+        "roi": [600, 30, 120, 70]
+    },
+    "probe_ocr_teamrank": {
+        "recognition": "OCR",
+        "expected": "TEAM",
+        "roi": [0, 10, 130, 50]
+    }
+}

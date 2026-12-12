@@ -1,0 +1,115 @@
+{
+  "timestamp_utc": "2026-12-07T04:25:59.948546+00:00",
+  "candidate_digest": "b139394c777e199647a7424018d657a26f69de501361a340d9ea7c40599b6f18",
+  "candidate_count": 629,
+  "extensions": {
+    "": 1,
+    ".md": 7,
+    ".py": 491,
+    ".json": 14,
+    ".png": 105,
+    ".onnx": 2,
+    ".txt": 2,
+    ".cjs": 3,
+    ".html": 1,
+    ".bat": 2,
+    ".vbs": 1
+  },
+  "added_after_initial": [
+    "tools/legend_name_run.py",
+    "tools/test_legend_name_run.py"
+  ],
+  "source_changes_since_baseline": [
+    {
+      "path": "tools/legend_run.py",
+      "baseline_sha256": "82179887a1428224837857975d5cd23f43f557e67d2d6aa3667bf814e7ce561a",
+      "checked_sha256": "b1e837c8cfb8dde6d0e02ced872e15db864fbe7f629d45b42b74a8e36b3afd04"
+    },
+    {
+      "path": "tools/readonly_device.py",
+      "baseline_sha256": "fa377d2a5cf6a044c9dc1829bd15c21c5e553df94938b82806486c465ca55c92",
+      "checked_sha256": "e008bb11d441705217429689338ff85b2b7f428ff5ae42ba5d50711bab061aea"
+    },
+    {
+      "path": "tools/release/test_check.py",
+      "baseline_sha256": "66ec8e2ac72c339465a31a061ad934520ab5c7485ac49cdd8f50f29369170fce",
+      "checked_sha256": "8b5748848608a8372561310fd7d23fcfa513cbcd5367e3701ef72dde1b774336"
+    },
+    {
+      "path": "tools/test_readonly_device.py",
+      "baseline_sha256": "340ca5a0e7901d6b3d8dd8343ec769d8c5b591b615e7d7f4ce8b4fa6a5072bc7",
+      "checked_sha256": "ddf202d2aae3e4e454d23c3ed9dddbf37dedbe2b0d4d93b60991a3ca0a4a4cb6"
+    },
+    {
+      "path": "tools/test_shop_live_adapters.py",
+      "baseline_sha256": "407ca4b32c734aaf11633936ac92b0c45851c0bb52421c04253900839f9ba875",
+      "checked_sha256": "18476a29c7ad596d9b4fa2cf8f419a57ae1ca7917795bcdffc8d594a1628252f"
+    },
+    {
+      "path": "tools/test_story_followup.py",
+      "baseline_sha256": "56bd7e65379ab5b3f855de7e74c2a870db0b1117318f05b3718d3c18427c33db",
+      "checked_sha256": "156ddfe1e0c1e1834995ec03096eb318c68b297cd7feb83c1faf0acebe054cde"
+    },
+    {
+      "path": "tools/test_story_scheduler_integration.py",
+      "baseline_sha256": "4fcf3320e5f971aa602691bcf506f3a9b2250ce4525f9736aa5887cf4765c0ee",
+      "checked_sha256": "f1d59b262d74320a79422c72e86c235c56ed56c65e4e76f501724836c734e806"
+    }
+  ],
+  "source_changed_after_final_check": [
+    "tools/legend_name_run.py",
+    "tools/legend_named_catalog.py"
+  ],
+  "business_test_private_reference_lines": 111,
+  "business_test_private_reference_files": 55,
+  "private_separation_metadata": [
+    {
+      "category": "_debug",
+      "files_metadata_only": 4941,
+      "bytes_metadata_only": 2718436737,
+      "selected": 0
+    },
+    {
+      "category": "_shots",
+      "files_metadata_only": 87,
+      "bytes_metadata_only": 68265289,
+      "selected": 0
+    },
+    {
+      "category": "_research",
+      "files_metadata_only": 8080,
+      "bytes_metadata_only": 1905418802,
+      "selected": 0
+    },
+    {
+      "category": "py_libs",
+      "files_metadata_only": 1345,
+      "bytes_metadata_only": 163847119,
+      "selected": 0
+    },
+    {
+      "category": "MaaUma/logs",
+      "files_metadata_only": 1,
+      "bytes_metadata_only": 1366,
+      "selected": 0
+    },
+    {
+      "category": "MaaUma/assets/logs",
+      "files_metadata_only": 1,
+      "bytes_metadata_only": 118,
+      "selected": 0
+    },
+    {
+      "category": "tools/webui/state",
+      "files_metadata_only": 3,
+      "bytes_metadata_only": 2889,
+      "selected": 0
+    }
+  ],
+  "history_review": "unverified",
+  "git_metadata_at_known_roots": {
+    ".git": false,
+    "MaaUma\\.git": false,
+    "volume-root": false
+  }
+}

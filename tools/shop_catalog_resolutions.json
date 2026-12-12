@@ -1,0 +1,77 @@
+{
+  "schema": "shop_row_resolutions/1",
+  "rows": [
+    {
+      "shop": "clover",
+      "row_ref": "clover/0/0",
+      "original_sha256": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+      "sku": "character_gacha_ticket",
+      "title": "培育赛馬娘轉蛋券",
+      "evidence": {
+        "path": "_research/feature-evidence/live370/visible-title-recheck.json",
+        "sha256": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+        "row_index": 11,
+        "roi": [
+          146,
+          492,
+          208,
+          43
+        ]
+      }
+    },
+    {
+      "shop": "clover",
+      "row_ref": "clover/1/0",
+      "original_sha256": "81a5e1eb1fa64bd5b9a5577726a7632476ac77f3542d1345ef0fcac32fab61f1",
+      "sku": "character_gacha_ticket",
+      "title": "培育赛馬娘轉蛋券",
+      "evidence": {
+        "path": "_research/feature-evidence/live370/visible-title-recheck.json",
+        "sha256": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+        "row_index": 12,
+        "roi": [
+          146,
+          492,
+          208,
+          43
+        ]
+      }
+    },
+    {
+      "shop": "rainbow",
+      "row_ref": "rainbow/0/0",
+      "original_sha256": "87335505f39ae6bb09d6d94f7693bed6340f0d98dd13e14eff571ae29d6884c4",
+      "sku": "character_gacha_ticket",
+      "title": "培育赛馬娘轉蛋券",
+      "evidence": {
+        "path": "_research/feature-evidence/live370/visible-title-recheck.json",
+        "sha256": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+        "row_index": 18,
+        "roi": [
+          147,
+          677,
+          206,
+          40
+        ]
+      }
+    },
+    {
+      "shop": "rainbow",
+      "row_ref": "rainbow/1/0",
+      "original_sha256": "c66e34a4484cf71c1240aba70b4335c76c242fff2ac0ff47761b054270ee2ac4",
+      "sku": "character_gacha_ticket",
+      "title": "培育赛馬娘轉蛋券",
+      "evidence": {
+        "path": "_research/feature-evidence/live370/visible-title-recheck.json",
+        "sha256": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+        "row_index": 19,
+        "roi": [
+          147,
+          677,
+          206,
+          40
+        ]
+      }
+    }
+  ]
+}

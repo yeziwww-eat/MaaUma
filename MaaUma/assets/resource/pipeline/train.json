@@ -1,0 +1,793 @@
+{
+  "培育_一键": {
+    "recognition": "OCR",
+    "expected": [
+      "培育"
+    ],
+    "roi": [
+      430,
+      1040,
+      220,
+      120
+    ],
+    "action": "DoNothing",
+    "next": [
+      "培育_点培育按钮"
+    ],
+    "timeout": 5000
+  },
+  "培育_点培育按钮": {
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      542,
+      1100,
+      2,
+      2
+    ],
+    "next": [
+      "培育_关浮层",
+      "培育_选择剧本"
+    ],
+    "timeout": 25000,
+    "post_delay": 1500
+  },
+  "培育_关浮层": {
+    "recognition": "OCR",
+    "expected": [
+      "關閉"
+    ],
+    "roi": [
+      80,
+      1080,
+      340,
+      170
+    ],
+    "action": "Click",
+    "next": [
+      "培育_选择剧本"
+    ],
+    "timeout": 12000,
+    "post_delay": 1000
+  },
+  "培育_选择剧本": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇劇本"
+    ],
+    "roi": [
+      0,
+      120,
+      320,
+      90
+    ],
+    "action": "Click",
+    "target": [
+      356,
+      1078,
+      2,
+      2
+    ],
+    "next": [
+      "培育_点一般模式",
+      "培育_关弹窗",
+      "培育_选择剧本"
+    ],
+    "timeout": 8000,
+    "post_delay": 1500,
+    "max_hit": 4
+  },
+  "培育_点一般模式": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇培育模式"
+    ],
+    "roi": [
+      0,
+      20,
+      720,
+      80
+    ],
+    "action": "Click",
+    "target": [
+      300,
+      230,
+      2,
+      2
+    ],
+    "next": [
+      "培育_点决定",
+      "培育_点一般模式"
+    ],
+    "timeout": 30000,
+    "post_delay": 800,
+    "max_hit": 3
+  },
+  "培育_点决定": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇培育模式"
+    ],
+    "roi": [
+      0,
+      20,
+      720,
+      80
+    ],
+    "action": "Click",
+    "target": [
+      516,
+      1181,
+      2,
+      2
+    ],
+    "next": [
+      "培育_选赛马娘",
+      "培育_点决定"
+    ],
+    "timeout": 30000,
+    "post_delay": 1500,
+    "max_hit": 3
+  },
+  "培育_选赛马娘": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇培育賽馬娘",
+      "選擇培育赛馬娘"
+    ],
+    "roi": [
+      0,
+      120,
+      420,
+      90
+    ],
+    "action": "Click",
+    "target": [
+      356,
+      1078,
+      2,
+      2
+    ],
+    "next": [
+      "培育_点自动选择",
+      "培育_选赛马娘"
+    ],
+    "timeout": 30000,
+    "post_delay": 1500,
+    "max_hit": 3
+  },
+  "培育_点自动选择": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇繼承賽馬娘",
+      "選擇繼承赛馬娘"
+    ],
+    "roi": [
+      0,
+      120,
+      420,
+      90
+    ],
+    "action": "Click",
+    "target": [
+      586,
+      953,
+      2,
+      2
+    ],
+    "next": [
+      "培育_确认自动选择",
+      "培育_继承继续",
+      "培育_点自动选择"
+    ],
+    "post_delay": 1000,
+    "max_hit": 3
+  },
+  "培育_确认自动选择": {
+    "recognition": "OCR",
+    "expected": [
+      "確認自動選擇"
+    ],
+    "action": "Click",
+    "target": [
+      520,
+      833,
+      2,
+      2
+    ],
+    "next": [
+      "培育_继承继续",
+      "培育_确认自动选择"
+    ],
+    "timeout": 8000,
+    "on_error": [
+      "培育_继承继续"
+    ],
+    "post_delay": 1000,
+    "max_hit": 3
+  },
+  "培育_继承继续": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇繼承賽馬娘",
+      "選擇繼承赛馬娘"
+    ],
+    "roi": [
+      0,
+      120,
+      420,
+      90
+    ],
+    "action": "Click",
+    "target": [
+      356,
+      1078,
+      2,
+      2
+    ],
+    "next": [
+      "培育_编组支援",
+      "培育_继承继续"
+    ],
+    "timeout": 30000,
+    "post_delay": 1500,
+    "max_hit": 3
+  },
+  "培育_编组支援": {
+    "recognition": "OCR",
+    "expected": [
+      "編組支援",
+      "编組支援"
+    ],
+    "roi": [
+      0,
+      120,
+      340,
+      90
+    ],
+    "action": "Click",
+    "target": [
+      391,
+      1077,
+      2,
+      2
+    ],
+    "next": [
+      "培育_选自主训练",
+      "培育_编组支援"
+    ],
+    "timeout": 30000,
+    "post_delay": 1500,
+    "max_hit": 3
+  },
+  "培育_选自主训练": {
+    "recognition": "OCR",
+    "expected": [
+      "自主訓練培育",
+      "自主訓練"
+    ],
+    "roi": [
+      280,
+      150,
+      420,
+      120
+    ],
+    "action": "Click",
+    "next": [
+      "培育_开始培育",
+      "培育_选自主训练"
+    ],
+    "timeout": 15000,
+    "post_delay": 800,
+    "max_hit": 3
+  },
+  "培育_开始培育": {
+    "recognition": "OCR",
+    "expected": [
+      "開始培育",
+      "開始培育！"
+    ],
+    "roi": [
+      300,
+      1120,
+      420,
+      130
+    ],
+    "action": "Click",
+    "next": [
+      "培育_启动确认",
+      "培育_完成"
+    ],
+    "timeout": 15000,
+    "post_delay": 1500
+  },
+  "培育_启动确认": {
+    "recognition": "OCR",
+    "expected": [
+      "將消耗",
+      "確定要繼續嗎",
+      "開始自主訓練培育"
+    ],
+    "roi": [
+      100,
+      1020,
+      560,
+      70
+    ],
+    "action": "Click",
+    "target": [
+      509,
+      1181,
+      2,
+      2
+    ],
+    "next": [
+      "培育_完成"
+    ],
+    "timeout": 15000,
+    "post_delay": 1500
+  },
+  "培育_完成": {
+    "recognition": "OCR",
+    "expected": [
+      "自主訓練中",
+      "還有",
+      "剩餘時間"
+    ],
+    "roi": [
+      0,
+      0,
+      720,
+      320
+    ],
+    "action": "DoNothing",
+    "next": []
+  },
+  "培育_结算": {
+    "recognition": "OCR",
+    "expected": [
+      "培育"
+    ],
+    "roi": [
+      430,
+      1040,
+      220,
+      120
+    ],
+    "action": "Click",
+    "target": [
+      542,
+      1100,
+      2,
+      2
+    ],
+    "next": [
+      "培育_关引导"
+    ],
+    "timeout": 30000,
+    "post_delay": 2000
+  },
+  "培育_前往培育": {
+    "recognition": "OCR",
+    "expected": [
+      "前往培育",
+      "培育結束",
+      "剩餘時間"
+    ],
+    "roi": [
+      0,
+      600,
+      720,
+      600
+    ],
+    "action": "Click",
+    "target": [
+      516,
+      833,
+      2,
+      2
+    ],
+    "next": [
+      "培育_履历OK"
+    ],
+    "timeout": 90000,
+    "post_delay": 3000
+  },
+  "培育_履历OK": {
+    "recognition": "OCR",
+    "expected": [
+      "自主訓練培育履歷",
+      "培育履歷",
+      "基礎能力"
+    ],
+    "action": "Click",
+    "target": [
+      360,
+      1177,
+      2,
+      2
+    ],
+    "next": [
+      "培育_结束确认"
+    ],
+    "timeout": 180000,
+    "post_delay": 2000
+  },
+  "培育_结束确认": {
+    "recognition": "OCR",
+    "expected": [
+      "培育結束確認",
+      "技能Pt"
+    ],
+    "roi": [
+      0,
+      60,
+      720,
+      320
+    ],
+    "action": "DoNothing",
+    "next": [
+      "培育_点结束"
+    ],
+    "timeout": 30000
+  },
+  "培育_点结束": {
+    "recognition": "DirectHit",
+    "action": "Click",
+    "target": [
+      520,
+      1075,
+      2,
+      2
+    ],
+    "next": [
+      "培育_结束弹窗"
+    ],
+    "post_delay": 1500
+  },
+  "培育_结束弹窗": {
+    "recognition": "OCR",
+    "expected": [
+      "確定要結束培育嗎"
+    ],
+    "action": "Click",
+    "target": [
+      516,
+      749,
+      2,
+      2
+    ],
+    "next": [
+      "培育_技能进化"
+    ],
+    "timeout": 20000,
+    "post_delay": 2000
+  },
+  "培育_技能进化": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇劇本技能進化",
+      "尚可選擇",
+      "無法選擇更多"
+    ],
+    "action": "Click",
+    "target": [
+      65,
+      318,
+      2,
+      2
+    ],
+    "next": [
+      "培育_技能进化2"
+    ],
+    "timeout": 30000,
+    "post_delay": 800
+  },
+  "培育_技能进化2": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇劇本技能進化",
+      "尚可選擇",
+      "無法選擇更多"
+    ],
+    "action": "Click",
+    "target": [
+      65,
+      772,
+      2,
+      2
+    ],
+    "next": [
+      "培育_技能进化决定"
+    ],
+    "timeout": 20000,
+    "post_delay": 800
+  },
+  "培育_技能进化决定": {
+    "recognition": "OCR",
+    "expected": [
+      "選擇劇本技能進化",
+      "無法選擇更多",
+      "尚可選擇"
+    ],
+    "action": "Click",
+    "target": [
+      516,
+      1183,
+      2,
+      2
+    ],
+    "next": [
+      "培育_确认进化"
+    ],
+    "timeout": 20000,
+    "post_delay": 2000
+  },
+  "培育_确认进化": {
+    "recognition": "OCR",
+    "expected": [
+      "確認技能進化"
+    ],
+    "action": "Click",
+    "target": [
+      516,
+      1183,
+      2,
+      2
+    ],
+    "next": [
+      "培育_进化演出"
+    ],
+    "timeout": 20000,
+    "post_delay": 2500
+  },
+  "培育_进化演出": {
+    "recognition": "OCR",
+    "expected": [
+      "技能進化",
+      "TAP"
+    ],
+    "action": "Click",
+    "target": [
+      360,
+      900,
+      2,
+      2
+    ],
+    "next": [
+      "培育_等级"
+    ],
+    "timeout": 8000,
+    "on_error": [
+      "培育_等级"
+    ],
+    "post_delay": 3000
+  },
+  "培育_等级": {
+    "recognition": "OCR",
+    "expected": [
+      "培育等級",
+      "RANK",
+      "評價分數"
+    ],
+    "action": "Click",
+    "target": [
+      360,
+      1145,
+      2,
+      2
+    ],
+    "next": [
+      "培育_因子"
+    ],
+    "timeout": 60000,
+    "post_delay": 2500
+  },
+  "培育_因子": {
+    "recognition": "OCR",
+    "expected": [
+      "因子獲得"
+    ],
+    "action": "Click",
+    "target": [
+      515,
+      1183,
+      2,
+      2
+    ],
+    "next": [
+      "培育_确认因子"
+    ],
+    "timeout": 30000,
+    "post_delay": 1500
+  },
+  "培育_确认因子": {
+    "recognition": "OCR",
+    "expected": [
+      "確認獲得因子"
+    ],
+    "action": "Click",
+    "target": [
+      516,
+      1183,
+      2,
+      2
+    ],
+    "next": [
+      "培育_详情"
+    ],
+    "timeout": 20000,
+    "post_delay": 2500
+  },
+  "培育_详情": {
+    "recognition": "OCR",
+    "expected": [
+      "賽馬娘詳情",
+      "赛馬娘詳情"
+    ],
+    "action": "Click",
+    "target": [
+      360,
+      1173,
+      2,
+      2
+    ],
+    "next": [
+      "培育_历代"
+    ],
+    "timeout": 30000,
+    "post_delay": 2000
+  },
+  "培育_历代": {
+    "recognition": "OCR",
+    "expected": [
+      "歷代評價分數",
+      "历代評價分數"
+    ],
+    "action": "Click",
+    "target": [
+      360,
+      1145,
+      2,
+      2
+    ],
+    "next": [
+      "培育_结果页"
+    ],
+    "timeout": 20000,
+    "post_delay": 2000
+  },
+  "培育_结果页": {
+    "recognition": "OCR",
+    "expected": [
+      "主要獲勝經歷",
+      "統計成績"
+    ],
+    "action": "Click",
+    "target": [
+      360,
+      1160,
+      2,
+      2
+    ],
+    "next": [
+      "培育_报酬1"
+    ],
+    "timeout": 20000,
+    "post_delay": 2500
+  },
+  "培育_报酬1": {
+    "recognition": "OCR",
+    "expected": [
+      "親密度",
+      "親密度等級"
+    ],
+    "action": "Click",
+    "target": [
+      360,
+      1177,
+      2,
+      2
+    ],
+    "next": [
+      "培育_报酬2"
+    ],
+    "timeout": 20000,
+    "post_delay": 2000
+  },
+  "培育_报酬2": {
+    "recognition": "OCR",
+    "expected": [
+      "支援Pt",
+      "獲得道具",
+      "累計粉絲數"
+    ],
+    "action": "Click",
+    "target": [
+      360,
+      1177,
+      2,
+      2
+    ],
+    "next": [
+      "培育_结束页"
+    ],
+    "timeout": 20000,
+    "post_delay": 2000
+  },
+  "培育_结束页": {
+    "recognition": "OCR",
+    "expected": [
+      "前往主頁面",
+      "再次培育",
+      "辛苦了"
+    ],
+    "action": "Click",
+    "target": [
+      200,
+      918,
+      2,
+      2
+    ],
+    "next": [
+      "回到主页面"
+    ],
+    "timeout": 20000,
+    "post_delay": 2000
+  },
+  "培育_关引导": {
+    "recognition": "OCR",
+    "expected": [
+      "訓練員引導",
+      "训练員引導"
+    ],
+    "roi": [
+      0,
+      40,
+      720,
+      120
+    ],
+    "action": "Click",
+    "target": [
+      200,
+      1177,
+      2,
+      2
+    ],
+    "next": [
+      "培育_前往培育"
+    ],
+    "timeout": 6000,
+    "on_error": [
+      "培育_前往培育"
+    ],
+    "post_delay": 1200
+  },
+  "培育_关弹窗": {
+    "recognition": "OCR",
+    "expected": [
+      "歡迎來到",
+      "DESIGN YOUR ISLAND",
+      "活動舉辦中",
+      "舉辦中"
+    ],
+    "roi": [
+      40,
+      90,
+      640,
+      130
+    ],
+    "action": "Click",
+    "target": [
+      356,
+      1077,
+      2,
+      2
+    ],
+    "next": [
+      "培育_选择剧本"
+    ],
+    "post_delay": 900,
+    "max_hit": 3
+  }
+}

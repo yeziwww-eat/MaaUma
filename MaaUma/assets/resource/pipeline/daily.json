@@ -1,0 +1,277 @@
+{
+    "日常_领取礼物": {
+        "next": [
+            "礼物_点图标"
+        ],
+        "timeout": 2500,
+        "on_error": [
+            "[JumpBack]回到主页面"
+        ]
+    },
+    "礼物_点图标": {
+        "recognition": "TemplateMatch",
+        "template": "icon_gift.png",
+        "threshold": 0.85,
+        "action": "Click",
+        "next": [
+            "礼物_一併領取",
+            "礼物_关闭面板"
+        ],
+        "timeout": 8000
+    },
+    "礼物_一併領取": {
+        "recognition": "TemplateMatch",
+        "template": "gift_btn_claim_all.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "next": [
+            "礼物_领取结果关闭",
+            "礼物_关闭面板"
+        ],
+        "timeout": 5000,
+        "post_delay": 300
+    },
+    "礼物_领取结果关闭": {
+        "recognition": "TemplateMatch",
+        "template": "common_btn_close_white.png",
+        "threshold": 0.85,
+        "action": "Click",
+        "next": [
+            "礼物_关闭面板"
+        ],
+        "post_delay": 300
+    },
+    "礼物_关闭面板": {
+        "recognition": "TemplateMatch",
+        "template": "gift_btn_close.png",
+        "threshold": 0.9,
+        "action": "Click",
+        "next": [],
+        "post_delay": 300
+    },
+    "日常_领取任务奖励": {
+        "next": [
+            "任务_点图标"
+        ],
+        "timeout": 2500,
+        "on_error": [
+            "[JumpBack]回到主页面"
+        ]
+    },
+    "任务_点图标": {
+        "recognition": "TemplateMatch",
+        "template": "icon_mission.png",
+        "threshold": 0.85,
+        "action": "Click",
+        "next": [
+            "任务_领每日"
+        ],
+        "timeout": 8000,
+        "post_delay": 1200
+    },
+    "任务_领每日": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            1105,
+            2,
+            2
+        ],
+        "next": [
+            "任务_关结果1",
+            "任务_选主要"
+        ],
+        "post_delay": 1200
+    },
+    "任务_关结果1": {
+        "recognition": "OCR",
+        "expected": [
+            "關閉",
+            "關闲",
+            "關 閉"
+        ],
+        "roi": [
+            0,
+            550,
+            720,
+            650
+        ],
+        "action": "Click",
+        "next": [
+            "任务_选主要"
+        ],
+        "timeout": 3000,
+        "post_delay": 600
+    },
+    "任务_选主要": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            265,
+            485,
+            2,
+            2
+        ],
+        "next": [
+            "任务_领主要"
+        ],
+        "post_delay": 1000
+    },
+    "任务_领主要": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            1105,
+            2,
+            2
+        ],
+        "next": [
+            "任务_关结果2",
+            "任务_选稱號"
+        ],
+        "post_delay": 1200
+    },
+    "任务_关结果2": {
+        "recognition": "OCR",
+        "expected": [
+            "關閉",
+            "關闲",
+            "關 閉"
+        ],
+        "roi": [
+            0,
+            550,
+            720,
+            650
+        ],
+        "action": "Click",
+        "next": [
+            "任务_选稱號"
+        ],
+        "timeout": 3000,
+        "post_delay": 600
+    },
+    "任务_选稱號": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            460,
+            485,
+            2,
+            2
+        ],
+        "next": [
+            "任务_领稱號"
+        ],
+        "post_delay": 1000
+    },
+    "任务_领稱號": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            1105,
+            2,
+            2
+        ],
+        "next": [
+            "任务_关结果3",
+            "任务_选限定"
+        ],
+        "post_delay": 1200
+    },
+    "任务_关结果3": {
+        "recognition": "OCR",
+        "expected": [
+            "關閉",
+            "關闲",
+            "關 閉"
+        ],
+        "roi": [
+            0,
+            550,
+            720,
+            650
+        ],
+        "action": "Click",
+        "next": [
+            "任务_选限定"
+        ],
+        "timeout": 3000,
+        "post_delay": 600
+    },
+    "任务_选限定": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            645,
+            485,
+            2,
+            2
+        ],
+        "next": [
+            "任务_领限定"
+        ],
+        "post_delay": 1000
+    },
+    "任务_领限定": {
+        "recognition": "DirectHit",
+        "action": "Click",
+        "target": [
+            360,
+            1105,
+            2,
+            2
+        ],
+        "next": [
+            "任务_关结果4",
+            "任务_返回"
+        ],
+        "post_delay": 1200
+    },
+    "任务_关结果4": {
+        "recognition": "OCR",
+        "expected": [
+            "關閉",
+            "關闲",
+            "關 閉"
+        ],
+        "roi": [
+            0,
+            550,
+            720,
+            650
+        ],
+        "action": "Click",
+        "next": [
+            "任务_返回"
+        ],
+        "timeout": 3000,
+        "post_delay": 600
+    },
+    "任务_返回": {
+        "recognition": "OCR",
+        "expected": [
+            "返回",
+            "返"
+        ],
+        "roi": [
+            10,
+            1050,
+            190,
+            140
+        ],
+        "action": "Click",
+        "next": [],
+        "timeout": 5000,
+        "post_delay": 800
+    },
+    "日常_记录资源": {
+        "recognition": "DirectHit",
+        "action": "Custom",
+        "custom_action": "记录资源",
+        "next": []
+    }
+}

@@ -1,0 +1,169 @@
+{
+  "回到主页面": {
+    "recognition": "DirectHit",
+    "action": "DoNothing",
+    "next": [
+      "通用_取消资源回复",
+      "通用_离开转蛋",
+      "主页面_已到达",
+      "通用_关闭白色按钮",
+      "通用_关闭文字按钮",
+      "通用_点返回",
+      "通用_点底栏主页面",
+      "通用_等待加载"
+    ],
+    "timeout": 2000,
+    "on_error": [
+      "回到主页面_重试"
+    ],
+    "max_hit": 30
+  },
+  "回到主页面_重试": {
+    "next": [
+      "回到主页面"
+    ],
+    "post_delay": 600
+  },
+  "主页面_已到达": {
+    "recognition": "OCR",
+    "expected": [
+      "培育"
+    ],
+    "roi": [
+      430,
+      1040,
+      220,
+      120
+    ],
+    "action": "DoNothing",
+    "next": []
+  },
+  "通用_关闭白色按钮": {
+    "recognition": "TemplateMatch",
+    "template": "common_btn_close_white.png",
+    "threshold": 0.85,
+    "action": "Click",
+    "next": [
+      "回到主页面"
+    ],
+    "post_delay": 300
+  },
+  "通用_关闭文字按钮": {
+    "recognition": "OCR",
+    "expected": [
+      "關閉"
+    ],
+    "roi": [
+      80,
+      700,
+      560,
+      500
+    ],
+    "action": "Click",
+    "next": [
+      "回到主页面"
+    ],
+    "post_delay": 300,
+    "doc": "通用兜底：只点「關閉」。**不要**把「確定/確認」加回来——消耗类确认框（將消耗15TP…確定要繼續嗎）的按钮也叫「確定」，点下去就等于替用户花了资源。"
+  },
+  "通用_点返回": {
+    "recognition": "TemplateMatch",
+    "template": "common_btn_back.png",
+    "threshold": 0.85,
+    "action": "Click",
+    "next": [
+      "回到主页面"
+    ],
+    "post_delay": 300
+  },
+  "通用_点底栏主页面": {
+    "recognition": "OCR",
+    "expected": [
+      "主頁面"
+    ],
+    "roi": [
+      240,
+      1200,
+      240,
+      80
+    ],
+    "action": "Click",
+    "target": [
+      355,
+      1245,
+      2,
+      2
+    ],
+    "next": [
+      "回到主页面"
+    ],
+    "post_delay": 500
+  },
+  "通用_等待加载": {
+    "recognition": "OCR",
+    "expected": [
+      "Connecting",
+      "下載中",
+      "Now Loading",
+      "Loading"
+    ],
+    "action": "DoNothing",
+    "post_delay": 2500,
+    "next": [
+      "回到主页面"
+    ]
+  },
+  "通用_取消资源回复": {
+    "recognition": "OCR",
+    "expected": [
+      "確定要回復嗎",
+      "RP不足",
+      "TP不足",
+      "寶石不足"
+    ],
+    "roi": [
+      60,
+      400,
+      600,
+      560
+    ],
+    "action": "Click",
+    "target": [
+      200,
+      833,
+      2,
+      2
+    ],
+    "next": [
+      "回到主页面"
+    ],
+    "timeout": 3000,
+    "post_delay": 500
+  },
+  "通用_离开转蛋": {
+    "recognition": "OCR",
+    "expected": [
+      "轉蛋詳情",
+      "1日1次限定",
+      "培育賽馬娘詳情"
+    ],
+    "roi": [
+      300,
+      20,
+      420,
+      120
+    ],
+    "action": "Click",
+    "target": [
+      355,
+      1245,
+      2,
+      2
+    ],
+    "post_delay": 1200,
+    "next": [
+      "回到主页面"
+    ],
+    "timeout": 3000
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "character_protection_registry/1",
+  "coverage_complete": false,
+  "entries": [
+    {
+      "path": "_research/feature-evidence/live390/character-chain.json",
+      "sha256": "589a1a6f6ae25fecd5f57e112afd3a49a808b1035d2f49915535842b1ad38cb1",
+      "identity": {
+        "schema": "character_chain/1",
+        "character": "大樹快車",
+        "run_id": "character-scan390"
+      }
+    },
+    {
+      "path": "_research/feature-evidence/live391/character-chain.json",
+      "sha256": "49b8e07e7c18320793d52a33de1cb68f56cf16a078d825eb35c3e762e0c75d82",
+      "identity": {
+        "schema": "character_chain/1",
+        "character": "大和赤驥",
+        "run_id": "character-scan390"
+      }
+    },
+    {
+      "path": "_research/feature-evidence/live393/batch/character-002/story.json",
+      "sha256": "06b10a99813f4f080592bf92345470dad02574a2f726734d991cddf4647b72d8",
+      "identity": {
+        "schema": "character_chain/1",
+        "character": "草上飛",
+        "run_id": "character-scan390"
+      }
+    },
+    {
+      "path": "_research/feature-evidence/live291/manual-story-unresolved291.json",
+      "sha256": "bceb7ea8a1a19abe29c9250c965cb93abcb05c8a1d19434e4b58bc9765b929c3",
+      "identity": {
+        "kind": "manual_story_probe",
+        "target": "part1.chapter1.episode1"
+      }
+    },
+    {
+      "path": "_research/feature-evidence/live340/validation-story.sqlite3",
+      "sha256": "0e36a9af46d6bcf91469c058d0afe57711c8939055d9068670f6c0a3e3116ce5",
+      "identity": {
+        "schema": "story_queue/3",
+        "queue_id": "adc21fa4e04941429cf4d219049b374b",
+        "snapshot_sha256": "2cafaf60899a016a798fc743a7ed8b7ff62acc3b7e37c9a9c0bb7d62f9abd813",
+        "characters": [
+          "伏特加"
+        ]
+      }
+    }
+  ],
+  "unresolved_sources": [
+    {
+      "reason": "旧伏特加未决在历史入口中被排除，但原未决动作身份尚未定位；live340已完成第6话不能替代它。",
+      "reference": "_research/feature-evidence/live391/run_next_character.py",
+      "sha256": "4b24d65c7f0635ab63e15f4e5470af3a89007f557b85c4ec126aae58d9871b39"
+    }
+  ]
+}

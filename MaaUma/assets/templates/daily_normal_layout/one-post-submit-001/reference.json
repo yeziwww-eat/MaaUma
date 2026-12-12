@@ -1,0 +1,52 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "286,390,145,45": {
+      "bytes": 7399,
+      "crop": "286-390-145-45.png",
+      "sha256": "bfbc44bd09ad30f98d6c30ee10153d6c83757a8ec127d5890b0cbc272d244c4e",
+      "shape": [
+        45,
+        145,
+        3
+      ]
+    },
+    "35,109,325,31": {
+      "bytes": 8471,
+      "crop": "35-109-325-31.png",
+      "sha256": "ea0538af0877acad2e4f34809a422b091d46794a4aee80eac6c39c2b8cd23cd6",
+      "shape": [
+        31,
+        325,
+        3
+      ]
+    },
+    "397,794,224,78": {
+      "bytes": 12783,
+      "crop": "397-794-224-78.png",
+      "sha256": "9e25c0d60d9f03893c80a9e2b8da6106e81cef1db5654ed8f7fe975e12f05e4e",
+      "shape": [
+        78,
+        224,
+        3
+      ]
+    },
+    "92,65,225,40": {
+      "bytes": 7082,
+      "crop": "92-65-225-40.png",
+      "sha256": "3c371ec214b00ad91e5552261ded72eb55cbb1c964d92a8ddf287c47c5f9c735",
+      "shape": [
+        40,
+        225,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_debug/daily-normal-experiment/2026-12-07/normal-one-ticket/post-submit-001.png",
+  "source_sha256": "a21f9c19eb93cbf67079880f50756282d801d3317751275da867dea565c956b0"
+}

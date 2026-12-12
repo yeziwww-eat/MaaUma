@@ -1,0 +1,3702 @@
+{
+  "schema": "shop_catalog_audit/1",
+  "can_submit": false,
+  "catalog_complete": false,
+  "shops": {
+    "friend": {
+      "original_rows": 52,
+      "classification_counts": {
+        "grouped": 29,
+        "pending": 10,
+        "excluded": 13
+      },
+      "row_partition_verified": true,
+      "original_rows_with_sha": [
+        {
+          "row_ref": "friend/0/0",
+          "sha256": "7386dd0e0b1461f0a70b0c65a0cd624b028aa9a4e7eff51929c01dd4cab89887",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/0/1",
+          "sha256": "7386dd0e0b1461f0a70b0c65a0cd624b028aa9a4e7eff51929c01dd4cab89887",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/1/0",
+          "sha256": "a8a31381294a40cbac823806ce53939f9d30b32bbb0f483790c50df0cbbd5ff0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/1/1",
+          "sha256": "a8a31381294a40cbac823806ce53939f9d30b32bbb0f483790c50df0cbbd5ff0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/1/2",
+          "sha256": "a8a31381294a40cbac823806ce53939f9d30b32bbb0f483790c50df0cbbd5ff0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/2/0",
+          "sha256": "5e38b4e31613551e31ed7976c419e8f87c4d4b871430d7a10f05b90f0a00cd57",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/2/1",
+          "sha256": "5e38b4e31613551e31ed7976c419e8f87c4d4b871430d7a10f05b90f0a00cd57",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/2/2",
+          "sha256": "5e38b4e31613551e31ed7976c419e8f87c4d4b871430d7a10f05b90f0a00cd57",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/3/0",
+          "sha256": "8e1bfdac1a609f714c5d4bf3ef61c4e7dad7f2da161185eeafce9364ca679080",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/3/1",
+          "sha256": "8e1bfdac1a609f714c5d4bf3ef61c4e7dad7f2da161185eeafce9364ca679080",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/3/2",
+          "sha256": "8e1bfdac1a609f714c5d4bf3ef61c4e7dad7f2da161185eeafce9364ca679080",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/4/1",
+          "sha256": "cf35ae362f821e7ec7e7fcadd78c1aaddf2f1756c4086282c2738d6606643426",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/4/2",
+          "sha256": "cf35ae362f821e7ec7e7fcadd78c1aaddf2f1756c4086282c2738d6606643426",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/9/1",
+          "sha256": "b52d11eff11b4458f56a28f2ea777aea1a1d1f1166328a2392e248bd41192181",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/10/0",
+          "sha256": "67c9dba1556de63e323adbcf91038a0bc8083167b4eb940aa2ffefdc78261e79",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/11/0",
+          "sha256": "eea5fbb030781f191e1418a85b9231591aeb7aab66a8a29a5357f3a468cba076",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/12/0",
+          "sha256": "ccdc7a696c3f736e565aa72221aa022a54586db4ec4aec499b458cb93391c4c2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/13/0",
+          "sha256": "22e3ff0daac9b33e69efa3174bb7fc943109f32ca3a365c0dae90962c456a9af",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/14/0",
+          "sha256": "74382c34c660e9135b374edb746f8d481682bdefaef29eea1fc4d31c18fe4e85",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/15/0",
+          "sha256": "9b92fa5ede02c850a5980b295ef53496b6c3cf783407fac2b828971f6f77b905",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/16/0",
+          "sha256": "ccfd49c67c6084a0adb624f640f899921213f93319c3ab2456c2efa72514300d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/9/2",
+          "sha256": "b52d11eff11b4458f56a28f2ea777aea1a1d1f1166328a2392e248bd41192181",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/10/1",
+          "sha256": "67c9dba1556de63e323adbcf91038a0bc8083167b4eb940aa2ffefdc78261e79",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/11/1",
+          "sha256": "eea5fbb030781f191e1418a85b9231591aeb7aab66a8a29a5357f3a468cba076",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/12/1",
+          "sha256": "ccdc7a696c3f736e565aa72221aa022a54586db4ec4aec499b458cb93391c4c2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/13/1",
+          "sha256": "22e3ff0daac9b33e69efa3174bb7fc943109f32ca3a365c0dae90962c456a9af",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/14/1",
+          "sha256": "74382c34c660e9135b374edb746f8d481682bdefaef29eea1fc4d31c18fe4e85",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/15/1",
+          "sha256": "9b92fa5ede02c850a5980b295ef53496b6c3cf783407fac2b828971f6f77b905",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/16/1",
+          "sha256": "ccfd49c67c6084a0adb624f640f899921213f93319c3ab2456c2efa72514300d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "friend/0/2",
+          "sha256": "7386dd0e0b1461f0a70b0c65a0cd624b028aa9a4e7eff51929c01dd4cab89887",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/4/0",
+          "sha256": "cf35ae362f821e7ec7e7fcadd78c1aaddf2f1756c4086282c2738d6606643426",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/5/0",
+          "sha256": "87c43b14a1b47cc6da69a381554fbc68a7b052c68fcee2e39edc3b29fca0b35b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p5-67d5bc3f9f.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/10/2",
+          "sha256": "67c9dba1556de63e323adbcf91038a0bc8083167b4eb940aa2ffefdc78261e79",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/11/2",
+          "sha256": "eea5fbb030781f191e1418a85b9231591aeb7aab66a8a29a5357f3a468cba076",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/12/2",
+          "sha256": "ccdc7a696c3f736e565aa72221aa022a54586db4ec4aec499b458cb93391c4c2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/13/2",
+          "sha256": "22e3ff0daac9b33e69efa3174bb7fc943109f32ca3a365c0dae90962c456a9af",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/14/2",
+          "sha256": "74382c34c660e9135b374edb746f8d481682bdefaef29eea1fc4d31c18fe4e85",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/15/2",
+          "sha256": "9b92fa5ede02c850a5980b295ef53496b6c3cf783407fac2b828971f6f77b905",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/16/2",
+          "sha256": "ccfd49c67c6084a0adb624f640f899921213f93319c3ab2456c2efa72514300d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "friend/4/3",
+          "sha256": "cf35ae362f821e7ec7e7fcadd78c1aaddf2f1756c4086282c2738d6606643426",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/5/1",
+          "sha256": "87c43b14a1b47cc6da69a381554fbc68a7b052c68fcee2e39edc3b29fca0b35b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p5-67d5bc3f9f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/5/2",
+          "sha256": "87c43b14a1b47cc6da69a381554fbc68a7b052c68fcee2e39edc3b29fca0b35b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p5-67d5bc3f9f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/6/0",
+          "sha256": "e18dbf2135571cd8a071ecb31b3edd0c4a94ac5f233c7d9300485c2eb3a15cb3",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p6-9a19d6debb.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/6/1",
+          "sha256": "e18dbf2135571cd8a071ecb31b3edd0c4a94ac5f233c7d9300485c2eb3a15cb3",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p6-9a19d6debb.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/6/2",
+          "sha256": "e18dbf2135571cd8a071ecb31b3edd0c4a94ac5f233c7d9300485c2eb3a15cb3",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p6-9a19d6debb.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/7/0",
+          "sha256": "e78b13d8f1a825be845a3831bd5c22bcfb2fd4ad0543dac67c01fff17d4bf75b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p7-8ad0044583.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/7/1",
+          "sha256": "e78b13d8f1a825be845a3831bd5c22bcfb2fd4ad0543dac67c01fff17d4bf75b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p7-8ad0044583.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/7/2",
+          "sha256": "e78b13d8f1a825be845a3831bd5c22bcfb2fd4ad0543dac67c01fff17d4bf75b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p7-8ad0044583.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/8/0",
+          "sha256": "6d6266b6283d95b84c9f4c0c3ddbce477972f54dfd88a2449c222beb091cf955",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p8-37bdaa0383.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/8/1",
+          "sha256": "6d6266b6283d95b84c9f4c0c3ddbce477972f54dfd88a2449c222beb091cf955",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p8-37bdaa0383.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/8/2",
+          "sha256": "6d6266b6283d95b84c9f4c0c3ddbce477972f54dfd88a2449c222beb091cf955",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p8-37bdaa0383.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "friend/9/0",
+          "sha256": "b52d11eff11b4458f56a28f2ea777aea1a1d1f1166328a2392e248bd41192181",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png",
+          "classification": "excluded"
+        }
+      ],
+      "unresolved_rows": [
+        {
+          "row_ref": "friend/4/0",
+          "sha256": "cf35ae362f821e7ec7e7fcadd78c1aaddf2f1756c4086282c2738d6606643426",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "friend/5/0",
+          "sha256": "87c43b14a1b47cc6da69a381554fbc68a7b052c68fcee2e39edc3b29fca0b35b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p5-67d5bc3f9f.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "friend/10/2",
+          "sha256": "67c9dba1556de63e323adbcf91038a0bc8083167b4eb940aa2ffefdc78261e79",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "friend/11/2",
+          "sha256": "eea5fbb030781f191e1418a85b9231591aeb7aab66a8a29a5357f3a468cba076",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "friend/12/2",
+          "sha256": "ccdc7a696c3f736e565aa72221aa022a54586db4ec4aec499b458cb93391c4c2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "friend/13/2",
+          "sha256": "22e3ff0daac9b33e69efa3174bb7fc943109f32ca3a365c0dae90962c456a9af",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "friend/14/2",
+          "sha256": "74382c34c660e9135b374edb746f8d481682bdefaef29eea1fc4d31c18fe4e85",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "friend/15/2",
+          "sha256": "9b92fa5ede02c850a5980b295ef53496b6c3cf783407fac2b828971f6f77b905",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "friend/16/2",
+          "sha256": "ccfd49c67c6084a0adb624f640f899921213f93319c3ab2456c2efa72514300d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png",
+          "status": "read"
+        }
+      ],
+      "historical_resolution_binding_unknown": [
+        {
+          "row_ref": "friend/0/2",
+          "sha256": "7386dd0e0b1461f0a70b0c65a0cd624b028aa9a4e7eff51929c01dd4cab89887",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        }
+      ],
+      "resolved_rows": [],
+      "candidate_count": 16,
+      "display_item_count": 16,
+      "candidate_identity_unknown": [],
+      "missing_quantity_per_unit": [
+        "support_winning_dream",
+        "support_special_dreamers",
+        "observed_62ce4909b566f08f2513",
+        "observed_9ee3e44ce962b18fa3d6",
+        "support_balliamo",
+        "support_meisho_doto_school",
+        "observed_077806832f3e1f21ed7f",
+        "observed_4d6e1c48fa12e0996b1b",
+        "support_points",
+        "support_u_and_me"
+      ],
+      "missing_historical_price": [],
+      "traversal": {
+        "status": "unknown",
+        "endpoint_observation": "text_viewport_unchanged_after_scroll",
+        "source": "_research/feature-evidence/live347/final-validation.json",
+        "note": "文本滚动不变只证明历史终点观察，不证明连续覆盖或锁卡SKU"
+      },
+      "current_stock": "unknown",
+      "period": "unknown",
+      "currency": "unknown",
+      "gaps": [
+        "current_stock_unknown",
+        "execution_period_unknown",
+        "execution_currency_unknown",
+        "sku_completeness_unproven",
+        "continuous_traversal_unknown",
+        "original_rows_unresolved",
+        "historical_resolution_binding_unknown",
+        "quantity_per_unit_unknown"
+      ],
+      "errors": [],
+      "catalog_complete": false,
+      "can_submit": false
+    },
+    "trainer": {
+      "original_rows": 70,
+      "classification_counts": {
+        "grouped": 28,
+        "pending": 1,
+        "excluded": 41
+      },
+      "row_partition_verified": true,
+      "original_rows_with_sha": [
+        {
+          "row_ref": "trainer/4/0",
+          "sha256": "047d4d19bf2d5bab5ed121af1a02fbe60f222c44965188ef18c6ce711db7ee48",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p3-ffff13ce53.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/5/0",
+          "sha256": "f0f1d5c5741c66092225c43931652338d783a700d13d965348104eb15410e6ef",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/5/1",
+          "sha256": "f0f1d5c5741c66092225c43931652338d783a700d13d965348104eb15410e6ef",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/5/2",
+          "sha256": "f0f1d5c5741c66092225c43931652338d783a700d13d965348104eb15410e6ef",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/6/0",
+          "sha256": "c6e03bd4fbcdfa6f50875eb57231cf1db88c9f3fa87af484814166fe1bb61e4e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/6/1",
+          "sha256": "c6e03bd4fbcdfa6f50875eb57231cf1db88c9f3fa87af484814166fe1bb61e4e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/6/2",
+          "sha256": "c6e03bd4fbcdfa6f50875eb57231cf1db88c9f3fa87af484814166fe1bb61e4e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/7/0",
+          "sha256": "73a21f525868fd756c5a9444503cac027fa983822ea13d179bcae755d5fcb7db",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/7/1",
+          "sha256": "73a21f525868fd756c5a9444503cac027fa983822ea13d179bcae755d5fcb7db",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/21/2",
+          "sha256": "d8668ab9034b68d8c868a3c4e4351ef42b52d7460d4f88f8073d64ed222b0310",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p5-3a1d6b6108.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/22/0",
+          "sha256": "d76eb730082ea9afb0f3e7dd00191287d8d649d80344b57a3c3ae07d5a7b47ba",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/22/1",
+          "sha256": "d76eb730082ea9afb0f3e7dd00191287d8d649d80344b57a3c3ae07d5a7b47ba",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/22/2",
+          "sha256": "d76eb730082ea9afb0f3e7dd00191287d8d649d80344b57a3c3ae07d5a7b47ba",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/23/0",
+          "sha256": "5ef840b0f78f47356857dc6affb9f63196ced11f98a8621580cf8fd53f6bcc78",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/24/0",
+          "sha256": "b36acf60eeb929b62a4e113ac01dfa5fe2d6151540ac1255971c158bd23f857a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/25/0",
+          "sha256": "d5226b1491d17cd98c53ffa8086027ac08e4d2673ad2379a96cec85988266d0a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/26/0",
+          "sha256": "61551af67f4699c64c7dbe974baf143284d4caa31aed2a3a5662dc30187d36c6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/27/0",
+          "sha256": "f08ce20268a344e36b5b2969742ec11a14a1d259d64595a5fcda724afc8df705",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/23/1",
+          "sha256": "5ef840b0f78f47356857dc6affb9f63196ced11f98a8621580cf8fd53f6bcc78",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/24/1",
+          "sha256": "b36acf60eeb929b62a4e113ac01dfa5fe2d6151540ac1255971c158bd23f857a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/25/1",
+          "sha256": "d5226b1491d17cd98c53ffa8086027ac08e4d2673ad2379a96cec85988266d0a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/26/1",
+          "sha256": "61551af67f4699c64c7dbe974baf143284d4caa31aed2a3a5662dc30187d36c6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/27/1",
+          "sha256": "f08ce20268a344e36b5b2969742ec11a14a1d259d64595a5fcda724afc8df705",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/23/2",
+          "sha256": "5ef840b0f78f47356857dc6affb9f63196ced11f98a8621580cf8fd53f6bcc78",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/24/2",
+          "sha256": "b36acf60eeb929b62a4e113ac01dfa5fe2d6151540ac1255971c158bd23f857a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/25/2",
+          "sha256": "d5226b1491d17cd98c53ffa8086027ac08e4d2673ad2379a96cec85988266d0a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/26/2",
+          "sha256": "61551af67f4699c64c7dbe974baf143284d4caa31aed2a3a5662dc30187d36c6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/27/2",
+          "sha256": "f08ce20268a344e36b5b2969742ec11a14a1d259d64595a5fcda724afc8df705",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "trainer/14/1",
+          "sha256": "1b615432e67a1dcc928f7d41ef6a248d119dac1df9e104c8dd03e587f5adc23b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p13-5447596ac1.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "trainer/7/2",
+          "sha256": "73a21f525868fd756c5a9444503cac027fa983822ea13d179bcae755d5fcb7db",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/8/0",
+          "sha256": "3e3bbcdaa0d7dd3bede0665289e4d2c2b11b4b2f269706a8ebca4addb755dfa6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p7-373d627610.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/8/1",
+          "sha256": "3e3bbcdaa0d7dd3bede0665289e4d2c2b11b4b2f269706a8ebca4addb755dfa6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p7-373d627610.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/8/2",
+          "sha256": "3e3bbcdaa0d7dd3bede0665289e4d2c2b11b4b2f269706a8ebca4addb755dfa6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p7-373d627610.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/9/0",
+          "sha256": "a20a5614a15e3dd0226ae11fd3962c339872f7b21da2fd4e5e21b12d5d0f9abd",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p8-925fb08c37.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/9/1",
+          "sha256": "a20a5614a15e3dd0226ae11fd3962c339872f7b21da2fd4e5e21b12d5d0f9abd",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p8-925fb08c37.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/9/2",
+          "sha256": "a20a5614a15e3dd0226ae11fd3962c339872f7b21da2fd4e5e21b12d5d0f9abd",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p8-925fb08c37.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/10/0",
+          "sha256": "81f6964e9a81dbf49a21e8034bbcf0ad4d1b2208c55c1560ac3870855c518547",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p9-cb63c11707.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/10/1",
+          "sha256": "81f6964e9a81dbf49a21e8034bbcf0ad4d1b2208c55c1560ac3870855c518547",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p9-cb63c11707.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/10/2",
+          "sha256": "81f6964e9a81dbf49a21e8034bbcf0ad4d1b2208c55c1560ac3870855c518547",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p9-cb63c11707.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/11/0",
+          "sha256": "d7089eb5734906f7a2c5ec659c6954c92bbc76462f40fb5e67f6ff6df7d351ac",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p10-a920a264c2.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/11/1",
+          "sha256": "d7089eb5734906f7a2c5ec659c6954c92bbc76462f40fb5e67f6ff6df7d351ac",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p10-a920a264c2.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/11/2",
+          "sha256": "d7089eb5734906f7a2c5ec659c6954c92bbc76462f40fb5e67f6ff6df7d351ac",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p10-a920a264c2.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/12/0",
+          "sha256": "cf11fd66eb278467a45b35826a8843ccde97458a0bcdf979ce90caf55e286dc2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p11-db8b3305c0.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/12/1",
+          "sha256": "cf11fd66eb278467a45b35826a8843ccde97458a0bcdf979ce90caf55e286dc2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p11-db8b3305c0.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/12/2",
+          "sha256": "cf11fd66eb278467a45b35826a8843ccde97458a0bcdf979ce90caf55e286dc2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p11-db8b3305c0.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/13/0",
+          "sha256": "07738afe4feb6b70924b85b7f46ff7c5fcad9ee73cf067c7ff6f04620af20ca2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p12-67e81a2436.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/13/1",
+          "sha256": "07738afe4feb6b70924b85b7f46ff7c5fcad9ee73cf067c7ff6f04620af20ca2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p12-67e81a2436.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/13/2",
+          "sha256": "07738afe4feb6b70924b85b7f46ff7c5fcad9ee73cf067c7ff6f04620af20ca2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p12-67e81a2436.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/14/0",
+          "sha256": "1b615432e67a1dcc928f7d41ef6a248d119dac1df9e104c8dd03e587f5adc23b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p13-5447596ac1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/14/2",
+          "sha256": "1b615432e67a1dcc928f7d41ef6a248d119dac1df9e104c8dd03e587f5adc23b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p13-5447596ac1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/15/0",
+          "sha256": "a690cc9113224fb8c09fc570e8aebc382acc91ea711b20e0f97730c06ee6f1c7",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p14-e333fa247f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/15/1",
+          "sha256": "a690cc9113224fb8c09fc570e8aebc382acc91ea711b20e0f97730c06ee6f1c7",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p14-e333fa247f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/15/2",
+          "sha256": "a690cc9113224fb8c09fc570e8aebc382acc91ea711b20e0f97730c06ee6f1c7",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p14-e333fa247f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/16/0",
+          "sha256": "b9f1cf7e6fc51b8b970099f27cf01e1dd9540fc8f930a4858815cd600bc50820",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p0-b1d5c863f1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/16/1",
+          "sha256": "b9f1cf7e6fc51b8b970099f27cf01e1dd9540fc8f930a4858815cd600bc50820",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p0-b1d5c863f1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/16/2",
+          "sha256": "b9f1cf7e6fc51b8b970099f27cf01e1dd9540fc8f930a4858815cd600bc50820",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p0-b1d5c863f1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/17/0",
+          "sha256": "9e27ef06b0c08ad7fb7b34fe1fb2c8ef842a0c1f2ca28406d1032e44777d5ff3",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p1-9f91cb7580.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/17/1",
+          "sha256": "9e27ef06b0c08ad7fb7b34fe1fb2c8ef842a0c1f2ca28406d1032e44777d5ff3",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p1-9f91cb7580.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/17/2",
+          "sha256": "9e27ef06b0c08ad7fb7b34fe1fb2c8ef842a0c1f2ca28406d1032e44777d5ff3",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p1-9f91cb7580.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/18/0",
+          "sha256": "e71a6b919956f07aebcee0647dc782217847ade260f8b62fabf7025b6f1cbd69",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p2-b2846898d1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/18/1",
+          "sha256": "e71a6b919956f07aebcee0647dc782217847ade260f8b62fabf7025b6f1cbd69",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p2-b2846898d1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/18/2",
+          "sha256": "e71a6b919956f07aebcee0647dc782217847ade260f8b62fabf7025b6f1cbd69",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p2-b2846898d1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/19/0",
+          "sha256": "ba674c437d340aa4e86a25804a81ea497b3e1905e515d1f2e5cbe207bad13e82",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p3-878f9ca982.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/19/1",
+          "sha256": "ba674c437d340aa4e86a25804a81ea497b3e1905e515d1f2e5cbe207bad13e82",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p3-878f9ca982.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/19/2",
+          "sha256": "ba674c437d340aa4e86a25804a81ea497b3e1905e515d1f2e5cbe207bad13e82",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p3-878f9ca982.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/20/0",
+          "sha256": "c91a8a1ae6999d371112103458db7528c9f65e7ef3ce2749142b5aa79a93f10f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p4-4d50163a40.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/20/1",
+          "sha256": "c91a8a1ae6999d371112103458db7528c9f65e7ef3ce2749142b5aa79a93f10f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p4-4d50163a40.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/20/2",
+          "sha256": "c91a8a1ae6999d371112103458db7528c9f65e7ef3ce2749142b5aa79a93f10f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p4-4d50163a40.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/21/0",
+          "sha256": "d8668ab9034b68d8c868a3c4e4351ef42b52d7460d4f88f8073d64ed222b0310",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p5-3a1d6b6108.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "trainer/21/1",
+          "sha256": "d8668ab9034b68d8c868a3c4e4351ef42b52d7460d4f88f8073d64ed222b0310",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p5-3a1d6b6108.png",
+          "classification": "excluded"
+        }
+      ],
+      "unresolved_rows": [],
+      "historical_resolution_binding_unknown": [
+        {
+          "row_ref": "trainer/14/1",
+          "sha256": "1b615432e67a1dcc928f7d41ef6a248d119dac1df9e104c8dd03e587f5adc23b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p13-5447596ac1.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        }
+      ],
+      "resolved_rows": [],
+      "candidate_count": 15,
+      "display_item_count": 15,
+      "candidate_identity_unknown": [],
+      "missing_quantity_per_unit": [
+        "observed_47febf722bd92cfdc990",
+        "observed_acf04d22544c9c9ed10f",
+        "observed_4c2038476413dddca34c",
+        "observed_6bfd41884f3010923725",
+        "observed_9d32cf87fbf2cbaab621",
+        "observed_e952bef6d21496d11018",
+        "observed_9d677bc6862af0a19e00",
+        "observed_930a24c163886ae9c55d",
+        "observed_9d2393c61ba8ffd30c50",
+        "observed_7ebcf82fdb7bed3d1e45",
+        "observed_d5b1662185273f6bf7b2",
+        "observed_790f889dbe28a907e17d",
+        "observed_de3dbc799cb640080a1c",
+        "observed_98a257dd337dcbffad77",
+        "observed_4197503fd1624aa8ff39"
+      ],
+      "missing_historical_price": [],
+      "traversal": {
+        "status": "unknown",
+        "endpoint_observation": "text_viewport_unchanged_after_successful_adb_scroll",
+        "source": "_research/feature-evidence/live347/final-validation.json",
+        "note": "文本滚动不变只证明历史终点观察，不证明连续覆盖或锁卡SKU"
+      },
+      "current_stock": "unknown",
+      "period": "unknown",
+      "currency": "unknown",
+      "gaps": [
+        "current_stock_unknown",
+        "execution_period_unknown",
+        "execution_currency_unknown",
+        "sku_completeness_unproven",
+        "continuous_traversal_unknown",
+        "historical_resolution_binding_unknown",
+        "quantity_per_unit_unknown"
+      ],
+      "errors": [],
+      "catalog_complete": false,
+      "can_submit": false
+    },
+    "clover": {
+      "original_rows": 71,
+      "classification_counts": {
+        "grouped": 11,
+        "pending": 7,
+        "excluded": 53
+      },
+      "row_partition_verified": true,
+      "original_rows_with_sha": [
+        {
+          "row_ref": "clover/0/1",
+          "sha256": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/1/1",
+          "sha256": "81a5e1eb1fa64bd5b9a5577726a7632476ac77f3542d1345ef0fcac32fab61f1",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/0/2",
+          "sha256": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/1/2",
+          "sha256": "81a5e1eb1fa64bd5b9a5577726a7632476ac77f3542d1345ef0fcac32fab61f1",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/0/3",
+          "sha256": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/1/3",
+          "sha256": "81a5e1eb1fa64bd5b9a5577726a7632476ac77f3542d1345ef0fcac32fab61f1",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/2/1",
+          "sha256": "b3dbd774983b6ade2819da5fe1b1b6e46820a6ff6d8dd79633de4b209dc4e2ee",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/2/2",
+          "sha256": "b3dbd774983b6ade2819da5fe1b1b6e46820a6ff6d8dd79633de4b209dc4e2ee",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/2/3",
+          "sha256": "b3dbd774983b6ade2819da5fe1b1b6e46820a6ff6d8dd79633de4b209dc4e2ee",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/3/0",
+          "sha256": "7397b682a3e6172100545bd8e1c2c5278b257393f89a173945b5e71f6363d93e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/3/1",
+          "sha256": "7397b682a3e6172100545bd8e1c2c5278b257393f89a173945b5e71f6363d93e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "clover/0/0",
+          "sha256": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "clover/1/0",
+          "sha256": "81a5e1eb1fa64bd5b9a5577726a7632476ac77f3542d1345ef0fcac32fab61f1",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "clover/2/0",
+          "sha256": "b3dbd774983b6ade2819da5fe1b1b6e46820a6ff6d8dd79633de4b209dc4e2ee",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "clover/6/0",
+          "sha256": "b06bb8daa21e64cc639304582cdcae31b27223ca2e44fb299877b154c97f423b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p5-4f66dd662a.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "clover/9/1",
+          "sha256": "92625800ed6a643af8ec53571aba648947c9e6485166ab0a013be9c5dd0f287d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p8-75c5ed7cfb.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "clover/10/0",
+          "sha256": "7635d440040c552c93743eaeacf8210649bf92d90a58b0df745580b208c7c238",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p9-51aab14f37.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "clover/13/0",
+          "sha256": "fcb46f89905b4788e2968c2af01a0d75195f4a333beda1ab469caa8bc2d51f5d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p12-1a317fe02f.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "clover/3/2",
+          "sha256": "7397b682a3e6172100545bd8e1c2c5278b257393f89a173945b5e71f6363d93e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/3/3",
+          "sha256": "7397b682a3e6172100545bd8e1c2c5278b257393f89a173945b5e71f6363d93e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/4/0",
+          "sha256": "39356db49395ac3880e5237a637c1c81fa51cbf9f6d8870f387ddc706a264e31",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p3-e73641ef0c.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/4/1",
+          "sha256": "39356db49395ac3880e5237a637c1c81fa51cbf9f6d8870f387ddc706a264e31",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p3-e73641ef0c.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/4/2",
+          "sha256": "39356db49395ac3880e5237a637c1c81fa51cbf9f6d8870f387ddc706a264e31",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p3-e73641ef0c.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/4/3",
+          "sha256": "39356db49395ac3880e5237a637c1c81fa51cbf9f6d8870f387ddc706a264e31",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p3-e73641ef0c.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/5/0",
+          "sha256": "ea7601811108583feef8d487339c878ae6445280ad32ce13ab2d12d354a79356",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p4-57ea9b4908.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/5/1",
+          "sha256": "ea7601811108583feef8d487339c878ae6445280ad32ce13ab2d12d354a79356",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p4-57ea9b4908.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/5/2",
+          "sha256": "ea7601811108583feef8d487339c878ae6445280ad32ce13ab2d12d354a79356",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p4-57ea9b4908.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/5/3",
+          "sha256": "ea7601811108583feef8d487339c878ae6445280ad32ce13ab2d12d354a79356",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p4-57ea9b4908.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/6/1",
+          "sha256": "b06bb8daa21e64cc639304582cdcae31b27223ca2e44fb299877b154c97f423b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p5-4f66dd662a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/6/2",
+          "sha256": "b06bb8daa21e64cc639304582cdcae31b27223ca2e44fb299877b154c97f423b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p5-4f66dd662a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/6/3",
+          "sha256": "b06bb8daa21e64cc639304582cdcae31b27223ca2e44fb299877b154c97f423b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p5-4f66dd662a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/7/0",
+          "sha256": "1de06bb4a84722d40f5d569dfe364c03722fca8dc2f1a5a86a627fae5d1647a2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p6-90088ddf72.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/7/1",
+          "sha256": "1de06bb4a84722d40f5d569dfe364c03722fca8dc2f1a5a86a627fae5d1647a2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p6-90088ddf72.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/7/2",
+          "sha256": "1de06bb4a84722d40f5d569dfe364c03722fca8dc2f1a5a86a627fae5d1647a2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p6-90088ddf72.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/7/3",
+          "sha256": "1de06bb4a84722d40f5d569dfe364c03722fca8dc2f1a5a86a627fae5d1647a2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p6-90088ddf72.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/8/0",
+          "sha256": "2359ca630d2150d55645a556983bbe8a671593c60ee7e9b3b4f83ec97e02480c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p7-b32c23fbae.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/8/1",
+          "sha256": "2359ca630d2150d55645a556983bbe8a671593c60ee7e9b3b4f83ec97e02480c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p7-b32c23fbae.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/8/2",
+          "sha256": "2359ca630d2150d55645a556983bbe8a671593c60ee7e9b3b4f83ec97e02480c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p7-b32c23fbae.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/8/3",
+          "sha256": "2359ca630d2150d55645a556983bbe8a671593c60ee7e9b3b4f83ec97e02480c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p7-b32c23fbae.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/9/0",
+          "sha256": "92625800ed6a643af8ec53571aba648947c9e6485166ab0a013be9c5dd0f287d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p8-75c5ed7cfb.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/9/2",
+          "sha256": "92625800ed6a643af8ec53571aba648947c9e6485166ab0a013be9c5dd0f287d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p8-75c5ed7cfb.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/10/1",
+          "sha256": "7635d440040c552c93743eaeacf8210649bf92d90a58b0df745580b208c7c238",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p9-51aab14f37.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/10/2",
+          "sha256": "7635d440040c552c93743eaeacf8210649bf92d90a58b0df745580b208c7c238",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p9-51aab14f37.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/10/3",
+          "sha256": "7635d440040c552c93743eaeacf8210649bf92d90a58b0df745580b208c7c238",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p9-51aab14f37.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/11/0",
+          "sha256": "695ca225b6d8f7e713bc813f0df539a43b5e5adf7d17b7db9443ac2ef35eb757",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p10-a47fc33336.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/11/1",
+          "sha256": "695ca225b6d8f7e713bc813f0df539a43b5e5adf7d17b7db9443ac2ef35eb757",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p10-a47fc33336.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/11/2",
+          "sha256": "695ca225b6d8f7e713bc813f0df539a43b5e5adf7d17b7db9443ac2ef35eb757",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p10-a47fc33336.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/11/3",
+          "sha256": "695ca225b6d8f7e713bc813f0df539a43b5e5adf7d17b7db9443ac2ef35eb757",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p10-a47fc33336.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/12/0",
+          "sha256": "61f24b0bd9d25fa5dc18a38c5e46baaf333d72b2f6ab6df22ac29248240d94cf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p11-5ce5b82331.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/12/1",
+          "sha256": "61f24b0bd9d25fa5dc18a38c5e46baaf333d72b2f6ab6df22ac29248240d94cf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p11-5ce5b82331.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/12/2",
+          "sha256": "61f24b0bd9d25fa5dc18a38c5e46baaf333d72b2f6ab6df22ac29248240d94cf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p11-5ce5b82331.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/12/3",
+          "sha256": "61f24b0bd9d25fa5dc18a38c5e46baaf333d72b2f6ab6df22ac29248240d94cf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p11-5ce5b82331.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/13/1",
+          "sha256": "fcb46f89905b4788e2968c2af01a0d75195f4a333beda1ab469caa8bc2d51f5d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p12-1a317fe02f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/13/2",
+          "sha256": "fcb46f89905b4788e2968c2af01a0d75195f4a333beda1ab469caa8bc2d51f5d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p12-1a317fe02f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/13/3",
+          "sha256": "fcb46f89905b4788e2968c2af01a0d75195f4a333beda1ab469caa8bc2d51f5d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p12-1a317fe02f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/14/0",
+          "sha256": "f70ccb2069908c1d984a523bcafd52acd47061d862558e91d5a5cb10473653d2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p13-f5848417dc.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/14/1",
+          "sha256": "f70ccb2069908c1d984a523bcafd52acd47061d862558e91d5a5cb10473653d2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p13-f5848417dc.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/14/2",
+          "sha256": "f70ccb2069908c1d984a523bcafd52acd47061d862558e91d5a5cb10473653d2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p13-f5848417dc.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/14/3",
+          "sha256": "f70ccb2069908c1d984a523bcafd52acd47061d862558e91d5a5cb10473653d2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p13-f5848417dc.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/15/0",
+          "sha256": "cabb155938f15a70c35101cd24680d6645f5a015338118849b49714fc9cb34b0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p14-e6073eff77.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/15/1",
+          "sha256": "cabb155938f15a70c35101cd24680d6645f5a015338118849b49714fc9cb34b0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p14-e6073eff77.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/15/2",
+          "sha256": "cabb155938f15a70c35101cd24680d6645f5a015338118849b49714fc9cb34b0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p14-e6073eff77.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/15/3",
+          "sha256": "cabb155938f15a70c35101cd24680d6645f5a015338118849b49714fc9cb34b0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p14-e6073eff77.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/16/0",
+          "sha256": "225d88d5607786a9a283a88d5365598cb394abc6c086d17c9f257133b80958e6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p15-c9f1c78ade.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/16/1",
+          "sha256": "225d88d5607786a9a283a88d5365598cb394abc6c086d17c9f257133b80958e6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p15-c9f1c78ade.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/16/2",
+          "sha256": "225d88d5607786a9a283a88d5365598cb394abc6c086d17c9f257133b80958e6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p15-c9f1c78ade.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/16/3",
+          "sha256": "225d88d5607786a9a283a88d5365598cb394abc6c086d17c9f257133b80958e6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p15-c9f1c78ade.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/17/0",
+          "sha256": "0ef38ca7212d27bce87a4af402b7720216a9ccfc3c3fc1c7243af3fd5b98f635",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p16-2ff3f9cda8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/17/1",
+          "sha256": "0ef38ca7212d27bce87a4af402b7720216a9ccfc3c3fc1c7243af3fd5b98f635",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p16-2ff3f9cda8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/17/2",
+          "sha256": "0ef38ca7212d27bce87a4af402b7720216a9ccfc3c3fc1c7243af3fd5b98f635",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p16-2ff3f9cda8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "clover/17/3",
+          "sha256": "0ef38ca7212d27bce87a4af402b7720216a9ccfc3c3fc1c7243af3fd5b98f635",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p16-2ff3f9cda8.png",
+          "classification": "excluded"
+        }
+      ],
+      "unresolved_rows": [
+        {
+          "row_ref": "clover/2/0",
+          "sha256": "b3dbd774983b6ade2819da5fe1b1b6e46820a6ff6d8dd79633de4b209dc4e2ee",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "clover/6/0",
+          "sha256": "b06bb8daa21e64cc639304582cdcae31b27223ca2e44fb299877b154c97f423b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p5-4f66dd662a.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "clover/10/0",
+          "sha256": "7635d440040c552c93743eaeacf8210649bf92d90a58b0df745580b208c7c238",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p9-51aab14f37.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "clover/13/0",
+          "sha256": "fcb46f89905b4788e2968c2af01a0d75195f4a333beda1ab469caa8bc2d51f5d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p12-1a317fe02f.png",
+          "status": "read"
+        }
+      ],
+      "historical_resolution_binding_unknown": [
+        {
+          "row_ref": "clover/9/1",
+          "sha256": "92625800ed6a643af8ec53571aba648947c9e6485166ab0a013be9c5dd0f287d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p8-75c5ed7cfb.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        }
+      ],
+      "resolved_rows": [
+        {
+          "shop": "clover",
+          "row_ref": "clover/0/0",
+          "original_sha256": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+          "sku": "character_gacha_ticket",
+          "title": "培育赛馬娘轉蛋券",
+          "evidence": {
+            "path": "_research/feature-evidence/live370/visible-title-recheck.json",
+            "sha256": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+            "row_index": 11,
+            "roi": [
+              146,
+              492,
+              208,
+              43
+            ]
+          }
+        },
+        {
+          "shop": "clover",
+          "row_ref": "clover/1/0",
+          "original_sha256": "81a5e1eb1fa64bd5b9a5577726a7632476ac77f3542d1345ef0fcac32fab61f1",
+          "sku": "character_gacha_ticket",
+          "title": "培育赛馬娘轉蛋券",
+          "evidence": {
+            "path": "_research/feature-evidence/live370/visible-title-recheck.json",
+            "sha256": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+            "row_index": 12,
+            "roi": [
+              146,
+              492,
+              208,
+              43
+            ]
+          }
+        }
+      ],
+      "candidate_count": 9,
+      "display_item_count": 9,
+      "candidate_identity_unknown": [],
+      "missing_quantity_per_unit": [
+        "observed_7fe218ee75e632e9653b",
+        "observed_846c549ba3f34606aa58",
+        "observed_7c860c0f4598fa3739da",
+        "observed_71cf061215588402956c",
+        "observed_491e6099c8989a5b9daa"
+      ],
+      "missing_historical_price": [],
+      "traversal": {
+        "status": "unknown",
+        "endpoint_observation": "text_viewport_unchanged_after_successful_adb_scroll",
+        "source": "_research/feature-evidence/live347/final-validation.json",
+        "note": "文本滚动不变只证明历史终点观察，不证明连续覆盖或锁卡SKU"
+      },
+      "current_stock": "unknown",
+      "period": "unknown",
+      "currency": "unknown",
+      "gaps": [
+        "current_stock_unknown",
+        "execution_period_unknown",
+        "execution_currency_unknown",
+        "sku_completeness_unproven",
+        "continuous_traversal_unknown",
+        "original_rows_unresolved",
+        "historical_resolution_binding_unknown",
+        "quantity_per_unit_unknown"
+      ],
+      "errors": [],
+      "catalog_complete": false,
+      "can_submit": false
+    },
+    "rainbow": {
+      "original_rows": 64,
+      "classification_counts": {
+        "grouped": 10,
+        "pending": 10,
+        "excluded": 44
+      },
+      "row_partition_verified": true,
+      "original_rows_with_sha": [
+        {
+          "row_ref": "rainbow/0/1",
+          "sha256": "87335505f39ae6bb09d6d94f7693bed6340f0d98dd13e14eff571ae29d6884c4",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/1/1",
+          "sha256": "c66e34a4484cf71c1240aba70b4335c76c242fff2ac0ff47761b054270ee2ac4",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/2/1",
+          "sha256": "c0326b77806604824b134255943657f1eccb328bcbd8c5d82b9d5ae8c1ba926f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/2/2",
+          "sha256": "c0326b77806604824b134255943657f1eccb328bcbd8c5d82b9d5ae8c1ba926f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/2/3",
+          "sha256": "c0326b77806604824b134255943657f1eccb328bcbd8c5d82b9d5ae8c1ba926f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/3/0",
+          "sha256": "a58db9a864c4943ff7dcf84c07dfe3b3868400ca1bc9e52632824009ef33ca23",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/14/3",
+          "sha256": "cc2fb9ebb45b797cc3d15d65da8d634f36f01e586abec4d2eab351bf7fe4ffc7",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/15/3",
+          "sha256": "33e763f6f61e4d540df22d51d6ab472f6d712c73cd6ec1de965ed1904d5f944d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/16/3",
+          "sha256": "64656ef379eaec1371d93fbd3e172fc8c28bcdc88fcd43002af795c69c6dad3c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/17/3",
+          "sha256": "b504596fec0074563049cceb0c2f6025ea0a6eedfc37a5be763c8f2b5a1af6a0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "rainbow/0/0",
+          "sha256": "87335505f39ae6bb09d6d94f7693bed6340f0d98dd13e14eff571ae29d6884c4",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/1/0",
+          "sha256": "c66e34a4484cf71c1240aba70b4335c76c242fff2ac0ff47761b054270ee2ac4",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/2/0",
+          "sha256": "c0326b77806604824b134255943657f1eccb328bcbd8c5d82b9d5ae8c1ba926f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/5/0",
+          "sha256": "7d6a911e2b168c4327e362cac7668470de9dfb6ff7fabc194e8b15e0bc36f5de",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p4-bb8966eee8.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/7/0",
+          "sha256": "2ea34e2414effd388fabb798d7ca0089f913bfd47b09a7416a78798637e47761",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p6-38adfd6cd3.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/9/0",
+          "sha256": "8328d376f04780213f6c94f1381f745351a57c04d00fa78f893d60f6fab133eb",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p8-f6cff5897e.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/14/0",
+          "sha256": "cc2fb9ebb45b797cc3d15d65da8d634f36f01e586abec4d2eab351bf7fe4ffc7",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/15/0",
+          "sha256": "33e763f6f61e4d540df22d51d6ab472f6d712c73cd6ec1de965ed1904d5f944d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/16/0",
+          "sha256": "64656ef379eaec1371d93fbd3e172fc8c28bcdc88fcd43002af795c69c6dad3c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/17/0",
+          "sha256": "b504596fec0074563049cceb0c2f6025ea0a6eedfc37a5be763c8f2b5a1af6a0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "rainbow/3/1",
+          "sha256": "a58db9a864c4943ff7dcf84c07dfe3b3868400ca1bc9e52632824009ef33ca23",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/3/2",
+          "sha256": "a58db9a864c4943ff7dcf84c07dfe3b3868400ca1bc9e52632824009ef33ca23",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/3/3",
+          "sha256": "a58db9a864c4943ff7dcf84c07dfe3b3868400ca1bc9e52632824009ef33ca23",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/4/0",
+          "sha256": "92e2111100ccd76da486cd31c6c18ba3e018065cc68035ca4c44400366c1e6f1",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p3-9aa28b2492.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/4/1",
+          "sha256": "92e2111100ccd76da486cd31c6c18ba3e018065cc68035ca4c44400366c1e6f1",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p3-9aa28b2492.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/4/2",
+          "sha256": "92e2111100ccd76da486cd31c6c18ba3e018065cc68035ca4c44400366c1e6f1",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p3-9aa28b2492.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/5/1",
+          "sha256": "7d6a911e2b168c4327e362cac7668470de9dfb6ff7fabc194e8b15e0bc36f5de",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p4-bb8966eee8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/5/2",
+          "sha256": "7d6a911e2b168c4327e362cac7668470de9dfb6ff7fabc194e8b15e0bc36f5de",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p4-bb8966eee8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/5/3",
+          "sha256": "7d6a911e2b168c4327e362cac7668470de9dfb6ff7fabc194e8b15e0bc36f5de",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p4-bb8966eee8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/6/0",
+          "sha256": "9876180319c18ddc67a696f334536fad1796f77207ae37439322065f25cc68d0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p5-05669909c1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/6/1",
+          "sha256": "9876180319c18ddc67a696f334536fad1796f77207ae37439322065f25cc68d0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p5-05669909c1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/6/2",
+          "sha256": "9876180319c18ddc67a696f334536fad1796f77207ae37439322065f25cc68d0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p5-05669909c1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/6/3",
+          "sha256": "9876180319c18ddc67a696f334536fad1796f77207ae37439322065f25cc68d0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p5-05669909c1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/7/1",
+          "sha256": "2ea34e2414effd388fabb798d7ca0089f913bfd47b09a7416a78798637e47761",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p6-38adfd6cd3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/7/2",
+          "sha256": "2ea34e2414effd388fabb798d7ca0089f913bfd47b09a7416a78798637e47761",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p6-38adfd6cd3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/7/3",
+          "sha256": "2ea34e2414effd388fabb798d7ca0089f913bfd47b09a7416a78798637e47761",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p6-38adfd6cd3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/8/0",
+          "sha256": "4b735579eb99d9cdbb44ecccd66fde884a1a16442df888c7f4bb72d7ac176b8f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p7-6b5f415cc7.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/8/1",
+          "sha256": "4b735579eb99d9cdbb44ecccd66fde884a1a16442df888c7f4bb72d7ac176b8f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p7-6b5f415cc7.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/8/2",
+          "sha256": "4b735579eb99d9cdbb44ecccd66fde884a1a16442df888c7f4bb72d7ac176b8f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p7-6b5f415cc7.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/8/3",
+          "sha256": "4b735579eb99d9cdbb44ecccd66fde884a1a16442df888c7f4bb72d7ac176b8f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p7-6b5f415cc7.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/9/1",
+          "sha256": "8328d376f04780213f6c94f1381f745351a57c04d00fa78f893d60f6fab133eb",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p8-f6cff5897e.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/9/2",
+          "sha256": "8328d376f04780213f6c94f1381f745351a57c04d00fa78f893d60f6fab133eb",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p8-f6cff5897e.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/9/3",
+          "sha256": "8328d376f04780213f6c94f1381f745351a57c04d00fa78f893d60f6fab133eb",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p8-f6cff5897e.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/10/0",
+          "sha256": "0c7d1cdd0e4eebf2e7e457b11567eb69769c00c5c5164a801d57d05d73250190",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p9-8dc0b428aa.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/10/1",
+          "sha256": "0c7d1cdd0e4eebf2e7e457b11567eb69769c00c5c5164a801d57d05d73250190",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p9-8dc0b428aa.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/10/2",
+          "sha256": "0c7d1cdd0e4eebf2e7e457b11567eb69769c00c5c5164a801d57d05d73250190",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p9-8dc0b428aa.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/10/3",
+          "sha256": "0c7d1cdd0e4eebf2e7e457b11567eb69769c00c5c5164a801d57d05d73250190",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p9-8dc0b428aa.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/11/0",
+          "sha256": "151f48578da22049da4fac554fe4dda6c253091d2d535153efe15912f31e778e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p10-5698056793.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/11/1",
+          "sha256": "151f48578da22049da4fac554fe4dda6c253091d2d535153efe15912f31e778e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p10-5698056793.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/11/2",
+          "sha256": "151f48578da22049da4fac554fe4dda6c253091d2d535153efe15912f31e778e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p10-5698056793.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/12/0",
+          "sha256": "5d86b8fbdbb50bf65a2ab26a9dcc373ce3b72e1e9e86e80d33bc7e5dd8dc1927",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p11-8761ae0db1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/12/1",
+          "sha256": "5d86b8fbdbb50bf65a2ab26a9dcc373ce3b72e1e9e86e80d33bc7e5dd8dc1927",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p11-8761ae0db1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/12/2",
+          "sha256": "5d86b8fbdbb50bf65a2ab26a9dcc373ce3b72e1e9e86e80d33bc7e5dd8dc1927",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p11-8761ae0db1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/13/0",
+          "sha256": "f55a419cae884b485f40797c395d25cfe8dfcfcbbfbbd2a3202ff6ff57d15e27",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p12-7322d57b7e.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/13/1",
+          "sha256": "f55a419cae884b485f40797c395d25cfe8dfcfcbbfbbd2a3202ff6ff57d15e27",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p12-7322d57b7e.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/13/2",
+          "sha256": "f55a419cae884b485f40797c395d25cfe8dfcfcbbfbbd2a3202ff6ff57d15e27",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p12-7322d57b7e.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/14/1",
+          "sha256": "cc2fb9ebb45b797cc3d15d65da8d634f36f01e586abec4d2eab351bf7fe4ffc7",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/14/2",
+          "sha256": "cc2fb9ebb45b797cc3d15d65da8d634f36f01e586abec4d2eab351bf7fe4ffc7",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/15/1",
+          "sha256": "33e763f6f61e4d540df22d51d6ab472f6d712c73cd6ec1de965ed1904d5f944d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/15/2",
+          "sha256": "33e763f6f61e4d540df22d51d6ab472f6d712c73cd6ec1de965ed1904d5f944d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/16/1",
+          "sha256": "64656ef379eaec1371d93fbd3e172fc8c28bcdc88fcd43002af795c69c6dad3c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/16/2",
+          "sha256": "64656ef379eaec1371d93fbd3e172fc8c28bcdc88fcd43002af795c69c6dad3c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/17/1",
+          "sha256": "b504596fec0074563049cceb0c2f6025ea0a6eedfc37a5be763c8f2b5a1af6a0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "rainbow/17/2",
+          "sha256": "b504596fec0074563049cceb0c2f6025ea0a6eedfc37a5be763c8f2b5a1af6a0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png",
+          "classification": "excluded"
+        }
+      ],
+      "unresolved_rows": [
+        {
+          "row_ref": "rainbow/2/0",
+          "sha256": "c0326b77806604824b134255943657f1eccb328bcbd8c5d82b9d5ae8c1ba926f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "rainbow/5/0",
+          "sha256": "7d6a911e2b168c4327e362cac7668470de9dfb6ff7fabc194e8b15e0bc36f5de",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p4-bb8966eee8.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "rainbow/7/0",
+          "sha256": "2ea34e2414effd388fabb798d7ca0089f913bfd47b09a7416a78798637e47761",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p6-38adfd6cd3.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "rainbow/9/0",
+          "sha256": "8328d376f04780213f6c94f1381f745351a57c04d00fa78f893d60f6fab133eb",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p8-f6cff5897e.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "rainbow/14/0",
+          "sha256": "cc2fb9ebb45b797cc3d15d65da8d634f36f01e586abec4d2eab351bf7fe4ffc7",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "rainbow/15/0",
+          "sha256": "33e763f6f61e4d540df22d51d6ab472f6d712c73cd6ec1de965ed1904d5f944d",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "rainbow/16/0",
+          "sha256": "64656ef379eaec1371d93fbd3e172fc8c28bcdc88fcd43002af795c69c6dad3c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "rainbow/17/0",
+          "sha256": "b504596fec0074563049cceb0c2f6025ea0a6eedfc37a5be763c8f2b5a1af6a0",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png",
+          "status": "read"
+        }
+      ],
+      "historical_resolution_binding_unknown": [],
+      "resolved_rows": [
+        {
+          "shop": "rainbow",
+          "row_ref": "rainbow/0/0",
+          "original_sha256": "87335505f39ae6bb09d6d94f7693bed6340f0d98dd13e14eff571ae29d6884c4",
+          "sku": "character_gacha_ticket",
+          "title": "培育赛馬娘轉蛋券",
+          "evidence": {
+            "path": "_research/feature-evidence/live370/visible-title-recheck.json",
+            "sha256": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+            "row_index": 18,
+            "roi": [
+              147,
+              677,
+              206,
+              40
+            ]
+          }
+        },
+        {
+          "shop": "rainbow",
+          "row_ref": "rainbow/1/0",
+          "original_sha256": "c66e34a4484cf71c1240aba70b4335c76c242fff2ac0ff47761b054270ee2ac4",
+          "sku": "character_gacha_ticket",
+          "title": "培育赛馬娘轉蛋券",
+          "evidence": {
+            "path": "_research/feature-evidence/live370/visible-title-recheck.json",
+            "sha256": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+            "row_index": 19,
+            "roi": [
+              147,
+              677,
+              206,
+              40
+            ]
+          }
+        }
+      ],
+      "candidate_count": 8,
+      "display_item_count": 8,
+      "candidate_identity_unknown": [],
+      "missing_quantity_per_unit": [
+        "observed_4550385de2be5b4a2cae",
+        "observed_f85a8d685f87fbf5ed5c",
+        "observed_75d3cf77f5b20b8c2f62",
+        "observed_d9a810543bb0bef38fd3",
+        "observed_0dadf33cd3340e2f9ec1",
+        "hint_book"
+      ],
+      "missing_historical_price": [
+        "observed_4550385de2be5b4a2cae",
+        "observed_d9a810543bb0bef38fd3"
+      ],
+      "traversal": {
+        "status": "historical_reported",
+        "source": "_research/feature-evidence/live373/final-validation.json",
+        "links": 86,
+        "current_verified": false,
+        "note": "仅引用历史侧证；未在本审计重新证明像素位移、首尾或当前目录"
+      },
+      "current_stock": "unknown",
+      "period": "unknown",
+      "currency": "unknown",
+      "gaps": [
+        "current_stock_unknown",
+        "execution_period_unknown",
+        "execution_currency_unknown",
+        "sku_completeness_unproven",
+        "original_rows_unresolved",
+        "quantity_per_unit_unknown"
+      ],
+      "errors": [],
+      "catalog_complete": false,
+      "can_submit": false
+    },
+    "gold": {
+      "original_rows": 63,
+      "classification_counts": {
+        "grouped": 15,
+        "pending": 13,
+        "excluded": 35
+      },
+      "row_partition_verified": true,
+      "original_rows_with_sha": [
+        {
+          "row_ref": "gold/0/0",
+          "sha256": "cb33d1969a53e215bc7c2b7ce17b432bb66ebfdaaf20bdc9e2c307c4cb3b27fc",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/1/0",
+          "sha256": "a69a2fbd5220886add9f6f674f67edf2273046bbd7562fd905d0a9a38b4a86f9",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/0/1",
+          "sha256": "cb33d1969a53e215bc7c2b7ce17b432bb66ebfdaaf20bdc9e2c307c4cb3b27fc",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/1/1",
+          "sha256": "a69a2fbd5220886add9f6f674f67edf2273046bbd7562fd905d0a9a38b4a86f9",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/2/1",
+          "sha256": "829d70bfbb409b147724f621d136169e8a32e44ccaa025ddacddce2f517e862a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/2/2",
+          "sha256": "829d70bfbb409b147724f621d136169e8a32e44ccaa025ddacddce2f517e862a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/2/3",
+          "sha256": "829d70bfbb409b147724f621d136169e8a32e44ccaa025ddacddce2f517e862a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/14/2",
+          "sha256": "a9dd757f9d0dd769b6e63039a6104ae0b3bafbaad21cb686ddaab0e8c2c7aa48",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/15/2",
+          "sha256": "8a1b13f0519e13b35b26cd4d6d85307b54d41bdd18a31dd3c954f089249d5850",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/16/2",
+          "sha256": "0617ca3fca9f7484cb08f61aa47c594f6c44b88339f431ab8e873d2e0bdee6e5",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/17/2",
+          "sha256": "e82d8087ca8afc075a3368f90b1e57216a2803a446ef00a06d79336b13b1895e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/14/3",
+          "sha256": "a9dd757f9d0dd769b6e63039a6104ae0b3bafbaad21cb686ddaab0e8c2c7aa48",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/15/3",
+          "sha256": "8a1b13f0519e13b35b26cd4d6d85307b54d41bdd18a31dd3c954f089249d5850",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/16/3",
+          "sha256": "0617ca3fca9f7484cb08f61aa47c594f6c44b88339f431ab8e873d2e0bdee6e5",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/17/3",
+          "sha256": "e82d8087ca8afc075a3368f90b1e57216a2803a446ef00a06d79336b13b1895e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "gold/2/0",
+          "sha256": "829d70bfbb409b147724f621d136169e8a32e44ccaa025ddacddce2f517e862a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/6/0",
+          "sha256": "355bbff423b05f79f0df72ca319757f50d573e6cb75d381e21000230596bf734",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p5-4313accbce.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/8/0",
+          "sha256": "3106d1fb8ec06fd3901395a8177c99a94b6652bfeb9c16fb45af004a998f73ec",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p7-bf08bb5c7f.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/10/0",
+          "sha256": "c2e35db146c7d108de0a89f6372933ad438d2e23eecf8e8fcc1519e86af00ec2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p9-acf2ab3651.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/12/0",
+          "sha256": "1d2b59419250efce5aa5bf227b4944637b5fb99939936b9b1986980bd71a0241",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p11-2ed43f8d36.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/14/0",
+          "sha256": "a9dd757f9d0dd769b6e63039a6104ae0b3bafbaad21cb686ddaab0e8c2c7aa48",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/14/1",
+          "sha256": "a9dd757f9d0dd769b6e63039a6104ae0b3bafbaad21cb686ddaab0e8c2c7aa48",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/15/0",
+          "sha256": "8a1b13f0519e13b35b26cd4d6d85307b54d41bdd18a31dd3c954f089249d5850",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/15/1",
+          "sha256": "8a1b13f0519e13b35b26cd4d6d85307b54d41bdd18a31dd3c954f089249d5850",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/16/0",
+          "sha256": "0617ca3fca9f7484cb08f61aa47c594f6c44b88339f431ab8e873d2e0bdee6e5",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/16/1",
+          "sha256": "0617ca3fca9f7484cb08f61aa47c594f6c44b88339f431ab8e873d2e0bdee6e5",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/17/0",
+          "sha256": "e82d8087ca8afc075a3368f90b1e57216a2803a446ef00a06d79336b13b1895e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/17/1",
+          "sha256": "e82d8087ca8afc075a3368f90b1e57216a2803a446ef00a06d79336b13b1895e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "gold/3/0",
+          "sha256": "aaea4700e585036c6ca5af527e88611fb4f0521f6da2434c3021521de6fce05a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p2-8d5e1182d9.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/3/1",
+          "sha256": "aaea4700e585036c6ca5af527e88611fb4f0521f6da2434c3021521de6fce05a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p2-8d5e1182d9.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/3/2",
+          "sha256": "aaea4700e585036c6ca5af527e88611fb4f0521f6da2434c3021521de6fce05a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p2-8d5e1182d9.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/4/0",
+          "sha256": "58d776e04fb4a9646c04ee5817a5dcb18d529ca2b6f64740ff52650d85e27f53",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p3-2d0b4b8e31.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/4/1",
+          "sha256": "58d776e04fb4a9646c04ee5817a5dcb18d529ca2b6f64740ff52650d85e27f53",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p3-2d0b4b8e31.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/4/2",
+          "sha256": "58d776e04fb4a9646c04ee5817a5dcb18d529ca2b6f64740ff52650d85e27f53",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p3-2d0b4b8e31.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/5/0",
+          "sha256": "5f337401baf21bfa07a48b0cedd897cdbf95cd6e4ad258c156cf394317ec195c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p4-1e8fa401b3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/5/1",
+          "sha256": "5f337401baf21bfa07a48b0cedd897cdbf95cd6e4ad258c156cf394317ec195c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p4-1e8fa401b3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/5/2",
+          "sha256": "5f337401baf21bfa07a48b0cedd897cdbf95cd6e4ad258c156cf394317ec195c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p4-1e8fa401b3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/5/3",
+          "sha256": "5f337401baf21bfa07a48b0cedd897cdbf95cd6e4ad258c156cf394317ec195c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p4-1e8fa401b3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/6/1",
+          "sha256": "355bbff423b05f79f0df72ca319757f50d573e6cb75d381e21000230596bf734",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p5-4313accbce.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/6/2",
+          "sha256": "355bbff423b05f79f0df72ca319757f50d573e6cb75d381e21000230596bf734",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p5-4313accbce.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/6/3",
+          "sha256": "355bbff423b05f79f0df72ca319757f50d573e6cb75d381e21000230596bf734",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p5-4313accbce.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/7/0",
+          "sha256": "6088c7fe0f8c3ef61af6f9e6d85df0d0962fb887ce2cc94048450c1c23b1d7ce",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p6-a01902d61b.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/7/1",
+          "sha256": "6088c7fe0f8c3ef61af6f9e6d85df0d0962fb887ce2cc94048450c1c23b1d7ce",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p6-a01902d61b.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/7/2",
+          "sha256": "6088c7fe0f8c3ef61af6f9e6d85df0d0962fb887ce2cc94048450c1c23b1d7ce",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p6-a01902d61b.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/8/1",
+          "sha256": "3106d1fb8ec06fd3901395a8177c99a94b6652bfeb9c16fb45af004a998f73ec",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p7-bf08bb5c7f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/8/2",
+          "sha256": "3106d1fb8ec06fd3901395a8177c99a94b6652bfeb9c16fb45af004a998f73ec",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p7-bf08bb5c7f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/8/3",
+          "sha256": "3106d1fb8ec06fd3901395a8177c99a94b6652bfeb9c16fb45af004a998f73ec",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p7-bf08bb5c7f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/9/0",
+          "sha256": "53f845a7d355a815ca3801b78a467ab2a0e1b95b2e8989db332bbd6ebf59168a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p8-735479da2c.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/9/1",
+          "sha256": "53f845a7d355a815ca3801b78a467ab2a0e1b95b2e8989db332bbd6ebf59168a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p8-735479da2c.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/9/2",
+          "sha256": "53f845a7d355a815ca3801b78a467ab2a0e1b95b2e8989db332bbd6ebf59168a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p8-735479da2c.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/10/1",
+          "sha256": "c2e35db146c7d108de0a89f6372933ad438d2e23eecf8e8fcc1519e86af00ec2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p9-acf2ab3651.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/10/2",
+          "sha256": "c2e35db146c7d108de0a89f6372933ad438d2e23eecf8e8fcc1519e86af00ec2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p9-acf2ab3651.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/10/3",
+          "sha256": "c2e35db146c7d108de0a89f6372933ad438d2e23eecf8e8fcc1519e86af00ec2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p9-acf2ab3651.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/11/0",
+          "sha256": "bad1c5a941b0c94d00e718a341afb923550a0eb4c32c3633771e3d0de296bde6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p10-0deae2c6d1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/11/1",
+          "sha256": "bad1c5a941b0c94d00e718a341afb923550a0eb4c32c3633771e3d0de296bde6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p10-0deae2c6d1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/11/2",
+          "sha256": "bad1c5a941b0c94d00e718a341afb923550a0eb4c32c3633771e3d0de296bde6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p10-0deae2c6d1.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/12/1",
+          "sha256": "1d2b59419250efce5aa5bf227b4944637b5fb99939936b9b1986980bd71a0241",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p11-2ed43f8d36.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/12/2",
+          "sha256": "1d2b59419250efce5aa5bf227b4944637b5fb99939936b9b1986980bd71a0241",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p11-2ed43f8d36.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/12/3",
+          "sha256": "1d2b59419250efce5aa5bf227b4944637b5fb99939936b9b1986980bd71a0241",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p11-2ed43f8d36.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/13/0",
+          "sha256": "ddb6289258fa8dc3b4bfe9ddca967160edde1bf65379e58b7cd46d3660265b1b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p12-915454d971.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/13/1",
+          "sha256": "ddb6289258fa8dc3b4bfe9ddca967160edde1bf65379e58b7cd46d3660265b1b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p12-915454d971.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/13/2",
+          "sha256": "ddb6289258fa8dc3b4bfe9ddca967160edde1bf65379e58b7cd46d3660265b1b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p12-915454d971.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "gold/13/3",
+          "sha256": "ddb6289258fa8dc3b4bfe9ddca967160edde1bf65379e58b7cd46d3660265b1b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p12-915454d971.png",
+          "classification": "excluded"
+        }
+      ],
+      "unresolved_rows": [
+        {
+          "row_ref": "gold/2/0",
+          "sha256": "829d70bfbb409b147724f621d136169e8a32e44ccaa025ddacddce2f517e862a",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "gold/6/0",
+          "sha256": "355bbff423b05f79f0df72ca319757f50d573e6cb75d381e21000230596bf734",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p5-4313accbce.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "gold/8/0",
+          "sha256": "3106d1fb8ec06fd3901395a8177c99a94b6652bfeb9c16fb45af004a998f73ec",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p7-bf08bb5c7f.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "gold/10/0",
+          "sha256": "c2e35db146c7d108de0a89f6372933ad438d2e23eecf8e8fcc1519e86af00ec2",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p9-acf2ab3651.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "gold/12/0",
+          "sha256": "1d2b59419250efce5aa5bf227b4944637b5fb99939936b9b1986980bd71a0241",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p11-2ed43f8d36.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "gold/14/0",
+          "sha256": "a9dd757f9d0dd769b6e63039a6104ae0b3bafbaad21cb686ddaab0e8c2c7aa48",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "gold/15/0",
+          "sha256": "8a1b13f0519e13b35b26cd4d6d85307b54d41bdd18a31dd3c954f089249d5850",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "gold/16/0",
+          "sha256": "0617ca3fca9f7484cb08f61aa47c594f6c44b88339f431ab8e873d2e0bdee6e5",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "gold/17/0",
+          "sha256": "e82d8087ca8afc075a3368f90b1e57216a2803a446ef00a06d79336b13b1895e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+          "status": "read"
+        }
+      ],
+      "historical_resolution_binding_unknown": [
+        {
+          "row_ref": "gold/14/1",
+          "sha256": "a9dd757f9d0dd769b6e63039a6104ae0b3bafbaad21cb686ddaab0e8c2c7aa48",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        },
+        {
+          "row_ref": "gold/15/1",
+          "sha256": "8a1b13f0519e13b35b26cd4d6d85307b54d41bdd18a31dd3c954f089249d5850",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        },
+        {
+          "row_ref": "gold/16/1",
+          "sha256": "0617ca3fca9f7484cb08f61aa47c594f6c44b88339f431ab8e873d2e0bdee6e5",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        },
+        {
+          "row_ref": "gold/17/1",
+          "sha256": "e82d8087ca8afc075a3368f90b1e57216a2803a446ef00a06d79336b13b1895e",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        }
+      ],
+      "resolved_rows": [],
+      "candidate_count": 8,
+      "display_item_count": 8,
+      "candidate_identity_unknown": [],
+      "missing_quantity_per_unit": [
+        "observed_380f89d5fe9b866a29af",
+        "observed_f2407aed621da91af2c2",
+        "observed_5a97cfb92eb280e4bf5d",
+        "observed_71dc6c41df0721a161a2",
+        "observed_8ccdf9870ed3b103ba58",
+        "hint_book_advanced"
+      ],
+      "missing_historical_price": [],
+      "traversal": {
+        "status": "historical_reported",
+        "source": "_research/feature-evidence/live374/final-validation.json",
+        "links": 87,
+        "current_verified": false,
+        "note": "仅引用历史侧证；未在本审计重新证明像素位移、首尾或当前目录"
+      },
+      "current_stock": "unknown",
+      "period": "unknown",
+      "currency": "unknown",
+      "gaps": [
+        "current_stock_unknown",
+        "execution_period_unknown",
+        "execution_currency_unknown",
+        "sku_completeness_unproven",
+        "original_rows_unresolved",
+        "historical_resolution_binding_unknown",
+        "quantity_per_unit_unknown"
+      ],
+      "errors": [],
+      "catalog_complete": false,
+      "can_submit": false
+    },
+    "silver": {
+      "original_rows": 72,
+      "classification_counts": {
+        "grouped": 20,
+        "pending": 16,
+        "excluded": 36
+      },
+      "row_partition_verified": true,
+      "original_rows_with_sha": [
+        {
+          "row_ref": "silver/0/0",
+          "sha256": "79b08242897bcc426239823b688cee71ddaf2183d83fc3a80d8c56914366d770",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/1/0",
+          "sha256": "7649b7a40bb730e712a839ed456e850685bbd519c755362498dfbbaaf9ee5783",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/0/1",
+          "sha256": "79b08242897bcc426239823b688cee71ddaf2183d83fc3a80d8c56914366d770",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/1/1",
+          "sha256": "7649b7a40bb730e712a839ed456e850685bbd519c755362498dfbbaaf9ee5783",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/2/1",
+          "sha256": "9dae3dc5e871b3fc0cf49c312b4f68b1909a01a8743c5a6488654f23eda1ca74",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/2/2",
+          "sha256": "9dae3dc5e871b3fc0cf49c312b4f68b1909a01a8743c5a6488654f23eda1ca74",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/2/3",
+          "sha256": "9dae3dc5e871b3fc0cf49c312b4f68b1909a01a8743c5a6488654f23eda1ca74",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/3/0",
+          "sha256": "efcb0b2b943aee72f65788f1fa49ddccda398b887f06552eadecb67d80b0e05c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/14/2",
+          "sha256": "f93b159383ad840b5b962a1e4402784ad970af2d87326e2e60ac45f37f2f6a8b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/15/2",
+          "sha256": "1273a10f8a32343b9a2db5189bdce43cd28cd390804d06d5f3f0a1435b97dfcf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/16/2",
+          "sha256": "a9478a13592c5a725478c34578a42550bc9b4e336007d7dcce77ce367727dea6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/17/2",
+          "sha256": "ff9627c41608dc0a701715cbaa3fc8589ec89c847b290e772f9a86d4f6b6f29f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/18/2",
+          "sha256": "1de135134dc8608e194a646e6f45d344bc5fac30cb9d7579ca7bc2f50e0c2cd9",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/19/2",
+          "sha256": "deed3c93906d13d6f280d7b5d43a4bdedcf335bdc265de055b683954729ec0aa",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/14/3",
+          "sha256": "f93b159383ad840b5b962a1e4402784ad970af2d87326e2e60ac45f37f2f6a8b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/15/3",
+          "sha256": "1273a10f8a32343b9a2db5189bdce43cd28cd390804d06d5f3f0a1435b97dfcf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/16/3",
+          "sha256": "a9478a13592c5a725478c34578a42550bc9b4e336007d7dcce77ce367727dea6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/17/3",
+          "sha256": "ff9627c41608dc0a701715cbaa3fc8589ec89c847b290e772f9a86d4f6b6f29f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/18/3",
+          "sha256": "1de135134dc8608e194a646e6f45d344bc5fac30cb9d7579ca7bc2f50e0c2cd9",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/19/3",
+          "sha256": "deed3c93906d13d6f280d7b5d43a4bdedcf335bdc265de055b683954729ec0aa",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+          "classification": "grouped"
+        },
+        {
+          "row_ref": "silver/2/0",
+          "sha256": "9dae3dc5e871b3fc0cf49c312b4f68b1909a01a8743c5a6488654f23eda1ca74",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/6/0",
+          "sha256": "a0dc7ec91b6c233b9879e33ff78551c92db1ee1d4c85ae638ebbde9432f79ee6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p5-89116e9d89.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/9/0",
+          "sha256": "5509b309c7ada5c46b35ebd7aa4e1c89218649a425a0cdc30d2e82e92e691290",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p8-7868add30f.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/12/0",
+          "sha256": "ff0a5e8b4a9e2e48964b0da82a47d8b25fd04f4ec14e1dfe0d56151973d734cc",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p11-ae9df94eb8.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/14/0",
+          "sha256": "f93b159383ad840b5b962a1e4402784ad970af2d87326e2e60ac45f37f2f6a8b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/14/1",
+          "sha256": "f93b159383ad840b5b962a1e4402784ad970af2d87326e2e60ac45f37f2f6a8b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/15/0",
+          "sha256": "1273a10f8a32343b9a2db5189bdce43cd28cd390804d06d5f3f0a1435b97dfcf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/15/1",
+          "sha256": "1273a10f8a32343b9a2db5189bdce43cd28cd390804d06d5f3f0a1435b97dfcf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/16/0",
+          "sha256": "a9478a13592c5a725478c34578a42550bc9b4e336007d7dcce77ce367727dea6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/16/1",
+          "sha256": "a9478a13592c5a725478c34578a42550bc9b4e336007d7dcce77ce367727dea6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/17/0",
+          "sha256": "ff9627c41608dc0a701715cbaa3fc8589ec89c847b290e772f9a86d4f6b6f29f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/17/1",
+          "sha256": "ff9627c41608dc0a701715cbaa3fc8589ec89c847b290e772f9a86d4f6b6f29f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/18/0",
+          "sha256": "1de135134dc8608e194a646e6f45d344bc5fac30cb9d7579ca7bc2f50e0c2cd9",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/18/1",
+          "sha256": "1de135134dc8608e194a646e6f45d344bc5fac30cb9d7579ca7bc2f50e0c2cd9",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/19/0",
+          "sha256": "deed3c93906d13d6f280d7b5d43a4bdedcf335bdc265de055b683954729ec0aa",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/19/1",
+          "sha256": "deed3c93906d13d6f280d7b5d43a4bdedcf335bdc265de055b683954729ec0aa",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+          "classification": "pending"
+        },
+        {
+          "row_ref": "silver/3/1",
+          "sha256": "efcb0b2b943aee72f65788f1fa49ddccda398b887f06552eadecb67d80b0e05c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/3/2",
+          "sha256": "efcb0b2b943aee72f65788f1fa49ddccda398b887f06552eadecb67d80b0e05c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/3/3",
+          "sha256": "efcb0b2b943aee72f65788f1fa49ddccda398b887f06552eadecb67d80b0e05c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/4/0",
+          "sha256": "53dd74d75c2d4e6719080d84b68b2b3095aac5a8dd8b2d51ffe2a5f5437c3e80",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p3-14df7652ff.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/4/1",
+          "sha256": "53dd74d75c2d4e6719080d84b68b2b3095aac5a8dd8b2d51ffe2a5f5437c3e80",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p3-14df7652ff.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/4/2",
+          "sha256": "53dd74d75c2d4e6719080d84b68b2b3095aac5a8dd8b2d51ffe2a5f5437c3e80",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p3-14df7652ff.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/5/0",
+          "sha256": "947e32c024d662cc8890b4959a193599fea0f9e10d0648fb3e299452bdbcdb00",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p4-9a0bd48843.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/5/1",
+          "sha256": "947e32c024d662cc8890b4959a193599fea0f9e10d0648fb3e299452bdbcdb00",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p4-9a0bd48843.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/5/2",
+          "sha256": "947e32c024d662cc8890b4959a193599fea0f9e10d0648fb3e299452bdbcdb00",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p4-9a0bd48843.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/6/1",
+          "sha256": "a0dc7ec91b6c233b9879e33ff78551c92db1ee1d4c85ae638ebbde9432f79ee6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p5-89116e9d89.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/6/2",
+          "sha256": "a0dc7ec91b6c233b9879e33ff78551c92db1ee1d4c85ae638ebbde9432f79ee6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p5-89116e9d89.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/6/3",
+          "sha256": "a0dc7ec91b6c233b9879e33ff78551c92db1ee1d4c85ae638ebbde9432f79ee6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p5-89116e9d89.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/7/0",
+          "sha256": "c3fe4f8f5e7b5b45f14f7895162db2bd29309bce4f9d141e44090f253bcd5c58",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p6-61da7c994a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/7/1",
+          "sha256": "c3fe4f8f5e7b5b45f14f7895162db2bd29309bce4f9d141e44090f253bcd5c58",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p6-61da7c994a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/7/2",
+          "sha256": "c3fe4f8f5e7b5b45f14f7895162db2bd29309bce4f9d141e44090f253bcd5c58",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p6-61da7c994a.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/8/0",
+          "sha256": "7fbbc1ede9870eb134f5c2354db0064e3aecded69b7fc124381af4b2e4e1a697",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p7-2963f93e42.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/8/1",
+          "sha256": "7fbbc1ede9870eb134f5c2354db0064e3aecded69b7fc124381af4b2e4e1a697",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p7-2963f93e42.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/8/2",
+          "sha256": "7fbbc1ede9870eb134f5c2354db0064e3aecded69b7fc124381af4b2e4e1a697",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p7-2963f93e42.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/8/3",
+          "sha256": "7fbbc1ede9870eb134f5c2354db0064e3aecded69b7fc124381af4b2e4e1a697",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p7-2963f93e42.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/9/1",
+          "sha256": "5509b309c7ada5c46b35ebd7aa4e1c89218649a425a0cdc30d2e82e92e691290",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p8-7868add30f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/9/2",
+          "sha256": "5509b309c7ada5c46b35ebd7aa4e1c89218649a425a0cdc30d2e82e92e691290",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p8-7868add30f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/9/3",
+          "sha256": "5509b309c7ada5c46b35ebd7aa4e1c89218649a425a0cdc30d2e82e92e691290",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p8-7868add30f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/10/0",
+          "sha256": "62fcbe670348e55fe3a7574309aeec186e5d92098d39891a041fa340a850a9c8",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p9-3451c7d59f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/10/1",
+          "sha256": "62fcbe670348e55fe3a7574309aeec186e5d92098d39891a041fa340a850a9c8",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p9-3451c7d59f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/10/2",
+          "sha256": "62fcbe670348e55fe3a7574309aeec186e5d92098d39891a041fa340a850a9c8",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p9-3451c7d59f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/10/3",
+          "sha256": "62fcbe670348e55fe3a7574309aeec186e5d92098d39891a041fa340a850a9c8",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p9-3451c7d59f.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/11/0",
+          "sha256": "5a268503454e479cf6d69a049ae3d778f0d913d52bf184c51eb607f9645ab5af",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p10-15cd675490.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/11/1",
+          "sha256": "5a268503454e479cf6d69a049ae3d778f0d913d52bf184c51eb607f9645ab5af",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p10-15cd675490.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/11/2",
+          "sha256": "5a268503454e479cf6d69a049ae3d778f0d913d52bf184c51eb607f9645ab5af",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p10-15cd675490.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/12/1",
+          "sha256": "ff0a5e8b4a9e2e48964b0da82a47d8b25fd04f4ec14e1dfe0d56151973d734cc",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p11-ae9df94eb8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/12/2",
+          "sha256": "ff0a5e8b4a9e2e48964b0da82a47d8b25fd04f4ec14e1dfe0d56151973d734cc",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p11-ae9df94eb8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/12/3",
+          "sha256": "ff0a5e8b4a9e2e48964b0da82a47d8b25fd04f4ec14e1dfe0d56151973d734cc",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p11-ae9df94eb8.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/13/0",
+          "sha256": "78bc3d019d43d45c299febf24b70d5f1c2315c1b45344e4c3e6a87e12c28dc7c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p12-ab5fb94aec.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/13/1",
+          "sha256": "78bc3d019d43d45c299febf24b70d5f1c2315c1b45344e4c3e6a87e12c28dc7c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p12-ab5fb94aec.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/13/2",
+          "sha256": "78bc3d019d43d45c299febf24b70d5f1c2315c1b45344e4c3e6a87e12c28dc7c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p12-ab5fb94aec.png",
+          "classification": "excluded"
+        },
+        {
+          "row_ref": "silver/13/3",
+          "sha256": "78bc3d019d43d45c299febf24b70d5f1c2315c1b45344e4c3e6a87e12c28dc7c",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p12-ab5fb94aec.png",
+          "classification": "excluded"
+        }
+      ],
+      "unresolved_rows": [
+        {
+          "row_ref": "silver/2/0",
+          "sha256": "9dae3dc5e871b3fc0cf49c312b4f68b1909a01a8743c5a6488654f23eda1ca74",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "silver/6/0",
+          "sha256": "a0dc7ec91b6c233b9879e33ff78551c92db1ee1d4c85ae638ebbde9432f79ee6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p5-89116e9d89.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "silver/9/0",
+          "sha256": "5509b309c7ada5c46b35ebd7aa4e1c89218649a425a0cdc30d2e82e92e691290",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p8-7868add30f.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "silver/12/0",
+          "sha256": "ff0a5e8b4a9e2e48964b0da82a47d8b25fd04f4ec14e1dfe0d56151973d734cc",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p11-ae9df94eb8.png",
+          "status": "viewport_clipped"
+        },
+        {
+          "row_ref": "silver/14/0",
+          "sha256": "f93b159383ad840b5b962a1e4402784ad970af2d87326e2e60ac45f37f2f6a8b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "silver/15/0",
+          "sha256": "1273a10f8a32343b9a2db5189bdce43cd28cd390804d06d5f3f0a1435b97dfcf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "silver/16/0",
+          "sha256": "a9478a13592c5a725478c34578a42550bc9b4e336007d7dcce77ce367727dea6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "silver/17/0",
+          "sha256": "ff9627c41608dc0a701715cbaa3fc8589ec89c847b290e772f9a86d4f6b6f29f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "silver/18/0",
+          "sha256": "1de135134dc8608e194a646e6f45d344bc5fac30cb9d7579ca7bc2f50e0c2cd9",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+          "status": "read"
+        },
+        {
+          "row_ref": "silver/19/0",
+          "sha256": "deed3c93906d13d6f280d7b5d43a4bdedcf335bdc265de055b683954729ec0aa",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+          "status": "read"
+        }
+      ],
+      "historical_resolution_binding_unknown": [
+        {
+          "row_ref": "silver/14/1",
+          "sha256": "f93b159383ad840b5b962a1e4402784ad970af2d87326e2e60ac45f37f2f6a8b",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        },
+        {
+          "row_ref": "silver/15/1",
+          "sha256": "1273a10f8a32343b9a2db5189bdce43cd28cd390804d06d5f3f0a1435b97dfcf",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        },
+        {
+          "row_ref": "silver/16/1",
+          "sha256": "a9478a13592c5a725478c34578a42550bc9b4e336007d7dcce77ce367727dea6",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        },
+        {
+          "row_ref": "silver/17/1",
+          "sha256": "ff9627c41608dc0a701715cbaa3fc8589ec89c847b290e772f9a86d4f6b6f29f",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        },
+        {
+          "row_ref": "silver/18/1",
+          "sha256": "1de135134dc8608e194a646e6f45d344bc5fac30cb9d7579ca7bc2f50e0c2cd9",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        },
+        {
+          "row_ref": "silver/19/1",
+          "sha256": "deed3c93906d13d6f280d7b5d43a4bdedcf335bdc265de055b683954729ec0aa",
+          "frame": "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png",
+          "reason": "historical_resolution_binding_not_adapted"
+        }
+      ],
+      "resolved_rows": [],
+      "candidate_count": 9,
+      "display_item_count": 9,
+      "candidate_identity_unknown": [],
+      "missing_quantity_per_unit": [
+        "observed_55383428bd1a4b8b362f",
+        "observed_cba820843184eb68a3ba",
+        "observed_d83cd7380f844ad6bb7a",
+        "observed_5fc6aa91549e22544311",
+        "observed_225eaac8ad0f38265eb9",
+        "observed_66e4b3df505b1b99d989",
+        "hint_book_advanced"
+      ],
+      "missing_historical_price": [],
+      "traversal": {
+        "status": "historical_reported",
+        "source": "_research/feature-evidence/live375/final-validation.json",
+        "links": 87,
+        "current_verified": false,
+        "note": "仅引用历史侧证；未在本审计重新证明像素位移、首尾或当前目录"
+      },
+      "current_stock": "unknown",
+      "period": "unknown",
+      "currency": "unknown",
+      "gaps": [
+        "current_stock_unknown",
+        "execution_period_unknown",
+        "execution_currency_unknown",
+        "sku_completeness_unproven",
+        "original_rows_unresolved",
+        "historical_resolution_binding_unknown",
+        "quantity_per_unit_unknown"
+      ],
+      "errors": [],
+      "catalog_complete": false,
+      "can_submit": false
+    }
+  },
+  "errors": [],
+  "source_stats": {
+    "<项目根>\\_research\\feature-evidence\\live375\\six-shop-candidates.json": {
+      "size": 245040,
+      "mtime_ns": 1796542298106397500
+    },
+    "<项目根>\\tools\\shop_catalog_data.json": {
+      "size": 84963,
+      "mtime_ns": 1796551522459618100
+    },
+    "<项目根>\\_research\\feature-evidence\\live367\\catalog_a\\catalog.json": {
+      "size": 713107,
+      "mtime_ns": 1796511525241251800
+    },
+    "<项目根>\\_research\\feature-evidence\\live367\\catalog_b\\catalog.json": {
+      "size": 759741,
+      "mtime_ns": 1796508817559651200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\full-candidate-rows.json": {
+      "size": 1103594,
+      "mtime_ns": 1796448298489745200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\final-validation.json": {
+      "size": 6567,
+      "mtime_ns": 1796448299107579500
+    },
+    "<项目根>\\_research\\feature-evidence\\live373\\final-validation.json": {
+      "size": 80792,
+      "mtime_ns": 1796537911405386900
+    },
+    "<项目根>\\_research\\feature-evidence\\live374\\final-validation.json": {
+      "size": 91152,
+      "mtime_ns": 1796540382370535400
+    },
+    "<项目根>\\_research\\feature-evidence\\live375\\final-validation.json": {
+      "size": 142882,
+      "mtime_ns": 1796543633729082000
+    },
+    "<项目根>\\tools\\shop_catalog_resolutions.json": {
+      "size": 2328,
+      "mtime_ns": 1796575362123489200
+    },
+    "<项目根>\\_research\\feature-evidence\\live370\\visible-title-recheck.json": {
+      "size": 255825,
+      "mtime_ns": 1796519328044412500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png": {
+      "size": 634056,
+      "mtime_ns": 1796445121450140700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png": {
+      "size": 634245,
+      "mtime_ns": 1796446931263054700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png": {
+      "size": 643574,
+      "mtime_ns": 1796445157616554700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png": {
+      "size": 641387,
+      "mtime_ns": 1796447130483615800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png": {
+      "size": 665932,
+      "mtime_ns": 1796444980998082800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png": {
+      "size": 677649,
+      "mtime_ns": 1796444990946054600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png": {
+      "size": 626023,
+      "mtime_ns": 1796445000767538600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png": {
+      "size": 618165,
+      "mtime_ns": 1796445010425569800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png": {
+      "size": 632192,
+      "mtime_ns": 1796445020178629900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png": {
+      "size": 621521,
+      "mtime_ns": 1796445069424192800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png": {
+      "size": 623107,
+      "mtime_ns": 1796446239519520000
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png": {
+      "size": 623249,
+      "mtime_ns": 1796446249537329700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png": {
+      "size": 622361,
+      "mtime_ns": 1796446259235819500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png": {
+      "size": 621225,
+      "mtime_ns": 1796446268883611500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png": {
+      "size": 621396,
+      "mtime_ns": 1796446278720166100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png": {
+      "size": 621621,
+      "mtime_ns": 1796446288610055600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png": {
+      "size": 621424,
+      "mtime_ns": 1796446298479184300
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p5-67d5bc3f9f.png": {
+      "size": 636676,
+      "mtime_ns": 1796445029786798700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p6-9a19d6debb.png": {
+      "size": 636496,
+      "mtime_ns": 1796445039533906600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p7-8ad0044583.png": {
+      "size": 631201,
+      "mtime_ns": 1796445049529293000
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p8-37bdaa0383.png": {
+      "size": 629493,
+      "mtime_ns": 1796445059531890200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p3-ffff13ce53.png": {
+      "size": 633837,
+      "mtime_ns": 1796446355622665600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png": {
+      "size": 609296,
+      "mtime_ns": 1796446365642800200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png": {
+      "size": 606460,
+      "mtime_ns": 1796446375415029300
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png": {
+      "size": 608346,
+      "mtime_ns": 1796446385149371000
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p5-3a1d6b6108.png": {
+      "size": 624255,
+      "mtime_ns": 1796446844413861800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png": {
+      "size": 613112,
+      "mtime_ns": 1796446854062925500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png": {
+      "size": 607113,
+      "mtime_ns": 1796446863763054100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png": {
+      "size": 607201,
+      "mtime_ns": 1796446873456363800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png": {
+      "size": 606904,
+      "mtime_ns": 1796446883484207600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png": {
+      "size": 606162,
+      "mtime_ns": 1796446893272616100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png": {
+      "size": 604592,
+      "mtime_ns": 1796446902952791200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p13-5447596ac1.png": {
+      "size": 634001,
+      "mtime_ns": 1796446453262343700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p7-373d627610.png": {
+      "size": 618043,
+      "mtime_ns": 1796446394843699800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p8-925fb08c37.png": {
+      "size": 620399,
+      "mtime_ns": 1796446404604546600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p9-cb63c11707.png": {
+      "size": 620552,
+      "mtime_ns": 1796446414391587400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p10-a920a264c2.png": {
+      "size": 634306,
+      "mtime_ns": 1796446424199749100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p11-db8b3305c0.png": {
+      "size": 628032,
+      "mtime_ns": 1796446433935847100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p12-67e81a2436.png": {
+      "size": 624044,
+      "mtime_ns": 1796446443600255600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p14-e333fa247f.png": {
+      "size": 632466,
+      "mtime_ns": 1796446462918584400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p0-b1d5c863f1.png": {
+      "size": 634732,
+      "mtime_ns": 1796446795844903400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p1-9f91cb7580.png": {
+      "size": 618976,
+      "mtime_ns": 1796446805705280000
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p2-b2846898d1.png": {
+      "size": 624858,
+      "mtime_ns": 1796446815401270500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p3-878f9ca982.png": {
+      "size": 625674,
+      "mtime_ns": 1796446825038728900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p4-4d50163a40.png": {
+      "size": 628923,
+      "mtime_ns": 1796446834754510200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png": {
+      "size": 654700,
+      "mtime_ns": 1796446941200159200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png": {
+      "size": 666138,
+      "mtime_ns": 1796446951068044900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p5-4f66dd662a.png": {
+      "size": 664877,
+      "mtime_ns": 1796446981212804200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p8-75c5ed7cfb.png": {
+      "size": 668279,
+      "mtime_ns": 1796447011755775600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p9-51aab14f37.png": {
+      "size": 663553,
+      "mtime_ns": 1796447021775859800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p12-1a317fe02f.png": {
+      "size": 671874,
+      "mtime_ns": 1796447051713433800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p3-e73641ef0c.png": {
+      "size": 656116,
+      "mtime_ns": 1796446961033180300
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p4-57ea9b4908.png": {
+      "size": 667276,
+      "mtime_ns": 1796446971115316400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p6-90088ddf72.png": {
+      "size": 671183,
+      "mtime_ns": 1796446991643585200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p7-b32c23fbae.png": {
+      "size": 670938,
+      "mtime_ns": 1796447001808891200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p10-a47fc33336.png": {
+      "size": 656621,
+      "mtime_ns": 1796447031710401500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p11-5ce5b82331.png": {
+      "size": 671028,
+      "mtime_ns": 1796447041672079600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p13-f5848417dc.png": {
+      "size": 663475,
+      "mtime_ns": 1796447061794396300
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p14-e6073eff77.png": {
+      "size": 663518,
+      "mtime_ns": 1796447071898007900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p15-c9f1c78ade.png": {
+      "size": 661694,
+      "mtime_ns": 1796447082022974600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p16-2ff3f9cda8.png": {
+      "size": 662355,
+      "mtime_ns": 1796447092083039800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png": {
+      "size": 645672,
+      "mtime_ns": 1796447140363662500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png": {
+      "size": 657450,
+      "mtime_ns": 1796447150245579100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png": {
+      "size": 670377,
+      "mtime_ns": 1796447258373998100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png": {
+      "size": 670568,
+      "mtime_ns": 1796447268270697400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png": {
+      "size": 670829,
+      "mtime_ns": 1796447278074503200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png": {
+      "size": 670160,
+      "mtime_ns": 1796447287819606000
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p4-bb8966eee8.png": {
+      "size": 655628,
+      "mtime_ns": 1796447170015854000
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p6-38adfd6cd3.png": {
+      "size": 660603,
+      "mtime_ns": 1796447189575453300
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p8-f6cff5897e.png": {
+      "size": 660166,
+      "mtime_ns": 1796447209176886300
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p3-9aa28b2492.png": {
+      "size": 653875,
+      "mtime_ns": 1796447160205889100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p5-05669909c1.png": {
+      "size": 670240,
+      "mtime_ns": 1796447179826292500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p7-6b5f415cc7.png": {
+      "size": 669452,
+      "mtime_ns": 1796447199390668400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p9-8dc0b428aa.png": {
+      "size": 666790,
+      "mtime_ns": 1796447219262644400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p10-5698056793.png": {
+      "size": 659369,
+      "mtime_ns": 1796447228994947000
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p11-8761ae0db1.png": {
+      "size": 663063,
+      "mtime_ns": 1796447238814812100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p12-7322d57b7e.png": {
+      "size": 662526,
+      "mtime_ns": 1796447248622297100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png": {
+      "size": 643126,
+      "mtime_ns": 1796445193241233900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png": {
+      "size": 643411,
+      "mtime_ns": 1796447325922412800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png": {
+      "size": 645181,
+      "mtime_ns": 1796447335726657100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png": {
+      "size": 659805,
+      "mtime_ns": 1796447454936577900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png": {
+      "size": 659522,
+      "mtime_ns": 1796447465042110300
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png": {
+      "size": 657699,
+      "mtime_ns": 1796447475498291200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png": {
+      "size": 658343,
+      "mtime_ns": 1796447485472388800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p5-4313accbce.png": {
+      "size": 655432,
+      "mtime_ns": 1796447374926992900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p7-bf08bb5c7f.png": {
+      "size": 654576,
+      "mtime_ns": 1796447394715098200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p9-acf2ab3651.png": {
+      "size": 665229,
+      "mtime_ns": 1796447414581393400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p11-2ed43f8d36.png": {
+      "size": 659934,
+      "mtime_ns": 1796447434841727700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p2-8d5e1182d9.png": {
+      "size": 653968,
+      "mtime_ns": 1796447345430685100
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p3-2d0b4b8e31.png": {
+      "size": 656014,
+      "mtime_ns": 1796447355375420200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p4-1e8fa401b3.png": {
+      "size": 656311,
+      "mtime_ns": 1796447365269834600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p6-a01902d61b.png": {
+      "size": 658938,
+      "mtime_ns": 1796447384926014600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p8-735479da2c.png": {
+      "size": 656667,
+      "mtime_ns": 1796447404519658500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p10-0deae2c6d1.png": {
+      "size": 656181,
+      "mtime_ns": 1796447424881426600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p12-915454d971.png": {
+      "size": 670222,
+      "mtime_ns": 1796447444795688700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png": {
+      "size": 645464,
+      "mtime_ns": 1796445228591521600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png": {
+      "size": 644060,
+      "mtime_ns": 1796447523612952900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png": {
+      "size": 642953,
+      "mtime_ns": 1796447533427169500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png": {
+      "size": 662177,
+      "mtime_ns": 1796447543219308700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png": {
+      "size": 661323,
+      "mtime_ns": 1796447651280488200
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png": {
+      "size": 661232,
+      "mtime_ns": 1796447661184686500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png": {
+      "size": 661504,
+      "mtime_ns": 1796447671103205700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png": {
+      "size": 661343,
+      "mtime_ns": 1796447897948000700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png": {
+      "size": 662372,
+      "mtime_ns": 1796447908173419400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png": {
+      "size": 662242,
+      "mtime_ns": 1796447918075459500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p5-89116e9d89.png": {
+      "size": 665380,
+      "mtime_ns": 1796447572373340400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p8-7868add30f.png": {
+      "size": 661358,
+      "mtime_ns": 1796447602118247400
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p11-ae9df94eb8.png": {
+      "size": 658601,
+      "mtime_ns": 1796447631424547500
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p3-14df7652ff.png": {
+      "size": 658501,
+      "mtime_ns": 1796447552929479900
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p4-9a0bd48843.png": {
+      "size": 657279,
+      "mtime_ns": 1796447562621665800
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p6-61da7c994a.png": {
+      "size": 660880,
+      "mtime_ns": 1796447582285744300
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p7-2963f93e42.png": {
+      "size": 671107,
+      "mtime_ns": 1796447592236821000
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p9-3451c7d59f.png": {
+      "size": 667101,
+      "mtime_ns": 1796447611923940700
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p10-15cd675490.png": {
+      "size": 660935,
+      "mtime_ns": 1796447621720242600
+    },
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p12-ab5fb94aec.png": {
+      "size": 668856,
+      "mtime_ns": 1796447641297542600
+    }
+  },
+  "generated_at": "2026-12-06T16:43:17.786897+00:00",
+  "source_updated_at": "2026-12-06T16:42:42.123489+00:00",
+  "source_time_kind": "file_mtime",
+  "source_fingerprints": {
+    "<项目根>\\_research\\feature-evidence\\live375\\six-shop-candidates.json": "68624a703cf81fd14a32ab9c6c778b17504d837d1615aedb3757dee53509a71c",
+    "<项目根>\\tools\\shop_catalog_data.json": "c2d7c1155897ef2f9bab79cff145315f371b8f46e6921502583d2c1f3365a2dc",
+    "<项目根>\\_research\\feature-evidence\\live367\\catalog_a\\catalog.json": "0ce2a85a581544a65d718442a9c9386630d13e6370669ab748f8cb1b1f657816",
+    "<项目根>\\_research\\feature-evidence\\live367\\catalog_b\\catalog.json": "508b300dd3a351278b6cb3cef892b08ce99ab5d6f3e924f6174a3ebb47139b62",
+    "<项目根>\\_research\\feature-evidence\\live347\\full-candidate-rows.json": "ff68710be0d607cb63cb6107a5f307030893684000fa2055bf1a1d6df4b2002c",
+    "<项目根>\\_research\\feature-evidence\\live347\\final-validation.json": "b49e6593269659f31805cc26de34fa442c114c8102d0f09928ae56a4ed1e30a0",
+    "<项目根>\\_research\\feature-evidence\\live373\\final-validation.json": "a7fed85c73ae016bbf0289cae21b1af7c6c10273815f2ea43168c9e60f1300ee",
+    "<项目根>\\_research\\feature-evidence\\live374\\final-validation.json": "29bbf4bc2a49801376336483f6dea10263d6e969f1f6ddd21b9dc2492cd38eea",
+    "<项目根>\\_research\\feature-evidence\\live375\\final-validation.json": "4971c26061bdbf5447da0244758b739fbd6629c4b546dc7c71049f32630bd700",
+    "<项目根>\\tools\\shop_catalog_resolutions.json": "4102f389303258e571647c9f629ef744b5e5013dad103d485656a7ac76bc9db5",
+    "<项目根>\\_research\\feature-evidence\\live370\\visible-title-recheck.json": "7d15664b3a08c48ca537cb4052288d0e64352ec1597bef373dc92ef7d8f12716",
+    "<项目根>\\_research\\feature-evidence\\live347\\clover-p0-c751d724aa.png": "641a3fd82200b97e882779240095292a9bc64ea01c7e877cad5e6f9517ed03b4",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p0-5e696ea31b.png": "81a5e1eb1fa64bd5b9a5577726a7632476ac77f3542d1345ef0fcac32fab61f1",
+    "<项目根>\\_research\\feature-evidence\\live347\\rainbow-p0-257c7bbf18.png": "87335505f39ae6bb09d6d94f7693bed6340f0d98dd13e14eff571ae29d6884c4",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p0-100244e160.png": "c66e34a4484cf71c1240aba70b4335c76c242fff2ac0ff47761b054270ee2ac4",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p0-60c4a6c5a3.png": "7386dd0e0b1461f0a70b0c65a0cd624b028aa9a4e7eff51929c01dd4cab89887",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p1-5b8609988f.png": "a8a31381294a40cbac823806ce53939f9d30b32bbb0f483790c50df0cbbd5ff0",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p2-220f92ba09.png": "5e38b4e31613551e31ed7976c419e8f87c4d4b871430d7a10f05b90f0a00cd57",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p3-f08a0426ce.png": "8e1bfdac1a609f714c5d4bf3ef61c4e7dad7f2da161185eeafce9364ca679080",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p4-db36fc0c7f.png": "cf35ae362f821e7ec7e7fcadd78c1aaddf2f1756c4086282c2738d6606643426",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p9-3d75335c10.png": "b52d11eff11b4458f56a28f2ea777aea1a1d1f1166328a2392e248bd41192181",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p0-efd3e426b0.png": "67c9dba1556de63e323adbcf91038a0bc8083167b4eb940aa2ffefdc78261e79",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p1-847af6726d.png": "eea5fbb030781f191e1418a85b9231591aeb7aab66a8a29a5357f3a468cba076",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p2-b43d265086.png": "ccdc7a696c3f736e565aa72221aa022a54586db4ec4aec499b458cb93391c4c2",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p3-11f46a8f69.png": "22e3ff0daac9b33e69efa3174bb7fc943109f32ca3a365c0dae90962c456a9af",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p4-8697a9e406.png": "74382c34c660e9135b374edb746f8d481682bdefaef29eea1fc4d31c18fe4e85",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p5-4b19b7e1eb.png": "9b92fa5ede02c850a5980b295ef53496b6c3cf783407fac2b828971f6f77b905",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-friend-p6-e5c6afb87c.png": "ccfd49c67c6084a0adb624f640f899921213f93319c3ab2456c2efa72514300d",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p5-67d5bc3f9f.png": "87c43b14a1b47cc6da69a381554fbc68a7b052c68fcee2e39edc3b29fca0b35b",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p6-9a19d6debb.png": "e18dbf2135571cd8a071ecb31b3edd0c4a94ac5f233c7d9300485c2eb3a15cb3",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p7-8ad0044583.png": "e78b13d8f1a825be845a3831bd5c22bcfb2fd4ad0543dac67c01fff17d4bf75b",
+    "<项目根>\\_research\\feature-evidence\\live347\\friend-p8-37bdaa0383.png": "6d6266b6283d95b84c9f4c0c3ddbce477972f54dfd88a2449c222beb091cf955",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p3-ffff13ce53.png": "047d4d19bf2d5bab5ed121af1a02fbe60f222c44965188ef18c6ce711db7ee48",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p4-de2678e4eb.png": "f0f1d5c5741c66092225c43931652338d783a700d13d965348104eb15410e6ef",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p5-1e7b06855a.png": "c6e03bd4fbcdfa6f50875eb57231cf1db88c9f3fa87af484814166fe1bb61e4e",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p6-cbe3416bd1.png": "73a21f525868fd756c5a9444503cac027fa983822ea13d179bcae755d5fcb7db",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p5-3a1d6b6108.png": "d8668ab9034b68d8c868a3c4e4351ef42b52d7460d4f88f8073d64ed222b0310",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p6-3428368a40.png": "d76eb730082ea9afb0f3e7dd00191287d8d649d80344b57a3c3ae07d5a7b47ba",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p7-45ae536e9b.png": "5ef840b0f78f47356857dc6affb9f63196ced11f98a8621580cf8fd53f6bcc78",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p8-f24ac558fd.png": "b36acf60eeb929b62a4e113ac01dfa5fe2d6151540ac1255971c158bd23f857a",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p9-d331931462.png": "d5226b1491d17cd98c53ffa8086027ac08e4d2673ad2379a96cec85988266d0a",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p10-fac84d8051.png": "61551af67f4699c64c7dbe974baf143284d4caa31aed2a3a5662dc30187d36c6",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p11-07e35a5e86.png": "f08ce20268a344e36b5b2969742ec11a14a1d259d64595a5fcda724afc8df705",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p13-5447596ac1.png": "1b615432e67a1dcc928f7d41ef6a248d119dac1df9e104c8dd03e587f5adc23b",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p7-373d627610.png": "3e3bbcdaa0d7dd3bede0665289e4d2c2b11b4b2f269706a8ebca4addb755dfa6",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p8-925fb08c37.png": "a20a5614a15e3dd0226ae11fd3962c339872f7b21da2fd4e5e21b12d5d0f9abd",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p9-cb63c11707.png": "81f6964e9a81dbf49a21e8034bbcf0ad4d1b2208c55c1560ac3870855c518547",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p10-a920a264c2.png": "d7089eb5734906f7a2c5ec659c6954c92bbc76462f40fb5e67f6ff6df7d351ac",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p11-db8b3305c0.png": "cf11fd66eb278467a45b35826a8843ccde97458a0bcdf979ce90caf55e286dc2",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p12-67e81a2436.png": "07738afe4feb6b70924b85b7f46ff7c5fcad9ee73cf067c7ff6f04620af20ca2",
+    "<项目根>\\_research\\feature-evidence\\live347\\tail-trainer-p14-e333fa247f.png": "a690cc9113224fb8c09fc570e8aebc382acc91ea711b20e0f97730c06ee6f1c7",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p0-b1d5c863f1.png": "b9f1cf7e6fc51b8b970099f27cf01e1dd9540fc8f930a4858815cd600bc50820",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p1-9f91cb7580.png": "9e27ef06b0c08ad7fb7b34fe1fb2c8ef842a0c1f2ca28406d1032e44777d5ff3",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p2-b2846898d1.png": "e71a6b919956f07aebcee0647dc782217847ade260f8b62fabf7025b6f1cbd69",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p3-878f9ca982.png": "ba674c437d340aa4e86a25804a81ea497b3e1905e515d1f2e5cbe207bad13e82",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-trainer-p4-4d50163a40.png": "c91a8a1ae6999d371112103458db7528c9f65e7ef3ce2749142b5aa79a93f10f",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p1-1175d56d7a.png": "b3dbd774983b6ade2819da5fe1b1b6e46820a6ff6d8dd79633de4b209dc4e2ee",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p2-9f56a3a916.png": "7397b682a3e6172100545bd8e1c2c5278b257393f89a173945b5e71f6363d93e",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p5-4f66dd662a.png": "b06bb8daa21e64cc639304582cdcae31b27223ca2e44fb299877b154c97f423b",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p8-75c5ed7cfb.png": "92625800ed6a643af8ec53571aba648947c9e6485166ab0a013be9c5dd0f287d",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p9-51aab14f37.png": "7635d440040c552c93743eaeacf8210649bf92d90a58b0df745580b208c7c238",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p12-1a317fe02f.png": "fcb46f89905b4788e2968c2af01a0d75195f4a333beda1ab469caa8bc2d51f5d",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p3-e73641ef0c.png": "39356db49395ac3880e5237a637c1c81fa51cbf9f6d8870f387ddc706a264e31",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p4-57ea9b4908.png": "ea7601811108583feef8d487339c878ae6445280ad32ce13ab2d12d354a79356",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p6-90088ddf72.png": "1de06bb4a84722d40f5d569dfe364c03722fca8dc2f1a5a86a627fae5d1647a2",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p7-b32c23fbae.png": "2359ca630d2150d55645a556983bbe8a671593c60ee7e9b3b4f83ec97e02480c",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p10-a47fc33336.png": "695ca225b6d8f7e713bc813f0df539a43b5e5adf7d17b7db9443ac2ef35eb757",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p11-5ce5b82331.png": "61f24b0bd9d25fa5dc18a38c5e46baaf333d72b2f6ab6df22ac29248240d94cf",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p13-f5848417dc.png": "f70ccb2069908c1d984a523bcafd52acd47061d862558e91d5a5cb10473653d2",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p14-e6073eff77.png": "cabb155938f15a70c35101cd24680d6645f5a015338118849b49714fc9cb34b0",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p15-c9f1c78ade.png": "225d88d5607786a9a283a88d5365598cb394abc6c086d17c9f257133b80958e6",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-clover-p16-2ff3f9cda8.png": "0ef38ca7212d27bce87a4af402b7720216a9ccfc3c3fc1c7243af3fd5b98f635",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p1-951ea1624e.png": "c0326b77806604824b134255943657f1eccb328bcbd8c5d82b9d5ae8c1ba926f",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p2-9e60997c7a.png": "a58db9a864c4943ff7dcf84c07dfe3b3868400ca1bc9e52632824009ef33ca23",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p13-a7b40fe91d.png": "cc2fb9ebb45b797cc3d15d65da8d634f36f01e586abec4d2eab351bf7fe4ffc7",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p14-e8dd73c466.png": "33e763f6f61e4d540df22d51d6ab472f6d712c73cd6ec1de965ed1904d5f944d",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p15-af37188693.png": "64656ef379eaec1371d93fbd3e172fc8c28bcdc88fcd43002af795c69c6dad3c",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p16-cb5f4e0a13.png": "b504596fec0074563049cceb0c2f6025ea0a6eedfc37a5be763c8f2b5a1af6a0",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p4-bb8966eee8.png": "7d6a911e2b168c4327e362cac7668470de9dfb6ff7fabc194e8b15e0bc36f5de",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p6-38adfd6cd3.png": "2ea34e2414effd388fabb798d7ca0089f913bfd47b09a7416a78798637e47761",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p8-f6cff5897e.png": "8328d376f04780213f6c94f1381f745351a57c04d00fa78f893d60f6fab133eb",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p3-9aa28b2492.png": "92e2111100ccd76da486cd31c6c18ba3e018065cc68035ca4c44400366c1e6f1",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p5-05669909c1.png": "9876180319c18ddc67a696f334536fad1796f77207ae37439322065f25cc68d0",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p7-6b5f415cc7.png": "4b735579eb99d9cdbb44ecccd66fde884a1a16442df888c7f4bb72d7ac176b8f",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p9-8dc0b428aa.png": "0c7d1cdd0e4eebf2e7e457b11567eb69769c00c5c5164a801d57d05d73250190",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p10-5698056793.png": "151f48578da22049da4fac554fe4dda6c253091d2d535153efe15912f31e778e",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p11-8761ae0db1.png": "5d86b8fbdbb50bf65a2ab26a9dcc373ce3b72e1e9e86e80d33bc7e5dd8dc1927",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-rainbow-p12-7322d57b7e.png": "f55a419cae884b485f40797c395d25cfe8dfcfcbbfbbd2a3202ff6ff57d15e27",
+    "<项目根>\\_research\\feature-evidence\\live347\\gold-p0-d38e6e8364.png": "cb33d1969a53e215bc7c2b7ce17b432bb66ebfdaaf20bdc9e2c307c4cb3b27fc",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p0-bc3d53afa1.png": "a69a2fbd5220886add9f6f674f67edf2273046bbd7562fd905d0a9a38b4a86f9",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p1-016cdf8c12.png": "829d70bfbb409b147724f621d136169e8a32e44ccaa025ddacddce2f517e862a",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p13-99955f6aa3.png": "a9dd757f9d0dd769b6e63039a6104ae0b3bafbaad21cb686ddaab0e8c2c7aa48",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p14-97cdb23156.png": "8a1b13f0519e13b35b26cd4d6d85307b54d41bdd18a31dd3c954f089249d5850",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p15-57fa0b90fd.png": "0617ca3fca9f7484cb08f61aa47c594f6c44b88339f431ab8e873d2e0bdee6e5",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p16-d936811389.png": "e82d8087ca8afc075a3368f90b1e57216a2803a446ef00a06d79336b13b1895e",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p5-4313accbce.png": "355bbff423b05f79f0df72ca319757f50d573e6cb75d381e21000230596bf734",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p7-bf08bb5c7f.png": "3106d1fb8ec06fd3901395a8177c99a94b6652bfeb9c16fb45af004a998f73ec",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p9-acf2ab3651.png": "c2e35db146c7d108de0a89f6372933ad438d2e23eecf8e8fcc1519e86af00ec2",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p11-2ed43f8d36.png": "1d2b59419250efce5aa5bf227b4944637b5fb99939936b9b1986980bd71a0241",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p2-8d5e1182d9.png": "aaea4700e585036c6ca5af527e88611fb4f0521f6da2434c3021521de6fce05a",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p3-2d0b4b8e31.png": "58d776e04fb4a9646c04ee5817a5dcb18d529ca2b6f64740ff52650d85e27f53",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p4-1e8fa401b3.png": "5f337401baf21bfa07a48b0cedd897cdbf95cd6e4ad258c156cf394317ec195c",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p6-a01902d61b.png": "6088c7fe0f8c3ef61af6f9e6d85df0d0962fb887ce2cc94048450c1c23b1d7ce",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p8-735479da2c.png": "53f845a7d355a815ca3801b78a467ab2a0e1b95b2e8989db332bbd6ebf59168a",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p10-0deae2c6d1.png": "bad1c5a941b0c94d00e718a341afb923550a0eb4c32c3633771e3d0de296bde6",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-gold-p12-915454d971.png": "ddb6289258fa8dc3b4bfe9ddca967160edde1bf65379e58b7cd46d3660265b1b",
+    "<项目根>\\_research\\feature-evidence\\live347\\silver-p0-8763b52276.png": "79b08242897bcc426239823b688cee71ddaf2183d83fc3a80d8c56914366d770",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p0-e9f3899003.png": "7649b7a40bb730e712a839ed456e850685bbd519c755362498dfbbaaf9ee5783",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p1-5554775719.png": "9dae3dc5e871b3fc0cf49c312b4f68b1909a01a8743c5a6488654f23eda1ca74",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p2-c7959c83c3.png": "efcb0b2b943aee72f65788f1fa49ddccda398b887f06552eadecb67d80b0e05c",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p13-8e099d9b5e.png": "f93b159383ad840b5b962a1e4402784ad970af2d87326e2e60ac45f37f2f6a8b",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p14-e8bdf0176a.png": "1273a10f8a32343b9a2db5189bdce43cd28cd390804d06d5f3f0a1435b97dfcf",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p15-2574a288d1.png": "a9478a13592c5a725478c34578a42550bc9b4e336007d7dcce77ce367727dea6",
+    "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p0-e821d9bdee.png": "ff9627c41608dc0a701715cbaa3fc8589ec89c847b290e772f9a86d4f6b6f29f",
+    "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p1-097b475559.png": "1de135134dc8608e194a646e6f45d344bc5fac30cb9d7579ca7bc2f50e0c2cd9",
+    "<项目根>\\_research\\feature-evidence\\live347\\silver-finish-p2-fc9ab60395.png": "deed3c93906d13d6f280d7b5d43a4bdedcf335bdc265de055b683954729ec0aa",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p5-89116e9d89.png": "a0dc7ec91b6c233b9879e33ff78551c92db1ee1d4c85ae638ebbde9432f79ee6",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p8-7868add30f.png": "5509b309c7ada5c46b35ebd7aa4e1c89218649a425a0cdc30d2e82e92e691290",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p11-ae9df94eb8.png": "ff0a5e8b4a9e2e48964b0da82a47d8b25fd04f4ec14e1dfe0d56151973d734cc",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p3-14df7652ff.png": "53dd74d75c2d4e6719080d84b68b2b3095aac5a8dd8b2d51ffe2a5f5437c3e80",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p4-9a0bd48843.png": "947e32c024d662cc8890b4959a193599fea0f9e10d0648fb3e299452bdbcdb00",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p6-61da7c994a.png": "c3fe4f8f5e7b5b45f14f7895162db2bd29309bce4f9d141e44090f253bcd5c58",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p7-2963f93e42.png": "7fbbc1ede9870eb134f5c2354db0064e3aecded69b7fc124381af4b2e4e1a697",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p9-3451c7d59f.png": "62fcbe670348e55fe3a7574309aeec186e5d92098d39891a041fa340a850a9c8",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p10-15cd675490.png": "5a268503454e479cf6d69a049ae3d778f0d913d52bf184c51eb607f9645ab5af",
+    "<项目根>\\_research\\feature-evidence\\live347\\continued-silver-p12-ab5fb94aec.png": "78bc3d019d43d45c299febf24b70d5f1c2315c1b45344e4c3e6a87e12c28dc7c"
+  },
+  "verified_frame_files": 115
+}

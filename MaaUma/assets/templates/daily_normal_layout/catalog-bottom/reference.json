@@ -1,0 +1,72 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "0,1000,720,28": {
+      "bytes": 2406,
+      "crop": "0-1000-720-28.png",
+      "sha256": "c3efa41252d3590dea12b71ef4968ec962f81a5b710b77136e10b131ced21db7",
+      "shape": [
+        28,
+        720,
+        3
+      ]
+    },
+    "0,615,720,413": {
+      "bytes": 176618,
+      "crop": "0-615-720-413.png",
+      "sha256": "aefdeee83a4badfa5400f23375ab225f48781b75cb82617c67f11451d98fd050",
+      "shape": [
+        413,
+        720,
+        3
+      ]
+    },
+    "690,615,30,413": {
+      "bytes": 2012,
+      "crop": "690-615-30-413.png",
+      "sha256": "d6a4e26d03f293f095a249feafec47290e00e8d42c36d477929faf05f6503e7c",
+      "shape": [
+        413,
+        30,
+        3
+      ]
+    },
+    "80,620,135,86": {
+      "bytes": 13400,
+      "crop": "80-620-135-86.png",
+      "sha256": "aa19862dd23e07f39a42accfddb84fdc50f5f387bc1cf388b0e19fee57fd22b5",
+      "shape": [
+        86,
+        135,
+        3
+      ]
+    },
+    "80,764,135,88": {
+      "bytes": 14105,
+      "crop": "80-764-135-88.png",
+      "sha256": "c462a5e245c5ef4a7a04d8c7cc238d0c339040300e77b62c5efe461e6c14d349",
+      "shape": [
+        88,
+        135,
+        3
+      ]
+    },
+    "80,909,135,88": {
+      "bytes": 13272,
+      "crop": "80-909-135-88.png",
+      "sha256": "c8a722eba0653120b7e3c3da8e8752eeeb8868de5156950f34ee3e29d6b0e2e9",
+      "shape": [
+        88,
+        135,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_research/feature-evidence/live400/difficulty-scroll-1.png",
+  "source_sha256": "6acb643d9c56d25c3b35e3f92d8622b1959c1d20aeb17b2901d85f076f8f3dad"
+}

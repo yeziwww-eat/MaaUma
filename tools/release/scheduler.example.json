@@ -1,0 +1,98 @@
+{
+  "scheduler_enabled": false,
+  "settings": {
+    "refresh_hour": 5,
+    "idle_power": "keep",
+    "refill_mode": "wait",
+    "refill_allow_gem": false,
+    "daily_race": {
+      "enabled": false
+    },
+    "daily_legend": {
+      "enabled": false
+    },
+    "monthly_shop": {
+      "enabled": false
+    },
+    "nationwide_tour": {
+      "enabled": false
+    },
+    "story": {
+      "enabled": false
+    },
+    "notify": {
+      "enabled": false,
+      "webhook_url": "",
+      "email": {
+        "enabled": false,
+        "smtp_host": "",
+        "smtp_port": 465,
+        "ssl": true,
+        "user": "",
+        "password": "",
+        "to": ""
+      },
+      "on_success": false,
+      "on_failure": false,
+      "on_daily": false
+    }
+  },
+  "tasks": [
+    {
+      "id": "train",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    },
+    {
+      "id": "arena",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    },
+    {
+      "id": "daily_reward",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    },
+    {
+      "id": "goto_main",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    },
+    {
+      "id": "daily_race",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    },
+    {
+      "id": "daily_legend",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    },
+    {
+      "id": "monthly_shop",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    },
+    {
+      "id": "nationwide_tour",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    },
+    {
+      "id": "story",
+      "enabled": false,
+      "user_armed": false,
+      "next_run": null
+    }
+  ],
+  "daily_report_next": null,
+  "maintenance_until": null
+}

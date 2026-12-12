@@ -1,0 +1,27 @@
+test_bad_encoding_and_missing_file_fail_closed (__main__.ReleaseBoundaryTests.test_bad_encoding_and_missing_file_fail_closed) ... ok
+test_duplicate_case_alias (__main__.ReleaseBoundaryTests.test_duplicate_case_alias) ... ok
+test_examples_are_new_disabled_configs (__main__.ReleaseBoundaryTests.test_examples_are_new_disabled_configs) ... ok
+test_full_frame_inside_template_directory_rejected (__main__.ReleaseBoundaryTests.test_full_frame_inside_template_directory_rejected) ... ok
+test_hardlink_rejected (__main__.ReleaseBoundaryTests.test_hardlink_rejected) ... ok
+test_manifest_traversal_rejected (__main__.ReleaseBoundaryTests.test_manifest_traversal_rejected) ... ok
+test_missing_core_rejected (__main__.ReleaseBoundaryTests.test_missing_core_rejected) ... ok
+test_new_source_cannot_silently_disappear (__main__.ReleaseBoundaryTests.test_new_source_cannot_silently_disappear) ... ok
+test_no_business_import (__main__.ReleaseBoundaryTests.test_no_business_import) ... ok
+test_path_escape_and_aliases (__main__.ReleaseBoundaryTests.test_path_escape_and_aliases) ... ok
+test_private_allowlist_injection_rejected (__main__.ReleaseBoundaryTests.test_private_allowlist_injection_rejected) ... ok
+test_private_files_remain_and_are_excluded (__main__.ReleaseBoundaryTests.test_private_files_remain_and_are_excluded) ... ok
+test_read_race_rejected (__main__.ReleaseBoundaryTests.test_read_race_rejected) ... ok
+test_reparse_attribute_rejected_without_creating_link (__main__.ReleaseBoundaryTests.test_reparse_attribute_rejected_without_creating_link) ... ok
+test_required_source_preserved_and_readonly (__main__.ReleaseBoundaryTests.test_required_source_preserved_and_readonly) ... ok
+test_scan_redacts_all_values (__main__.ReleaseBoundaryTests.test_scan_redacts_all_values) ... ok
+test_small_template_retained (__main__.ReleaseBoundaryTests.test_small_template_retained) ... ok
+test_symlink_file (__main__.ReleaseBoundaryTests.test_symlink_file) ... skipped 'OS refused symlink creation; no elevation attempted'
+test_symlink_mode_rejected_without_creating_link (__main__.ReleaseBoundaryTests.test_symlink_mode_rejected_without_creating_link) ... ok
+test_symlink_parent (__main__.ReleaseBoundaryTests.test_symlink_parent) ... skipped 'OS refused symlink creation; no elevation attempted'
+test_syntax_error_sanitized (__main__.ReleaseBoundaryTests.test_syntax_error_sanitized) ... ok
+test_utf16_launcher (__main__.ReleaseBoundaryTests.test_utf16_launcher) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 1.592s
+
+OK (skipped=2)

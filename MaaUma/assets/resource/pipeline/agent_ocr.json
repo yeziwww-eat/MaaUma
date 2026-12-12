@@ -1,0 +1,7 @@
+{
+    "Agent_OCR": {
+        "recognition": "OCR",
+        "action": "DoNothing",
+        "next": []
+    }
+}

@@ -1,0 +1,7 @@
+# 从本机 py_libs/*.dist-info/METADATA 观察到的版本；不是解析器生成的 lock。
+# 未联网验证这些精确版本是否仍可下载，未安装依赖，未包含依赖包。
+MaaFw==5.14.3
+MaaAgentBinary==1.0.1
+numpy==2.5.4
+Pillow==13.0.0
+StrEnum==0.4.15

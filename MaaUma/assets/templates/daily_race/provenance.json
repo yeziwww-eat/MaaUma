@@ -1,0 +1,332 @@
+[
+  {
+    "template": "hub_heading.png",
+    "source": "_shots/feature_daily_hub.png",
+    "crop_xywh": [
+      326,
+      770,
+      170,
+      28
+    ],
+    "source_sha256": "3a4e2e8c1e96447afb29e25f0fa80ee2f69e5b14db5c083d2dc30b877e1119b0"
+  },
+  {
+    "template": "hub_daily_label.png",
+    "source": "_shots/feature_daily_hub.png",
+    "crop_xywh": [
+      150,
+      989,
+      124,
+      29
+    ],
+    "source_sha256": "3a4e2e8c1e96447afb29e25f0fa80ee2f69e5b14db5c083d2dc30b877e1119b0"
+  },
+  {
+    "template": "events_moon.png",
+    "source": "_shots/feature_daily_events.png",
+    "crop_xywh": [
+      267,
+      645,
+      78,
+      30
+    ],
+    "source_sha256": "5860804fc4a252f4b1946604022069e199a5dff371dd6d068d83dea016a133fe"
+  },
+  {
+    "template": "events_jupiter.png",
+    "source": "_shots/feature_daily_events.png",
+    "crop_xywh": [
+      268,
+      786,
+      76,
+      30
+    ],
+    "source_sha256": "5860804fc4a252f4b1946604022069e199a5dff371dd6d068d83dea016a133fe"
+  },
+  {
+    "template": "difficulty_extreme.png",
+    "source": "_shots/feature_daily_difficulties.png",
+    "crop_xywh": [
+      93,
+      726,
+      106,
+      22
+    ],
+    "source_sha256": "bb434675a982260a291452ec4a70383c119894cf26059fba1f2342809b2aa4ba"
+  },
+  {
+    "template": "difficulty_very_hard.png",
+    "source": "_shots/feature_daily_difficulties.png",
+    "crop_xywh": [
+      84,
+      870,
+      121,
+      24
+    ],
+    "source_sha256": "bb434675a982260a291452ec4a70383c119894cf26059fba1f2342809b2aa4ba"
+  },
+  {
+    "template": "entry_title.png",
+    "source": "_shots/feature_daily_entry.png",
+    "crop_xywh": [
+      296,
+      50,
+      128,
+      32
+    ],
+    "source_sha256": "6200721157ccfa2e8e618169e12dc76596907132f896e63dc0c8d3a6c1770769"
+  },
+  {
+    "template": "entry_moon_extreme.png",
+    "source": "_shots/feature_daily_entry.png",
+    "crop_xywh": [
+      258,
+      227,
+      205,
+      89
+    ],
+    "source_sha256": "6200721157ccfa2e8e618169e12dc76596907132f896e63dc0c8d3a6c1770769"
+  },
+  {
+    "template": "legend_heading.png",
+    "source": "_research/feature-evidence/legend_list_ready.png",
+    "crop_xywh": [
+      378,
+      143,
+      255,
+      66
+    ],
+    "source_sha256": "ba2e40c65d7241807190997f4b14560e9b5201b56a0ae5310d799ec5141e8792"
+  },
+  {
+    "template": "legend_sort.png",
+    "source": "_research/feature-evidence/legend_list_ready.png",
+    "crop_xywh": [
+      419,
+      978,
+      128,
+      27
+    ],
+    "source_sha256": "ba2e40c65d7241807190997f4b14560e9b5201b56a0ae5310d799ec5141e8792"
+  },
+  {
+    "template": "selection_instruction.png",
+    "source": "_research/feature-evidence/live285/after-entry-stable.png",
+    "crop_xywh": [
+      40,
+      90,
+      450,
+      28
+    ],
+    "source_sha256": "80efc44953db5c851b1526e836b462e52941b80099822ab10f749cc66be4d1f8"
+  },
+  {
+    "template": "selection_moon_extreme.png",
+    "source": "_research/feature-evidence/live285/after-entry-stable.png",
+    "crop_xywh": [
+      106,
+      73,
+      251,
+      28
+    ],
+    "source_sha256": "80efc44953db5c851b1526e836b462e52941b80099822ab10f749cc66be4d1f8"
+  },
+  {
+    "template": "selection_oguri.png",
+    "source": "_research/feature-evidence/live285/after-entry-stable.png",
+    "crop_xywh": [
+      36,
+      501,
+      75,
+      25
+    ],
+    "source_sha256": "80efc44953db5c851b1526e836b462e52941b80099822ab10f749cc66be4d1f8"
+  },
+  {
+    "template": "difficulty_extreme_available.png",
+    "source": "_research/feature-evidence/live285/difficulty-preclick.png",
+    "crop_xywh": [
+      89,
+      680,
+      109,
+      28
+    ],
+    "source_sha256": "1c5dfc01ca419d1096212be3c0dd3667c603195a502655fd478b207ab3b92be5"
+  },
+  {
+    "template": "selection_decide.png",
+    "source": "_research/feature-evidence/live285/after-entry-stable.png",
+    "crop_xywh": [
+      238,
+      1062,
+      245,
+      37
+    ],
+    "source_sha256": "80efc44953db5c851b1526e836b462e52941b80099822ab10f749cc66be4d1f8"
+  },
+  {
+    "template": "final_ticket_holdings.png",
+    "source": "_research/feature-evidence/live285/batch-final-fresh.png",
+    "crop_xywh": [
+      220,
+      704,
+      34,
+      25
+    ],
+    "source_sha256": "403ce6d1a3da67714b11f290a3e8d2be46e5aee758eb00b30a2741aca14ffafb"
+  },
+  {
+    "template": "final_ticket_cost.png",
+    "source": "_research/feature-evidence/live285/batch-final-fresh.png",
+    "crop_xywh": [
+      403,
+      840,
+      34,
+      24
+    ],
+    "source_sha256": "403ce6d1a3da67714b11f290a3e8d2be46e5aee758eb00b30a2741aca14ffafb"
+  },
+  {
+    "template": "batch_confirm_heading.png",
+    "source": "_research/feature-evidence/live285/batch-final-fresh.png",
+    "crop_xywh": [
+      295,
+      393,
+      132,
+      41
+    ],
+    "source_sha256": "403ce6d1a3da67714b11f290a3e8d2be46e5aee758eb00b30a2741aca14ffafb"
+  },
+  {
+    "template": "batch_confirm_instruction.png",
+    "source": "_research/feature-evidence/live285/batch-final-fresh.png",
+    "crop_xywh": [
+      253,
+      749,
+      212,
+      23
+    ],
+    "source_sha256": "403ce6d1a3da67714b11f290a3e8d2be46e5aee758eb00b30a2741aca14ffafb"
+  },
+  {
+    "template": "summary_heading.png",
+    "source": "_research/feature-evidence/live285/batch-result-stable.png",
+    "crop_xywh": [
+      265,
+      42,
+      193,
+      48
+    ],
+    "source_sha256": "c887412ead9021868b5348e2345cb764a7970729607fa0fec36c800def89e22b"
+  },
+  {
+    "template": "summary_rewards.png",
+    "source": "_research/feature-evidence/live285/batch-result-stable.png",
+    "crop_xywh": [
+      317,
+      524,
+      75,
+      27
+    ],
+    "source_sha256": "c887412ead9021868b5348e2345cb764a7970729607fa0fec36c800def89e22b"
+  },
+  {
+    "template": "summary_close.png",
+    "source": "_research/feature-evidence/live285/batch-result-stable.png",
+    "crop_xywh": [
+      320,
+      1160,
+      80,
+      41
+    ],
+    "source_sha256": "c887412ead9021868b5348e2345cb764a7970729607fa0fec36c800def89e22b"
+  },
+  {
+    "template": "sale_heading.png",
+    "source": "_research/feature-evidence/live285/after-result-close.png",
+    "crop_xywh": [
+      264,
+      396,
+      191,
+      37
+    ],
+    "source_sha256": "3a0555e9f142fa3dc61933f859de6117eeb04a4608ad2c87d1841e837358d4ac"
+  },
+  {
+    "template": "sale_cancel.png",
+    "source": "_research/feature-evidence/live285/after-result-close.png",
+    "crop_xywh": [
+      161,
+      814,
+      77,
+      35
+    ],
+    "source_sha256": "3a0555e9f142fa3dc61933f859de6117eeb04a4608ad2c87d1841e837358d4ac"
+  },
+  {
+    "template": "sale_destination.png",
+    "source": "_research/feature-evidence/live285/after-result-close.png",
+    "crop_xywh": [
+      428,
+      816,
+      178,
+      36
+    ],
+    "source_sha256": "3a0555e9f142fa3dc61933f859de6117eeb04a4608ad2c87d1841e837358d4ac"
+  },
+  {
+    "template": "race_heading.png",
+    "source": "_research/feature-evidence/legend_probe_race_hub.png",
+    "crop_xywh": [
+      53,
+      168,
+      78,
+      37
+    ],
+    "source_sha256": "e1b0e95844ee5ef1374dff2067610e5e0b92c82920dc93548418043594894924"
+  },
+  {
+    "template": "race_daily_card.png",
+    "source": "_research/feature-evidence/legend_probe_race_hub.png",
+    "crop_xywh": [
+      120,
+      1068,
+      162,
+      30
+    ],
+    "source_sha256": "e1b0e95844ee5ef1374dff2067610e5e0b92c82920dc93548418043594894924"
+  },
+  {
+    "template": "date_changed_title.png",
+    "source": "_research/feature-evidence/live333/refresh-notice-fresh.png",
+    "crop_xywh": [
+      296,
+      398,
+      128,
+      34
+    ],
+    "source_sha256": "f9be2efd3bee2fec22ec6aeaa54db11c349a8be2f90bdb5a5a9c0704288de76d"
+  },
+  {
+    "template": "date_changed_message.png",
+    "source": "_research/feature-evidence/live333/refresh-notice-fresh.png",
+    "crop_xywh": [
+      301,
+      628,
+      120,
+      27
+    ],
+    "source_sha256": "f9be2efd3bee2fec22ec6aeaa54db11c349a8be2f90bdb5a5a9c0704288de76d"
+  },
+  {
+    "template": "date_changed_ok.png",
+    "source": "_research/feature-evidence/live333/refresh-notice-fresh.png",
+    "crop_xywh": [
+      330,
+      816,
+      60,
+      34
+    ],
+    "source_sha256": "f9be2efd3bee2fec22ec6aeaa54db11c349a8be2f90bdb5a5a9c0704288de76d"
+  }
+]

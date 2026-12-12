@@ -1,0 +1,45 @@
+{
+  "source": "_research/feature-evidence/live400/mail-cancel/home-7051f6e3ee854576833cf3b9c646309f.png",
+  "source_sha256": "adf0d2c96fef8ee6768e2541139ecf98a0a13c866f83286179dde2e5f4de1767",
+  "assets": [
+    {
+      "file": "home_label.png",
+      "sha256": "e7a5c514f191742834b94bc3e3dbb8d7077632ea24c1f7a43db53199d71802a6",
+      "crop_xyxy": [
+        320,
+        1240,
+        400,
+        1262
+      ]
+    },
+    {
+      "file": "menu_text.png",
+      "sha256": "fb6d00d8394529e40d1cc8b958a433a9ca68cc7f963d6aaba9a3e500d24e9409",
+      "crop_xyxy": [
+        635,
+        59,
+        677,
+        80
+      ]
+    },
+    {
+      "file": "training_text.png",
+      "sha256": "4b0f38bc8a83befbe3cedc45eddfab2ff2a4cd25a2ef0cbd49b284818efb5bb0",
+      "crop_xyxy": [
+        480,
+        1080,
+        611,
+        1127
+      ]
+    }
+  ],
+  "threshold": 0.9,
+  "white_label_preprocessing": "all channels >205 and channel range <40",
+  "max_rgb_mae": 8,
+  "game_material": {
+    "work": "《赛马娘 Pretty Derby》",
+    "copyright": "Cygames",
+    "usage": "仅用于本地图像识别",
+    "notice": "模板截取自游戏《赛马娘 Pretty Derby》，版权归 Cygames 所有，仅用于本地图像识别，本项目开源仅供学习交流，严禁商业用途。见仓库根 THIRD_PARTY.md。"
+  }
+}

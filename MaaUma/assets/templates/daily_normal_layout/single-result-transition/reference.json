@@ -1,0 +1,62 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "20,519,667,43": {
+      "bytes": 6316,
+      "crop": "20-519-667-43.png",
+      "sha256": "7ec29e6b5b638111ae6168744e4fc70afc70543200ba7161bd7ccc006c88f201",
+      "shape": [
+        43,
+        667,
+        3
+      ]
+    },
+    "214,1140,291,89": {
+      "bytes": 12989,
+      "crop": "214-1140-291-89.png",
+      "sha256": "be6d32b2e8e2f14d5d0150e431eed4233bc6d85c11ef40fefe6d390ebf7fd89a",
+      "shape": [
+        89,
+        291,
+        3
+      ]
+    },
+    "24,724,661,33": {
+      "bytes": 5077,
+      "crop": "24-724-661-33.png",
+      "sha256": "66b8ec2d5460f59c099458b488c7a875c19850892c3e61a0b5295e7f81201eaf",
+      "shape": [
+        33,
+        661,
+        3
+      ]
+    },
+    "25,924,660,30": {
+      "bytes": 4371,
+      "crop": "25-924-660-30.png",
+      "sha256": "2c9dc2036ab5f3110dc10f7b2cea1b9b18e8f0082dc003fec6eebb01beed217a",
+      "shape": [
+        30,
+        660,
+        3
+      ]
+    },
+    "275,565,172,145": {
+      "bytes": 31022,
+      "crop": "275-565-172-145.png",
+      "sha256": "632baf6b3b548abf0c95536a7fcd4d9f6258f726e947a6e9167b20589255f8a3",
+      "shape": [
+        145,
+        172,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_research/feature-evidence/d7-normal-single-result-20261208/single-result-transition.png",
+  "source_sha256": "e855e64bdcbb08f2ae6384b9ae4011d6d7aac621c6573a4993162c381420fc65"
+}

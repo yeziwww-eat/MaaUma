@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>赛马娘助手</title>
+<style>
+  /* ---------- 配色令牌（暖纸质浅色） ---------- */
+  :root{
+    /* 背景三层：画布（页面底） / 卡面（容器面） / 浮层（控件与滚动槽），
+       三层各自独立取值，换皮时按层整体替换。 */
+    --ui-surface-canvas:#ECEBE1;   /* 画布：页面底色 */
+    --ui-surface-card:#F6F5EF;     /* 卡面：面板与分组容器 */
+    --ui-surface-overlay:#FBFAF5;  /* 浮层：输入框 / 日志槽 / 行悬停 / 按钮底 */
+    --ui-surface-knob:#fff;        /* 画布之上最小的纯白件（开关滑块） */
+
+    /* 线与影 */
+    --ui-border:#CBCEC7;           /* 描边与分隔线 */
+    --ui-border-soft:rgba(203,206,199,.5);  /* 表格内的弱分隔线 */
+    --ui-hairline:rgba(58,61,58,.10);       /* 卡面外发丝边 */
+    --ui-shadow-card:rgba(58,61,58,.03);    /* 卡面静置投影 */
+    --ui-shadow-float:rgba(58,61,58,.16);   /* 抬起件的投影 */
+
+    /* 文字三档：主 / 次 / 弱，只按信息层级取用 */
+    --ui-text-primary:#3A3D3A;     /* 主：正文 */
+    --ui-text-secondary:#CBCEC7;   /* 次：说明、表头、单位（值沿用旧 --gray） */
+    --ui-text-faint:#B3B8B1;       /* 弱：时间戳、占位、空白占位、失效读数 */
+
+    /* 品牌强调：不是状态色，只用于选中 / 主按钮 / 焦点环 */
+    --ui-brand:#BDD0E0;
+    --ui-brand-soft:rgba(189,208,224,.18);
+    --ui-brand-hover:rgba(189,208,224,.85);
+    --ui-brand-ring:rgba(189,208,224,.30);
+    --ui-brand-glow:rgba(189,208,224,.35);
+    --ui-selection:rgba(189,208,224,.45);
+
+    /* 状态四色：运行中 / 成功 / 警示 / 危险，四者互相独立。
+       运行中与成功共用同一强调是有意的；警示与危险必须分开。 */
+    --ui-state-running:#F7E7BA;
+    --ui-state-success:#F7E7BA;
+    --ui-state-warning:#F2D49B;
+    --ui-state-danger:#C25F58;
+
+    /* 状态色的透明衍生层（同一色的不同浓度，不另起色相） */
+    --ui-state-running-fill:rgba(247,231,186,.55);
+    --ui-state-running-edge:rgba(247,231,186,.95);
+    --ui-state-warning-soft:rgba(242,212,155,.30);
+    --ui-state-warning-wash:rgba(242,212,155,.45);
+    --ui-state-warning-tint:rgba(242,212,155,.50);
+    --ui-state-warning-fill:rgba(242,212,155,.55);
+    --ui-state-warning-ring:rgba(242,212,155,.55);
+    --ui-state-warning-strong:rgba(242,212,155,.62);
+    --ui-state-warning-hover:rgba(242,212,155,.85);
+    --ui-state-warning-edge:rgba(242,212,155,.95);
+    --ui-state-danger-soft:rgba(194,95,88,.14);
+    --ui-state-danger-ring:rgba(194,95,88,.55);
+
+    /* 中性强调：既非运行也非告警的计数徽标，只是"有个值" */
+    --ui-emphasis:#F7E7BA;
+
+    --ui-radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;background:var(--ui-surface-canvas);color:var(--ui-text-primary);
+    font:13.5px/1.55 "Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ui-selection);color:var(--ui-text-primary)}
+  [hidden]{display:none !important}
+  .sp{flex:1}
+
+  /* ---------- 顶栏 ---------- */
+  #app{height:100vh;display:flex;flex-direction:column;min-width:0}
+  .topbar{
+    flex:0 0 54px;display:flex;align-items:center;gap:11px;padding:0 18px;
+    border-bottom:1px solid var(--ui-border);background:var(--ui-surface-canvas);
+  }
+  .logo{
+    width:30px;height:30px;border-radius:8px;background:var(--ui-brand);
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:700;letter-spacing:.5px;
+    border:1px solid var(--ui-hairline);
+  }
+  .brand{font-size:15.5px;font-weight:600;letter-spacing:.4px}
+  .status{
+    display:flex;align-items:center;gap:7px;padding:4px 12px;
+    font-size:12.5px;color:var(--ui-text-primary);
+    background:var(--ui-surface-card);border:1px solid var(--ui-border);border-radius:999px;
+  }
+  .status i{width:7px;height:7px;border-radius:50%;background:var(--ui-border);transition:.2s}
+  .status.run i{background:var(--ui-brand);box-shadow:0 0 0 3px var(--ui-brand-glow)}
+  .status.err i{background:var(--ui-state-danger);box-shadow:0 0 0 3px var(--ui-state-danger-ring)}
+
+  /* ---------- 左侧导航 ---------- */
+  .shell{flex:1;display:flex;min-height:0}
+  .sidenav{
+    flex:0 0 142px;width:142px;padding:12px 8px;
+    border-right:1px solid var(--ui-border);background:var(--ui-surface-canvas);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .navitem{
+    display:flex;align-items:center;gap:9px;width:100%;padding:8px 11px;
+    background:transparent;border:1px solid transparent;border-radius:8px;
+    color:var(--ui-text-primary);font-family:inherit;font-size:13px;text-align:left;
+    cursor:pointer;transition:background .14s,border-color .14s;
+  }
+  .navitem .ic{width:16px;text-align:center;font-size:14px;opacity:.7}
+  .navitem:hover{background:var(--ui-surface-card);border-color:var(--ui-border)}
+  .navitem.on{background:var(--ui-surface-card);border-color:var(--ui-brand);font-weight:600}
+  .navitem.on .ic{opacity:1}
+  .navitem:focus-visible{outline:2px solid var(--ui-brand);outline-offset:1px}
+
+  /* ---------- 主区 / 标签页 ---------- */
+  .main{flex:1;min-width:0;min-height:0;overflow:auto;padding:14px 16px}
+  .tab{display:none !important}
+  .tab.on{display:block !important}
+  #tab-overview.on{
+    display:grid !important;
+    grid-template-columns:minmax(360px,44%) minmax(0,1fr);
+    /* 上排两张卡（调度器 / 日志）撑满，底部「最近育成」按内容高度收在自己那一行 */
+    grid-template-rows:minmax(0,1fr) auto;
+    gap:14px;height:100%;min-height:460px;align-items:stretch;
+  }
+
+  /* ---------- 面板 ---------- */
+  .panel{
+    display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
+    background:var(--ui-surface-card);border:1px solid var(--ui-border);border-radius:var(--ui-radius);
+    box-shadow:0 1px 2px var(--ui-shadow-card);
+  }
+  .panel-hd{
+    display:flex;align-items:center;gap:10px;padding:10px 14px;
+    border-bottom:1px solid var(--ui-border);
+  }
+  .panel-hd h2{margin:0;font-size:14px;font-weight:600;letter-spacing:.3px}
+
+  /* 调度器分段 */
+  .seg{display:flex;flex-direction:column;min-height:0;border-bottom:1px solid var(--ui-border)}
+  .seg:last-child{border-bottom:none}
+  .seg.grow{flex:1 1 auto;min-height:0}
+  .seg.grow .seg-bd{flex:1 1 auto;overflow:auto}
+  .seg-hd{
+    display:flex;align-items:baseline;gap:8px;
+    padding:9px 14px 3px;font-size:12px;color:var(--ui-text-primary);
+  }
+  .seg-hd .sub{font-size:11.5px;color:var(--ui-text-secondary);font-weight:400}
+  .seg-bd{padding:2px 10px 9px;min-height:0;max-height:26vh;overflow:auto}
+  .seg.grow .seg-bd{max-height:none}
+
+  /* 运行中行 */
+  .runrow{
+    margin:2px 0 4px;padding:9px 10px;
+    background:var(--ui-state-running-fill);
+    border:1px solid var(--ui-state-running-edge);
+    border-radius:8px;
+  }
+  .run-top{display:flex;align-items:center;gap:8px}
+  .run-dot{width:7px;height:7px;border-radius:50%;background:var(--ui-brand);flex:0 0 auto}
+  .run-nm{
+    font-size:13px;font-weight:600;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .run-meta{
+    margin-top:3px;font-size:11.5px;color:var(--ui-text-primary);opacity:.8;
+    font-variant-numeric:tabular-nums;
+  }
+  .run-meta b{
+    font-weight:600;color:var(--ui-text-primary);background:var(--ui-state-running);
+    border-radius:4px;padding:0 4px;font-variant-numeric:tabular-nums;
+  }
+  .progress{
+    height:6px;margin-top:8px;overflow:hidden;
+    background:var(--ui-border);border-radius:999px;
+  }
+  .progress i{
+    display:block;height:100%;width:0;background:var(--ui-brand);
+    border-radius:999px;transition:width .45s linear;
+  }
+
+  /* ---------- 待确认的资源补充请求（挂在调度器面板顶部；没有 pending 时整块隐藏） ---------- */
+  .rl-wrap{
+    flex:0 0 auto;padding:9px 12px;
+    border-bottom:1px solid var(--ui-border);
+    background:var(--ui-state-warning-soft);
+  }
+  .rl-card{
+    padding:9px 11px;border-radius:8px;
+    background:var(--ui-state-warning-fill);border:1px solid var(--ui-state-warning-edge);
+  }
+  .rl-card.gem{
+    background:var(--ui-state-warning-strong);
+    border-color:var(--ui-state-warning);
+    box-shadow:0 0 0 2px var(--ui-state-warning-ring);
+  }
+  .rl-top{display:flex;align-items:flex-start;gap:7px}
+  .rl-ic{flex:0 0 auto;font-size:13px;line-height:1.45}
+  .rl-tx{min-width:0;font-size:12.5px;line-height:1.55;color:var(--ui-text-primary)}
+  .rl-tx b{font-weight:600}
+  .rl-gem{
+    margin-top:5px;padding-left:6px;font-size:11.5px;font-weight:600;
+    color:var(--ui-text-primary);border-left:3px solid var(--ui-text-primary);
+  }
+  .rl-meta{
+    margin-top:4px;font-size:11px;color:var(--ui-text-primary);opacity:.65;
+    font-variant-numeric:tabular-nums;
+  }
+  .rl-act{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+
+  /* 队列 / 计划 行 */
+  .row{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:7px}
+  .row:hover{background:var(--ui-surface-overlay)}
+  .row .grow{flex:1;min-width:0}
+  .row .nm{
+    font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .row .meta{
+    margin-top:1px;font-size:11.5px;color:var(--ui-text-primary);opacity:.7;
+    font-variant-numeric:tabular-nums;
+  }
+  .empty{padding:7px 8px;font-size:12px;color:var(--ui-text-faint)}
+
+  /* 徽标 / 次要数字 */
+  .badge{
+    display:inline-block;padding:0 6px;border-radius:5px;background:var(--ui-emphasis);
+    color:var(--ui-text-primary);font-size:11px;font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- 按钮 ---------- */
+  .btn{
+    font-family:inherit;font-size:12.5px;line-height:1.4;color:var(--ui-text-primary);
+    background:var(--ui-surface-overlay);border:1px solid var(--ui-border);border-radius:7px;
+    padding:5px 12px;cursor:pointer;white-space:nowrap;
+    transition:background .14s,border-color .14s,opacity .14s;
+  }
+  .btn:hover:not(:disabled){border-color:var(--ui-brand);background:var(--ui-brand-soft)}
+  .btn:active:not(:disabled){transform:translateY(.5px)}
+  .btn:focus-visible{outline:2px solid var(--ui-brand);outline-offset:1px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.primary{background:var(--ui-brand);border-color:var(--ui-brand);font-weight:600}
+  .btn.primary:hover:not(:disabled){background:var(--ui-brand-hover);border-color:var(--ui-brand)}
+  .btn.warn{background:var(--ui-state-warning);border-color:var(--ui-state-warning);font-weight:600}
+  .btn.warn:hover:not(:disabled){background:var(--ui-state-warning-hover);border-color:var(--ui-state-warning)}
+  .btn.xs{padding:3px 9px;font-size:11.5px;border-radius:6px}
+  .btn.ghost{background:transparent}
+  .btn.ghost:hover:not(:disabled){background:var(--ui-brand-soft)}
+
+  /* ---------- 日志 ---------- */
+  .logpanel .follow{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11.5px;color:var(--ui-text-primary);cursor:pointer;
+  }
+  .logpanel .follow input{accent-color:var(--ui-brand);width:13px;height:13px;margin:0;cursor:pointer}
+  .logbox{
+    flex:1 1 auto;min-height:0;overflow:auto;padding:8px 12px;
+    background:var(--ui-surface-overlay);
+    font:11.5px/1.62 "Cascadia Mono",Consolas,"Microsoft YaHei",monospace;
+  }
+  .ln{display:flex;gap:8px;white-space:pre-wrap;word-break:break-all;padding:1px 4px;border-radius:4px}
+  .ln .ts{flex:0 0 auto;color:var(--ui-text-faint);font-variant-numeric:tabular-nums}
+  .ln .tx{min-width:0;color:var(--ui-text-primary)}
+  .ln.warn{background:var(--ui-state-warning-tint)}
+  .ln.err{background:var(--ui-state-danger-soft)}
+  .ln.err .tx{font-weight:600}
+  .ln.node .tx{color:var(--ui-text-secondary)}
+
+  /* ---------- 最近育成（只读留档） ---------- */
+  .runs-panel{grid-column:1 / -1}      /* 概览页底部整行：5 列表格需要横向空间 */
+  .runs-stat{
+    font-size:11.5px;color:var(--ui-text-secondary);font-variant-numeric:tabular-nums;
+    white-space:normal;overflow-wrap:anywhere;text-align:right;
+  }
+  .runs-bd{min-height:0;max-height:34vh;overflow:auto;padding:0 14px 10px}
+  .runs-tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .runs-tbl th{
+    padding:7px 8px 6px;text-align:left;font-size:11px;font-weight:600;
+    color:var(--ui-text-secondary);letter-spacing:.6px;white-space:nowrap;
+    border-bottom:1px solid var(--ui-border);
+  }
+  .runs-tbl td{
+    padding:6px 8px;font-size:12.5px;color:var(--ui-text-primary);white-space:nowrap;
+    border-bottom:1px solid var(--ui-border-soft);
+  }
+  .runs-tbl tbody tr:last-child td{border-bottom:none}
+  .runs-tbl tbody tr:hover td{background:var(--ui-surface-overlay)}
+  .runs-tbl .num{text-align:right}
+  .runs-tbl .dim{color:var(--ui-text-secondary)}
+  .runs-tbl .rs{color:var(--ui-text-faint)}     /* 失败原因：弱化成次要信息 */
+  .runs-tbl .tm{color:var(--ui-text-faint)}
+
+  /* ---------- 设置页 ---------- */
+  .settings{max-width:880px;margin:0 auto;padding-bottom:44px}
+  .set-top{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}
+  .set-top h1{margin:0;font-size:17px;font-weight:600;letter-spacing:.3px}
+  .saveflag{
+    opacity:0;font-size:11.5px;color:var(--ui-text-primary);
+    background:var(--ui-state-success);border-radius:6px;padding:2px 9px;
+    transition:opacity .2s;
+  }
+  .saveflag.show{opacity:1}
+  .group{
+    margin-bottom:14px;overflow:hidden;
+    background:var(--ui-surface-card);border:1px solid var(--ui-border);border-radius:var(--ui-radius);
+    box-shadow:0 1px 2px var(--ui-shadow-card);
+  }
+  .group-hd{
+    padding:9px 16px;border-bottom:1px solid var(--ui-border);
+    font-size:11.5px;font-weight:600;color:var(--ui-text-secondary);letter-spacing:1px;
+  }
+  .setrow{
+    display:flex;align-items:center;gap:14px;
+    padding:11px 16px;border-bottom:1px solid var(--ui-border);
+  }
+  .setrow:last-child{border-bottom:none}
+  .setrow .lab{flex:1 1 auto;min-width:0}
+  .setrow .nm{font-size:13px;color:var(--ui-text-primary)}
+  .setrow .ds{font-size:11.5px;color:var(--ui-text-secondary);margin-top:1px;line-height:1.45}
+  .setrow .ctl{
+    flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    justify-content:flex-end;flex-wrap:wrap;
+  }
+  .setrow .ctl.timing{flex-direction:column;align-items:flex-end;gap:5px}
+  .unit{font-size:11.5px;color:var(--ui-text-secondary)}
+  .nextrun{
+    display:inline-flex;align-items:center;gap:6px;justify-content:flex-end;
+    min-width:112px;font-size:11.5px;color:var(--ui-text-primary);
+    font-variant-numeric:tabular-nums;
+  }
+  .nextrun .nb{color:var(--ui-text-secondary)}
+  .nextrun .nb.run{color:var(--ui-text-primary);background:var(--ui-state-running);border-radius:5px;padding:0 6px}
+  .nextrun .nb.idle{color:var(--ui-text-faint)}
+  .readout{
+    display:inline-block;min-width:108px;padding:5px 10px;text-align:center;
+    font-size:12.5px;color:var(--ui-text-primary);background:var(--ui-surface-overlay);
+    border:1px solid var(--ui-border);border-radius:7px;
+    font-variant-numeric:tabular-nums;
+  }
+  .readout.muted{color:var(--ui-text-faint)}
+
+  /* 资源补充：宝石是红线，勾了总开关整行用米黄警示 */
+  .setrow.alert{background:var(--ui-state-warning-wash)}
+  .ds.warnline{
+    display:inline-block;margin-top:3px;padding:1px 7px;
+    font-weight:600;color:var(--ui-text-primary);
+    background:var(--ui-state-warning);border:1px solid var(--ui-state-warning-edge);border-radius:5px;
+  }
+
+  /* 输入控件 */
+  .inp{
+    font-family:inherit;font-size:12.5px;color:var(--ui-text-primary);
+    background:var(--ui-surface-overlay);border:1px solid var(--ui-border);border-radius:7px;
+    padding:5px 9px;min-width:0;
+  }
+  .inp:hover:not(:disabled){border-color:var(--ui-brand)}
+  .inp:focus{outline:none;border-color:var(--ui-brand);box-shadow:0 0 0 2px var(--ui-brand-ring)}
+  .inp:disabled{opacity:.5;cursor:not-allowed;background:var(--ui-surface-canvas)}
+  select.inp{cursor:pointer}
+  .inp.num{width:78px;text-align:right;font-variant-numeric:tabular-nums}
+  .inp.time{width:92px;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+  .inp.url{width:300px}
+  .inp:placeholder-shown{color:var(--ui-text-primary)}
+
+  /* 开关 */
+  .switch{position:relative;display:inline-flex;flex:0 0 auto;width:34px;height:19px;cursor:pointer}
+  .switch input{
+    position:absolute;inset:0;width:100%;height:100%;margin:0;
+    opacity:0;cursor:pointer;z-index:1;
+  }
+  .switch i{
+    position:absolute;inset:0;background:var(--ui-border);border-radius:999px;
+    transition:background .18s;pointer-events:none;
+  }
+  .switch i::after{
+    content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;
+    border-radius:50%;background:var(--ui-surface-overlay);
+    box-shadow:0 1px 2px var(--ui-shadow-float);transition:left .18s;
+  }
+  .switch input:checked + i{background:var(--ui-brand)}
+  .switch input:checked + i::after{left:17px;background:var(--ui-surface-knob)}
+  .switch input:focus-visible + i{outline:2px solid var(--ui-brand);outline-offset:2px}
+  .switch input:disabled + i{opacity:.45}
+  .switch.sm{width:28px;height:16px}
+  .switch.sm i::after{width:12px;height:12px}
+  .switch.sm input:checked + i::after{left:14px}
+
+  /* 推送时机：三枚小开关 */
+  .tw{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:11.5px;color:var(--ui-text-primary);cursor:pointer}
+
+  /* 邮件子区（两行排布） */
+  .subbox{
+    padding:11px 16px 13px 40px;border-bottom:1px solid var(--ui-border);
+    background:var(--ui-surface-overlay);
+  }
+  .subgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+  .subf{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .subf > span{font-size:11px;color:var(--ui-text-secondary)}
+  .subf .inp{width:100%}
+  .subf.inline-row{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+  .subf .sslwrap{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ui-text-primary)}
+
+  /* 汇总结果只读框 */
+  .reportout{
+    width:440px;max-width:100%;resize:vertical;
+    font-family:inherit;font-size:12px;line-height:1.55;color:var(--ui-text-primary);
+    background:var(--ui-surface-overlay);border:1px solid var(--ui-border);border-radius:8px;
+    padding:8px 10px;
+  }
+  .reportout:focus{outline:none;border-color:var(--ui-brand)}
+
+  /* 全局提示 */
+  #toast{
+    position:fixed;right:18px;bottom:18px;z-index:99;
+    max-width:60vw;padding:7px 13px;border-radius:8px;
+    background:var(--ui-text-primary);color:var(--ui-surface-canvas);font-size:12px;
+    opacity:0;pointer-events:none;transition:opacity .22s;
+  }
+  #toast.show{opacity:1}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:980px){
+    #tab-overview.on{grid-template-columns:1fr;grid-template-rows:none;height:auto;min-height:0}
+    #tab-overview .logpanel{min-height:380px}
+    .main{padding:12px}
+  }
+  @media (max-width:820px){
+    .sidenav{flex-basis:118px;width:118px}
+    .setrow{flex-wrap:wrap;align-items:flex-start;gap:8px}
+    .setrow .ctl{width:100%;justify-content:flex-start}
+    .setrow .ctl.timing{align-items:flex-start}
+    .nextrun{justify-content:flex-start;min-width:0}
+    .subbox{padding-left:16px}
+    .subgrid{grid-template-columns:1fr}
+    .reportout{width:100%}
+    .inp.url{width:100%}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- 顶栏：logo + 名称 + 状态点，没有资源面板 -->
+  <header class="topbar">
+    <div class="logo">M</div>
+    <div class="brand">赛马娘助手</div>
+    <span class="sp"></span>
+    <div class="status" id="status"><i></i><span id="statusText">连接中</span></div>
+  </header>
+
+  <div class="shell">
+    <!-- 左侧导航：只有概览 / 设置 -->
+    <nav class="sidenav">
+      <button class="navitem on" data-tab="overview"><span class="ic">▤</span>概览</button>
+      <button class="navitem" data-tab="settings"><span class="ic">⚙</span>设置</button>
+    </nav>
+
+    <main class="main">
+      <!-- ======================== 概览 ======================== -->
+      <section class="tab on" id="tab-overview">
+        <!-- 调度器 -->
+        <div class="panel">
+          <div class="panel-hd">
+            <h2>调度器</h2>
+            <span class="sp"></span>
+            <button class="btn primary" id="btnSchedToggle">启动</button>
+          </div>
+
+          <!-- 待确认的资源补充请求：pending 为 null 时整块隐藏（不留空壳），内容由 renderRefill() 填 -->
+          <div class="rl-wrap" id="refillBox" hidden></div>
+
+          <div class="seg">
+            <div class="seg-hd">运行中</div>
+            <div class="seg-bd" id="segRunning"><div class="empty">暂无运行</div></div>
+          </div>
+
+          <div class="seg">
+            <div class="seg-hd">队列<span class="sub">已到点，等当前任务结束</span></div>
+            <div class="seg-bd" id="segPending"><div class="empty">暂无排队</div></div>
+          </div>
+
+          <div class="seg grow">
+            <div class="seg-hd">计划</div>
+            <div class="seg-bd" id="segWaiting"><div class="empty">暂无计划</div></div>
+          </div>
+        </div>
+
+        <!-- 日志 -->
+        <div class="panel logpanel">
+          <div class="panel-hd">
+            <h2>日志</h2>
+            <span class="sp"></span>
+            <label class="follow"><input type="checkbox" id="followLog" checked>跟随</label>
+          </div>
+          <div class="logbox" id="log"></div>
+        </div>
+
+        <!-- 最近育成：只读 _debug/runs.json（GET /api/runs），不点屏幕不花资源 -->
+        <div class="panel runs-panel">
+          <div class="panel-hd">
+            <h2>最近育成</h2>
+            <span class="sp"></span>
+            <span class="runs-stat" id="runsStat"></span>
+          </div>
+          <div class="runs-bd" id="runsBody">
+            <div class="empty">还没有育成记录，跑完一局就会出现在这里</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== 设置 ======================== -->
+      <section class="tab" id="tab-settings">
+        <div class="settings">
+          <div class="set-top">
+            <h1>设置</h1>
+            <span class="saveflag" id="saveFlag">已保存</span>
+          </div>
+
+          <!-- 任务 -->
+          <div class="group">
+            <div class="group-hd">任务</div>
+            <div id="taskRows">
+              <div class="setrow">
+                <div class="lab"><div class="nm">加载中…</div>
+                  <div class="ds">正在读取调度器任务列表</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 资源（内部记账推算，不再依赖 OCR） -->
+          <div class="group">
+            <div class="group-hd">资源</div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">从游戏读取</div>
+                <div class="ds">直接读游戏画面上的 TP/RP 并校准账本（手动养马后账本会偏高，建议每次手动玩过就点一下）</div>
+              </div>
+              <div class="ctl">
+                <button class="btn xs" id="btnResSync">读取并校准</button>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">当前 TP</div>
+                <div class="ds">内部按每 10 分钟恢复 1 点推算，与实际不符时在这里改一下</div>
+              </div>
+              <div class="ctl">
+                <input class="inp num" id="tpCurrent" type="number" min="0" step="1" inputmode="numeric" data-noautosave>
+                <button class="btn xs" id="btnTpCalib">校准</button>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">当前 RP</div>
+                <div class="ds">内部按每 120 分钟恢复 1 点推算，与实际不符时在这里改一下</div>
+              </div>
+              <div class="ctl">
+                <input class="inp num" id="rpCurrent" type="number" min="0" step="1" inputmode="numeric" data-noautosave>
+                <button class="btn xs" id="btnRpCalib">校准</button>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">下次 TP 恢复</div>
+                <div class="ds">按当前 TP 与恢复间隔推算</div>
+              </div>
+              <div class="ctl">
+                <span class="readout muted" id="tpNextText">—</span>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">下次 RP 恢复</div>
+                <div class="ds">按当前 RP 与恢复间隔推算，已满时显示「已满」</div>
+              </div>
+              <div class="ctl">
+                <span class="readout muted" id="rpNextText">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 资源不足时：默认等自然恢复；道具要先问；宝石默认封死 -->
+          <div class="group">
+            <div class="group-hd">资源不足时</div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">资源不足时</div>
+                <div class="ds" id="refillModeDesc">等到自然恢复够再跑，不花任何资源（最安全）</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="refillMode">
+                  <option value="wait">等待自然恢复</option>
+                  <option value="item">用道具补充</option>
+                  <option value="gem">用宝石补充</option>
+                </select>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">补充点数</div>
+                <div class="ds">不足时一次补多少点（1–20）；选「等待自然恢复」时用不到</div>
+              </div>
+              <div class="ctl">
+                <input class="inp num" id="refillPoints" type="number" min="1" max="20" step="1" inputmode="numeric">
+                <span class="unit">点</span>
+              </div>
+            </div>
+            <div class="setrow" id="refillGemRow">
+              <div class="lab">
+                <div class="nm">允许用宝石补充</div>
+                <div class="ds warnline">⚠ ← 宝石是抽卡资源，勾选后脚本才可能花宝石</div>
+              </div>
+              <div class="ctl">
+                <label class="switch"><input type="checkbox" id="refillAllowGem"><i></i></label>
+              </div>
+            </div>
+
+          <!-- 竞技场 -->
+          <div class="group">
+            <div class="group-hd">竞技场</div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">模式</div>
+                <div class="ds" id="arenaModeDesc">按场次连续打，RP 不足会停下</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="arenaMode">
+                  <option value="count">固定场次</option>
+                  <option value="daily">每天 N 场（05:00 复位）</option>
+                  <option value="drain">打空 RP 并预约下次</option>
+                </select>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">打第几个对手</div>
+                <div class="ds">选对手页从上往下数；对手强度通常 1 最强</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="arenaOpponent">
+                  <option value="1">第 1 个（最上面）</option>
+                  <option value="2">第 2 个</option>
+                  <option value="3">第 3 个（最下面）</option>
+                </select>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">场次</div>
+                <div class="ds">固定场次模式下连续打几场</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="arenaCount">
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                </select>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">打空后恢复到</div>
+                <div class="ds">「打空 RP 并预约下次」模式下，RP 恢复到几点才开打（例如选 3 点=攒到 3 RP 再连打）</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="arenaResumeRp">
+                  <option value="1">1 点</option>
+                  <option value="2">2 点</option>
+                  <option value="3">3 点</option>
+                  <option value="4">4 点</option>
+                  <option value="5">5 点</option>
+                </select>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">指定时刻</div>
+                <div class="ds">可选：留空按上面「恢复到几点」自动算；填写后固定每天该时刻开打</div>
+              </div>
+              <div class="ctl">
+                <input class="inp time" id="arenaResumeAt" type="text" placeholder="HH:MM" maxlength="5" autocomplete="off">
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">TP 恢复间隔</div>
+                <div class="ds">每 1 点 TP 恢复用时，用于计算下次可育成时间</div>
+              </div>
+              <div class="ctl">
+                <input class="inp num" id="tpRecover" type="number" min="1" step="1" inputmode="numeric">
+                <span class="unit">分钟</span>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">RP 恢复间隔</div>
+                <div class="ds">每 1 点 RP 恢复用时，用于计算下次可竞技时间</div>
+              </div>
+              <div class="ctl">
+                <input class="inp num" id="rpRecover" type="number" min="1" step="1" inputmode="numeric">
+                <span class="unit">分钟</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 每日挑战：仅设置协议，尚未接入执行器 -->
+          <div class="group" id="dailyRaceSettings">
+            <div class="group-hd">每日竞赛 · 未接入运行时</div>
+            <div class="setrow">
+              <div class="lab"><div class="nm">启用每日竞赛</div>
+                <div class="ds">默认关闭。这里只配置设置，尚未接入运行时，不会自动执行；后端未支持时无法保存。</div></div>
+              <div class="ctl"><label class="switch"><input type="checkbox" id="dailyRaceEnabled" aria-label="启用每日竞赛"><i></i></label></div>
+            </div>
+            <div class="setrow">
+              <div class="lab"><label class="nm" for="dailyRaceRace">赛事</label><div class="ds">默认月光赏。木星赏可取证：点“重新取证”采的是当前选中的赛事。木星的难度标签与页内卡位仍按月光已核的那一套，尚未实机取证。</div></div><div class="ctl"><select class="inp" id="dailyRaceRace"><option value="moonlight">月光</option><option value="jupiter" title="点“重新取证”按木星采；难度标签与卡位沿用月光已核的一套，木星实帧未取证">木星</option></select></div>
+            </div>
+            <div class="setrow">
+              <div class="lab"><label class="nm" for="dailyRaceDifficulty">难度</label><div class="ds" id="dailyDifficultyStatus" role="status">等待完整难度目录取证。保存选择不代表执行路线已完成验收。</div></div><div class="ctl"><select class="inp" id="dailyRaceDifficulty"><option value="">请选择实际难度</option></select><button type="button" class="btn xs" id="dailyDifficultyRefresh" data-noautosave onclick="refreshDailyDifficulty()">重新取证今日难度</button></div>
+            </div>
+            <div class="setrow">
+              <div class="lab"><label class="nm" for="dailyRaceCharacterMode">原参赛马设置（仅保留）</label><div class="ds">按赛事场地和距离筛选后选择第一候选。以下旧设置不参与新流程。</div></div>
+              <div class="ctl"><select class="inp" id="dailyRaceCharacterMode"><option value="">未配置</option><option value="new">仅 NEW</option><option value="sequence">顺序</option><option value="name">指定名字</option></select></div>
+            </div>
+            <div class="setrow">
+              <div class="lab"><label class="nm" for="dailyRaceCharacterName">我方参赛马名字</label></div>
+              <div class="ctl"><input class="inp" id="dailyRaceCharacterName" type="text" maxlength="100" autocomplete="off" disabled></div>
+            </div>
+          </div>
+
+          <div class="group" id="dailyLegendSettings">
+            <div class="group-hd">每日传奇竞赛 · 未接入运行时</div>
+            <div class="setrow">
+              <div class="lab"><div class="nm">启用每日传奇</div><div class="ds">默认关闭。每天一次，05:00日界；尚未接入运行时，不会自动执行。</div></div>
+              <div class="ctl"><label class="switch"><input type="checkbox" id="dailyLegendEnabled" aria-label="启用每日传奇"><i></i></label></div>
+            </div>
+            <div class="setrow">
+              <div class="lab"><label class="nm" for="dailyLegendMode">对手选择方式</label><div class="ds" id="legendModeHint">顺序：每行左到右，再下一行；末尾回到首项。仅 NEW：选左上角 NEW 对手，无目标跳过。</div></div>
+              <div class="ctl"><select class="inp" id="dailyLegendMode"><option value="">未配置</option><option value="sequence" title="活链已接通：每行左到右，末尾回到首项；游标只在完成一局后推进">顺序</option><option value="name">指定名字</option><option value="new">仅NEW</option></select></div>
+            </div>
+            <div class="setrow">
+              <div class="lab"><label class="nm" for="dailyLegendName">对手名字</label><div class="ds">指定对手模式启用前必须填写；未找到时报告，不自动替换。切换对手模式保留名字。</div></div>
+              <div class="ctl"><input class="inp" id="dailyLegendName" type="text" maxlength="100" placeholder="未配置" autocomplete="off"></div>
+            </div>
+            <div class="setrow" id="legendNameRequestRow" hidden><div class="lab">
+              <div class="nm">指定姓名原请求</div>
+              <div class="ds" id="legendNameRequestStatus" role="status"></div>
+            </div></div>
+            <div class="setrow" id="legendNameRegisterRow">
+              <div class="lab"><label class="nm" for="legendNameCatalog">登记对手名字</label>
+                <div class="ds" id="legendNameRegisterStatus" role="status">指定名字模式必须先登记：不登记就没有 legend_name_binding，活链会停摆。先加载本游戏日已核原目录并选一条，再按上方名字登记。</div></div>
+              <div class="ctl"><select class="inp" id="legendNameCatalog" data-noautosave><option value="">原目录未加载</option></select><button type="button" class="btn xs" id="legendNameCatalogLoad" data-noautosave onclick="loadLegendCatalogs()">加载原目录</button><button type="button" class="btn xs" id="legendNameRegister" data-noautosave onclick="registerLegendName()" disabled>登记名字</button></div>
+            </div>
+            <div class="setrow">
+              <div class="lab"><label class="nm" for="dailyLegendCharacterMode">我方参赛马选择方式</label><div class="ds">我方参赛马参与新流程：活链只接受“顺序”，填其它值会被拒跑；对手模式仍按上方设置。</div></div>
+              <div class="ctl"><select class="inp" id="dailyLegendCharacterMode"><option value="">未配置</option><option value="new" title="活链（legend_run / legend_name_run / scheduler）只接受“顺序”，选它会撞保存校验；对手模式仍可用 NEW。">仅 NEW（活链未接受）</option><option value="sequence" title="当前唯一放行的值：活链硬要求 character_mode=&quot;sequence&quot;。">顺序</option><option value="name" title="活链只接受“顺序”，选它会撞保存校验；下方名字框即便填了也过不了保存。">指定名字（活链未接受）</option></select></div>
+            </div>
+            <div class="setrow">
+              <div class="lab"><label class="nm" for="dailyLegendCharacterName">我方参赛马名字</label><div class="ds">仅“指定名字”时可填；切换其它方式会清空。</div></div>
+              <div class="ctl"><input class="inp" id="dailyLegendCharacterName" type="text" maxlength="100" autocomplete="off" disabled></div>
+            </div>
+            <div class="setrow"><div class="lab"><div class="ds" id="dailySettingsStatus" role="status">设置尚未接入后端与运行时。</div></div></div>
+          </div>
+
+          <div class="group"><div class="group-hd">新功能运行记录</div><div class="ds" id="featureReadiness" role="status" style="white-space:pre-line">等待服务加载状态。</div>
+            <div class="setrow"><div class="lab"><label class="nm" for="dailyNormalSession">隔离每日会话读回</label><div class="ds">填本副本自己的 32 位会话 ID，只读两批票面与核实状态；不碰设备、不写状态。读回接口默认关闭，需先以 $env:MAAUMA_DAILY_NORMAL_READBACK = "1" 启动本副本的 tools/webui/server.py（cmd 用 set MAAUMA_DAILY_NORMAL_READBACK=1）；只影响这一条读回，不改正式调度。</div></div><div class="ctl"><input class="inp" id="dailyNormalSession" maxlength="32" placeholder="32 位小写十六进制" autocomplete="off" data-noautosave></div></div>
+            <button type="button" class="btn" id="dailyNormalReadback" data-noautosave onclick="readDailyNormalSession()">读回该会话</button>
+            <div class="ds" id="dailyNormalReadbackStatus" role="status" style="white-space:pre-line;margin:0 0 12px 12px">尚未读回。</div>
+          </div>
+          <div class="group" id="tourSettings">
+            <div class="group-hd">全国巡演 · 待验证运行流程</div>
+            <div class="setrow"><div class="lab"><div class="nm">启用全国巡演</div><div class="ds">当前仅保存配置，不会开始巡演。</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="tourEnabled" aria-label="启用全国巡演"><i></i></label></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="tourVenueMode">场地模式</label><div class="ds">按顺序巡演时，本批结算后再安排下一批，末尾不自动回绕。</div></div><div class="ctl"><select class="inp" id="tourVenueMode"><option value="">未配置</option><option value="specified">指定场地</option><option value="sequential">顺序巡演</option></select></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="tourVenueNames">指定场地名称</label><div class="ds">名字必须与目录完全一致，否则整批失败；半角逗号分隔，逐个从下拉候选追加（选中会覆盖整格，需自行接在逗号后）。全角逗号保存前会归一成半角。</div></div><div class="ctl"><input class="inp" id="tourVenueNames" maxlength="100" placeholder="待确认" list="tourVenueNameList" autocomplete="off"><datalist id="tourVenueNameList"><option value="札幌賽場"></option><option value="函館賽場"></option><option value="盛岡賽場"></option><option value="新潟賽場"></option><option value="福島賽場"></option><option value="中山賽場"></option><option value="東京賽場"></option><option value="船橋賽場"></option><option value="大井賽場"></option><option value="川崎賽場"></option><option value="中京賽場"></option><option value="京都賽場"></option><option value="阪神賽場"></option><option value="小倉賽場"></option></datalist></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="tourConcurrency">每批最多并行场次</label></div><div class="ctl"><select class="inp" id="tourConcurrency"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="tourCharacterMode">选人方式</label><div class="ds">最低亲密度优先已确认选择最低五名。</div></div><div class="ctl"><select class="inp" id="tourCharacterMode"><option value="">未配置</option><option value="lowest_affinity">最低亲密度五名</option><option value="game_random">游戏随机选择</option></select></div></div>
+          </div>
+
+          <div class="group" id="monthlyShopSettings">
+            <div class="group-hd">月度商店 · 商品白名单</div><div class="ds" id="shopCatalogStatus" role="status">正在加载已取证商品目录。</div>
+            <div class="setrow"><div class="lab"><div class="nm">启用月度兑换</div><div class="ds">仅兑换各店已确认的白名单商品。未勾选则白名单为空，付款流程未开放。</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="shopEnabled" aria-label="启用月度兑换"><i></i></label></div></div>
+            <div class="setrow"><div class="lab"><div class="nm">好友PT商店</div><div class="ds">勾选已取证商品</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="shopFriend" aria-label="好友PT商店"><i></i></label></div></div>
+            <div id="shopFriendItems" class="ds" style="margin:0 0 12px 12px"></div>
+            <div class="setrow"><div class="lab"><div class="nm">训练员商店</div><div class="ds">勾选已取证商品</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="shopTrainer" aria-label="训练员商店"><i></i></label></div></div>
+            <div id="shopTrainerItems" class="ds" style="margin:0 0 12px 12px"></div>
+            <div class="setrow"><div class="lab"><div class="nm">四叶草商店</div><div class="ds">勾选已取证商品</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="shopClover" aria-label="四叶草商店"><i></i></label></div></div>
+            <div id="shopCloverItems" class="ds" style="margin:0 0 12px 12px"></div>
+            <div class="setrow"><div class="lab"><div class="nm">彩虹蹄铁商店</div><div class="ds">勾选已取证商品</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="shopRainbow" aria-label="彩虹蹄铁商店"><i></i></label></div></div>
+            <div id="shopRainbowItems" class="ds" style="margin:0 0 12px 12px"></div>
+            <div class="setrow"><div class="lab"><div class="nm">黄金蹄铁商店</div><div class="ds">勾选已取证商品</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="shopGold" aria-label="黄金蹄铁商店"><i></i></label></div></div>
+            <div id="shopGoldItems" class="ds" style="margin:0 0 12px 12px"></div>
+            <div class="setrow"><div class="lab"><div class="nm">白银蹄铁商店</div><div class="ds">勾选已取证商品</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="shopSilver" aria-label="白银蹄铁商店"><i></i></label></div></div>
+            <div id="shopSilverItems" class="ds" style="margin:0 0 12px 12px"></div>
+          </div>
+
+          <div class="group" id="shopRequestInbox">
+            <div class="group-hd">保存明确兑换请求</div>
+            <div class="ds">选择商品、兑换月份和份数。相同请求使用相同编号；保存后等待核实，当前不会兑换。</div>
+            <div class="setrow"><div class="lab"><label class="nm" for="shopRequestId">请求编号</label></div><div class="ctl"><input class="inp" id="shopRequestId" maxlength="100" data-noautosave></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="shopRequestMonth">兑换月份</label></div><div class="ctl"><input class="inp" id="shopRequestMonth" type="month" data-noautosave></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="shopRequestShop">商店</label></div><div class="ctl"><select class="inp" id="shopRequestShop" data-noautosave><option value="">请选择</option><option value="friend">好友PT</option><option value="trainer">训练员</option><option value="clover">四叶草</option><option value="rainbow">彩虹蹄铁</option><option value="gold">黄金蹄铁</option><option value="silver">白银蹄铁</option></select></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="shopRequestProduct">商品</label></div><div class="ctl"><select class="inp" id="shopRequestProduct" data-noautosave disabled><option value="">先选择商店</option></select></div></div><div class="ds" id="shopRequestProductInfo" role="status">先选择商店。</div>
+            <div class="setrow"><div class="lab"><label class="nm" for="shopRequestQuantity">兑换份数</label></div><div class="ctl"><input class="inp" id="shopRequestQuantity" type="number" min="1" step="1" data-noautosave></div></div>
+            <button type="button" class="btn" id="shopRequestSubmit" data-noautosave onclick="submitShopRequest()">保存兑换请求</button>
+            <div class="ds" id="shopRequestStatus" role="status">商品清单待确认；保存请求不会启用付款。</div>
+          </div>
+
+          <div class="group" id="storyInbox">
+            <div class="group-hd">新增剧情通知</div>
+            <div class="ds">保存已确认的剧情目标，不会立即播放。同一剧情使用相同目标和内容编号，重复通知会沿用原记录。</div>
+            <div class="setrow"><div class="lab"><label class="nm" for="storyNoticeKind">剧情类别</label></div><div class="ctl"><select class="inp" id="storyNoticeKind" data-noautosave><option value="main">主线故事</option><option value="character">赛马娘故事</option></select></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="storyNoticeTarget">剧情目标</label></div><div class="ctl"><input class="inp" id="storyNoticeTarget" maxlength="500" placeholder="部／章或赛马娘名称" data-noautosave></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="storyNoticeRevision">内容编号</label></div><div class="ctl"><input class="inp" id="storyNoticeRevision" maxlength="500" placeholder="具体话数或新增内容版本" data-noautosave></div></div>
+            <button type="button" class="btn" id="storyNoticeSubmit" data-noautosave onclick="submitStoryNotification()">保存到剧情待办</button>
+            <div class="ds" id="storyNoticeStatus" role="status">执行流程尚待验证，保存通知后仍不会自动播放。</div>
+          </div>
+
+          <!-- 剧情：配置可保存，游戏执行器未验证时保持门禁 -->
+          <div class="group" id="storySettings">
+            <div class="group-hd">剧情 · 跳过并领取奖励</div>
+            <div class="setrow"><div class="lab"><div class="nm">启用剧情处理</div><div class="ds">只处理免费已解锁内容。执行流程尚待验证，当前不会自动播放。</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="storyEnabled" aria-label="启用剧情处理"><i></i></label></div></div>
+            <div class="setrow"><div class="lab"><div class="nm">主线故事</div><div class="ds">章节范围待核实；完成后不重复处理。</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="storyMain" aria-label="主线故事"><i></i></label></div></div>
+            <div class="setrow"><div class="lab"><div class="nm">赛马娘故事</div><div class="ds">开放提示自动记录与后续处理尚待接通。</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="storyCharacter" aria-label="赛马娘故事"><i></i></label></div></div>
+            <div class="setrow"><div class="lab"><div class="nm">新增剧情通知入队</div><div class="ds">当前只记录意图：story_submit.py:114-116 只按主线／赛马娘开关放行，勾它换不来授权，不能替代上面两项；但后端把它算作一个处理范围（story_settings.py:25），可以只开它。</div></div><div class="ctl"><label class="switch"><input type="checkbox" id="storyUnlockQueue" aria-label="新增剧情通知入队"><i></i></label></div></div>
+            <div class="setrow"><div class="lab"><label class="nm" for="storyMode">剧情方式</label></div><div class="ctl"><select class="inp" id="storyMode" title="后端 story_settings.py:20-21 只接受 skip_rewards 这一种取值，所以只有一项"><option value="skip_rewards">跳过并领奖</option></select></div></div>
+          </div>
+
+          <!-- 育成 -->
+          <div class="group">
+            <div class="group-hd">育成</div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">模式</div>
+                <div class="ds" id="trainModeDesc">每日育成：跑满次数后等次日 05:00 数据刷新再继续</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="trainMode">
+                  <option value="daily">每日育成</option>
+                  <option value="unlimited">无限育成</option>
+                  <option value="once">单次育成</option>
+                </select>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">每轮次数</div>
+                <div class="ds">一次完整育成约 50 分钟，消耗 15 TP；跑满次数后按模式收尾</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="trainCount">
+                  <option value="1">1 次</option>
+                  <option value="2">2 次</option>
+                  <option value="3">3 次</option>
+                  <option value="4">4 次</option>
+                  <option value="5">5 次</option>
+                  <option value="6">6 次</option>
+                  <option value="7">7 次</option>
+                  <option value="8">8 次</option>
+                  <option value="9">9 次</option>
+                  <option value="10">10 次</option>
+                  <option value="11">11 次</option>
+                  <option value="12">12 次</option>
+                  <option value="13">13 次</option>
+                  <option value="14">14 次</option>
+                  <option value="15">15 次</option>
+                  <option value="16">16 次</option>
+                  <option value="17">17 次</option>
+                  <option value="18">18 次</option>
+                  <option value="19">19 次</option>
+                  <option value="20">20 次</option>
+                </select>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">剧本</div>
+                <div class="ds">选择育成时使用的剧本</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="trainScript"></select>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">结算等待</div>
+                <div class="ds">育成开始后等多久自动结算，一次完整育成约 50 分钟</div>
+              </div>
+              <div class="ctl">
+                <input class="inp num" id="settleDelay" type="number" min="1" step="1" inputmode="numeric">
+                <span class="unit">分钟</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 空闲 -->
+          <div class="group">
+            <div class="group-hd">空闲时</div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">释放资源</div>
+                <div class="ds" id="idlePowerDesc">空闲 3 分钟后退出游戏，任务到点自动拉起</div>
+              </div>
+              <div class="ctl">
+                <select class="inp" id="idlePower">
+                  <option value="keep">留在原地</option>
+                  <option value="quit_game">退出游戏</option>
+                  <option value="quit_vm">退出模拟器</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 通知 -->
+          <div class="group">
+            <div class="group-hd">通知</div>
+
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">启用通知</div>
+                <div class="ds">关闭后不再发送任何推送</div>
+              </div>
+              <div class="ctl">
+                <label class="switch"><input type="checkbox" id="notifyEnabled"><i></i></label>
+              </div>
+            </div>
+
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">Webhook 地址</div>
+                <div class="ds">POST JSON {title, content}</div>
+              </div>
+              <div class="ctl">
+                <input class="inp url" id="webhookUrl" type="text" placeholder="https://" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">邮件推送</div>
+                <div class="ds">启用后通过 SMTP 服务器发送邮件</div>
+              </div>
+              <div class="ctl">
+                <label class="switch"><input type="checkbox" id="emailEnabled"><i></i></label>
+              </div>
+            </div>
+
+            <div class="subbox" id="emailBox">
+              <div class="subgrid">
+                <label class="subf"><span>SMTP 服务器</span>
+                  <input class="inp" id="smtpHost" type="text" placeholder="smtp.example.com" autocomplete="off"></label>
+                <label class="subf"><span>端口</span>
+                  <input class="inp" id="smtpPort" type="number" min="1" max="65535" placeholder="465"></label>
+                <label class="subf"><span>用户名</span>
+                  <input class="inp" id="smtpUser" type="text" autocomplete="off"></label>
+                <label class="subf"><span>密码 / 授权码</span>
+                  <input class="inp" id="smtpPassword" type="password" autocomplete="new-password"></label>
+                <label class="subf"><span>收件人</span>
+                  <input class="inp" id="smtpTo" type="text" placeholder="a@b.com" autocomplete="off"></label>
+                <div class="subf inline-row"><span>加密</span>
+                  <label class="sslwrap">
+                    <span class="switch sm"><input type="checkbox" id="smtpSsl"><i></i></span>
+                    <span>SSL</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">推送时机</div>
+                <div class="ds">选择哪些事件会推送到上面的渠道</div>
+              </div>
+              <div class="ctl timing">
+                <label class="tw"><span>育成完成时</span>
+                  <span class="switch sm"><input type="checkbox" id="onSuccess"><i></i></span></label>
+                <label class="tw"><span>出错时</span>
+                  <span class="switch sm"><input type="checkbox" id="onFailure"><i></i></span></label>
+                <label class="tw"><span>每日资源汇总</span>
+                  <span class="switch sm"><input type="checkbox" id="onDaily"><i></i></span></label>
+              </div>
+            </div>
+
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">汇总时间</div>
+                <div class="ds">每天推送资源汇总的时刻</div>
+              </div>
+              <div class="ctl">
+                <input class="inp time" id="dailyTime" type="text" placeholder="HH:MM" maxlength="5" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">推送测试</div>
+                <div class="ds">测试推送检查渠道是否可用；立即汇总生成当前资源汇总</div>
+              </div>
+              <div class="ctl">
+                <button class="btn xs" id="btnNotifyTest">测试推送</button>
+                <button class="btn xs" id="btnReportNow">立即汇总</button>
+              </div>
+            </div>
+
+            <div class="setrow" id="reportRow" hidden>
+              <div class="lab">
+                <div class="nm">汇总结果</div>
+                <div class="ds">只读，可直接复制</div>
+              </div>
+              <div class="ctl">
+                <textarea class="reportout" id="reportOut" readonly rows="6" spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 其他 -->
+          <div class="group">
+            <div class="group-hd">其他</div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">运行前先回主页</div>
+                <div class="ds">执行任务前先导航回主页面</div>
+              </div>
+              <div class="ctl">
+                <label class="switch"><input type="checkbox" id="preGotoMain"><i></i></label>
+              </div>
+            </div>
+            <div class="setrow">
+              <div class="lab">
+                <div class="nm">重启游戏</div>
+                <div class="ds">游戏闪退或卡在加载时使用</div>
+              </div>
+              <div class="ctl">
+                <button class="btn xs" id="btnRestartGame">重启游戏</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   工具
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+  { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+));
+const p2 = (n) => String(n).padStart(2, '0');
+const fmt = (sec) => {
+  sec = Math.max(0, Math.round(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h ? h + ':' + p2(m) + ':' + p2(s) : m + ':' + p2(s);
+};
+const clockNow = () => new Date().toLocaleTimeString('zh-CN', { hour12: false });
+function clockOf(s) {
+  const m = String(s == null ? '' : s).match(/(\d{1,2}:\d{2}:\d{2})/);
+  return m ? m[1] : '';
+}
+function splitLabel(label, help) {
+  let name = String(label == null ? '' : label);
+  let extra = '';
+  const m = name.match(/[（(]([^（）()]*)[）)]\s*$/);
+  if (m) { extra = m[1].trim(); name = name.slice(0, m.index).trim(); }
+  const desc = [extra, help].filter(Boolean).join(' · ');
+  return { name: name || String(label == null ? '' : label), desc: desc };
+}
+function cleanLabel(s) { return splitLabel(s, '').name; }
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  };
+  const r = await fetch(path, opt);
+  let data = null;
+  try { data = await r.json(); } catch (e) { data = null; }
+  if (!r.ok) throw new Error((data && (data.error || data.detail)) || ('HTTP ' + r.status));
+  return data == null ? {} : data;
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = String(msg == null ? '' : msg);
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ============================================================
+   状态
+   ============================================================ */
+let ST = null;
+let METRICS = {};              /* 资源指标（计划行用 rp_next_at 显示预计恢复） */
+let POLL_FAIL = 0;             /* /api/state 连续失败次数：用于失联自动恢复 */
+let NEXT = {};                 /* task_id -> {kind,next_run,until} */
+let TrainProgress = null;      /* 育成任务快照：{done_today, quota, phase} */
+let WAIT = [];                 /* 计划列表（含本秒刷新偏移） */
+let RUN = null;                /* 运行中任务本地计时 */
+let TASK_ROWS = new Map();     /* task_id -> {next, chk} */
+let TASK_RAW = {};             /* task_id -> 原始 label */
+let TASK_SIG = '';             /* 任务列表签名，变化才重绘 */
+let SEEDED = false;
+let reconnectTimer = null;
+let saveTimer = null;
+let flagTimer = null;
+let SETTINGS = {};
+let SET_READY = false;
+let LAST_EDIT = 0;
+
+/* 资源：内部记账推算的 TP / RP（不再读取 OCR 结果） */
+let RES = { tp: null, rp: null, tp_max: null, rp_max: null, tp_next_at: null, rp_next_at: null };
+let TP_DIRTY = false;          /* 用户正在校准输入框时，轮询不要覆盖 */
+let RP_DIRTY = false;
+
+/* 资源补充：GET /api/refill 的 pending（null = 没有待确认请求） */
+let REFILL = null;
+let REFILL_SIG = '';           /* 卡片签名：同一张卡不重绘，2 秒轮询不会把它闪一下 */
+let REFILL_BUSY = false;       /* 正在执行补充/拒绝：轮询期间别把「执行中…」抹掉 */
+
+/* ============================================================
+   标签切换（class 驱动，配合 display:none !important）
+   ============================================================ */
+function switchTab(name) {
+  document.querySelectorAll('.navitem').forEach((b) => {
+    b.classList.toggle('on', b.dataset.tab === name);
+  });
+  document.querySelectorAll('.tab').forEach((el) => {
+    el.classList.toggle('on', el.id === 'tab-' + name);
+  });
+}
+document.querySelectorAll('.navitem').forEach((b) => {
+  b.addEventListener('click', () => switchTab(b.dataset.tab));
+});
+
+/* ============================================================
+   顶栏状态
+   ============================================================ */
+function applyStatus(st, sched) {
+  const el = $('status');
+  let cls = '', text = '空闲';
+  if (st && st.game_alive === false) {
+    cls = 'err'; text = '游戏未运行';
+  } else if (st && st.status === 'running') {
+    cls = 'run'; text = st.current ? '运行中 · ' + st.current : '运行中';
+  } else if (st && st.status === 'error') {
+    cls = 'err'; text = '异常';
+  } else if (sched && sched.running) {
+    cls = 'run'; text = '运行中';
+  }
+  el.className = 'status ' + cls;
+  $('statusText').textContent = text;
+}
+
+/* ============================================================
+   调度器面板
+   ============================================================ */
+async function submitShopRequest() {
+  const button = $('shopRequestSubmit'), status = $('shopRequestStatus');
+  if (button.disabled) return;
+  const rawQuantity = valOf('shopRequestQuantity');
+  const payload = {operation_id:valOf('shopRequestId'), month:valOf('shopRequestMonth'),
+    shop:valOf('shopRequestShop'), product:valOf('shopRequestProduct'), quantity:Number(rawQuantity)};
+  if (!payload.operation_id || !/^[0-9]{4}-(0[1-9]|1[0-2])$/.test(payload.month) ||
+      !['friend','trainer','clover','rainbow','gold','silver'].includes(payload.shop) ||
+      !/^[A-Za-z0-9_-]{1,100}$/.test(payload.product) ||
+      !/^[1-9][0-9]*$/.test(rawQuantity) || !Number.isSafeInteger(payload.quantity)) {
+    status.textContent = '请填写请求编号、兑换月份，选择商店及商品，并填写正整数份数。'; return;
+  }
+  if (!shopRequestItem()) {
+    status.textContent = '请从当前商店的商品目录中重新选择商品。'; return;
+  }
+  button.disabled = true;
+  try {
+    const result = await api('/api/shop/request', payload), request = result && result.request;
+    if (!result || result.ok !== true || result.runnable !== false || !request ||
+        !Object.keys(payload).every(key => request[key] === payload[key]) ||
+        !['saved','prepared','submitting','completed'].includes(request.state)) throw new Error('后端未确认原兑换请求，未报告保存成功');
+    const labels = {saved:'原兑换请求已保存，等待商品核实；当前不会兑换',
+      prepared:'已有原兑换计划，不会重复创建',submitting:'原付款结果待核，不会重复付款',
+      completed:'原兑换已核实完成，不会重复兑换'};
+    status.textContent = labels[request.state];
+  } catch (error) { status.textContent = '保存失败：' + error.message; }
+  finally { button.disabled = false; }
+}
+
+async function submitStoryNotification() {
+  const button = $('storyNoticeSubmit');
+  if (button.disabled) return;
+  const payload = {kind:valOf('storyNoticeKind'), target:valOf('storyNoticeTarget'), revision:valOf('storyNoticeRevision')};
+  const status = $('storyNoticeStatus');
+  if (!payload.target || !payload.revision) { status.textContent = '请填写剧情目标和内容编号。'; return; }
+  button.disabled = true;
+  try {
+    const result = await api('/api/story/notify', payload);
+    const job = result && result.job;
+    if (!result || result.ok !== true || !job || !job.id || job.kind !== payload.kind || job.target !== payload.target || job.revision !== payload.revision || !['pending','active','needs_review','completed'].includes(job.state)) throw new Error('后端未确认待办记录，未报告保存成功');
+    const labels = {pending:'已保存到待办，执行流程尚未开放',active:'已有执行未决记录，不会重复入队',needs_review:'已有待复核记录，不会重复入队',completed:'该内容已完成，不会重复入队'};
+    status.textContent = labels[job.state];
+  } catch (error) { status.textContent = '保存失败：' + error.message; }
+  finally { button.disabled = false; }
+}
+
+/* 隔离每日会话只读读回：只在点按钮时查一次，不参与轮询；后端零设备、零写入。 */
+async function readDailyNormalSession() {
+  const button = $('dailyNormalReadback'), status = $('dailyNormalReadbackStatus');
+  if (button.disabled) return;
+  const session = valOf('dailyNormalSession');
+  if (!/^[0-9a-f]{32}$/.test(session)) {
+    status.textContent = '会话 ID 必须是 32 位小写十六进制，实际「' + session + '」。';
+    return;
+  }
+  button.disabled = true;
+  status.textContent = '读回中…';
+  try {
+    const data = await api('/api/daily/normal/session?session=' + session);
+    /* 后端兜底异常时可能仍回 200 + ok:false：先认 ok，绝不按成功去读字段。 */
+    if (!data || data.ok !== true) throw new Error((data && data.error) || '后端未确认读回结果');
+    if (typeof data.status !== 'string' || !Array.isArray(data.batches)) {
+      throw new Error('后端读回结果不完整（缺少 status 或 batches）');
+    }
+    const verdict = {completed:'两批均已核实完成', observed:'账本已核实，批次不齐',
+      needs_review:'仍需人工复核', not_initialized:'尚无本地运行记录'}[data.status] || '状态待核';
+    const phases = {prepared:'已准备', submitting:'提交中', submitted:'已提交',
+      result_saved:'汇总已保存', completed:'已完成'};
+    const lines = ['游戏日 ' + data.game_day +
+        (data.current_game_day ? '（本游戏日）' : '（历史游戏日，只做归档核对）'),
+      verdict + '（status=' + data.status + '）'];
+    data.batches.forEach((b) => {
+      lines.push((b.batch === 'first' ? '首批' : '第二批') + '：' + (phases[b.phase] || b.phase) +
+        '；票 ' + b.tickets_before + (b.tickets_after === null ? '→待核' : '→' + b.tickets_after) +
+        (b.recorded ? '；场次 ' + b.target_count + '／汇总 ' + b.summary_count : '；仅落请求未落账本'));
+    });
+    if (!data.batches.length) lines.push('无已提交批次。');
+    const tickets = data.batches.map((b) => b.tickets_before);
+    if (data.batches.length && data.batches[data.batches.length - 1].tickets_after !== null) {
+      tickets.push(data.batches[data.batches.length - 1].tickets_after);
+    }
+    lines.push('票面 ' + tickets.join('→') + '；零设备、零写入。');
+    status.textContent = lines.join('\n');
+  } catch (error) { status.textContent = '读回失败：' + error.message; }
+  finally { button.disabled = false; }
+}
+
+function featureRuntimeText(runtime) {
+  if (!runtime) return '等待服务提供记录';
+  let character = '';
+  if (runtime.feature === 'story' && runtime.character_batch) {
+    const c = runtime.character_batch;
+    const phases = {pending:'角色批次待办', running:'角色批次执行未决',
+      partial_recorded:'角色批次已记录部分结果，全部故事尚未完成',
+      landscape_hold:'角色剧情横屏待核，原动作已保留；演唱会尚未证实',
+      needs_review:'角色批次记录待复核'};
+    character = '；' + (c.device_action === false && Object.hasOwn(phases, c.phase)
+      ? phases[c.phase] : phases.needs_review);
+    if (c.device_action === false && c.phase === 'partial_recorded' && c.continuation) {
+      const next = c.continuation;
+      const labels = {queued:'续角已预约', needs_review:'续角待核', partial_recorded:'续角已核'};
+      character += '；' + ([2, 3].includes(next.row) && Object.hasOwn(labels, next.phase)
+        ? '同一请求第' + next.row + '行' + labels[next.phase] : '续角记录待复核');
+    }
+  }
+  if (runtime.status === 'not_initialized') return (character ? '逐话账本尚无记录' : '尚无本地运行记录') + character;
+  const validDay = value => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const date = new Date(value + 'T00:00:00Z');
+    return Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === value;
+  };
+  if (runtime.status !== 'observed') {
+    // 日期超前也必须保留待复核；原先直接返回会隐藏跨日未决，不能因此放行其他坏账本。
+    const c = runtime.calendar, p = runtime.progress;
+    if (runtime.status === 'needs_review' &&
+        ['daily_race','daily_legend'].includes(runtime.feature) && runtime.device_action === false &&
+        c && p && validDay(c.recorded_game_day) && validDay(c.current_game_day) &&
+        c.recorded_game_day === p.game_day && c.recorded_game_day > c.current_game_day &&
+        c.relation === 'future' && c.refresh_timezone === 'Asia/Shanghai' && c.refresh_hour === 5 &&
+        Number.isSafeInteger(runtime.unresolved) && runtime.unresolved >= 0 && runtime.unresolved <= 1) {
+      return (runtime.reason || '记录日期超前，请核对时钟') + '；待复核；记录游戏日 ' +
+        c.recorded_game_day + '；当前游戏日 ' + c.current_game_day + '（北京时间05:00刷新）' +
+        (runtime.unresolved ? '；原局未决 1，保留原记录，不重新报名' : '；未决记录 0（仅账本记录）') +
+        '；当前免费票数待现场核验';
+    }
+    return (runtime.reason || '状态待核实') + character;
+  }
+  const labels = {pending:'待办', active:'执行未决', needs_review:'待复核', completed:'已完成',
+    prepared:'已准备', submitting:'付款未决', start_intent:'开始未决', running:'运行中',
+    due_unclaimed:'到时待领取', claim_uncertain:'领取未决'};
+  const isRace = runtime.feature === 'daily_race' || runtime.feature === 'daily_legend';
+  if (isRace) {
+    labels.completed = '已核完成记录';
+    labels.result_saved = '整批汇总已保存，扣票待核';
+    labels.submitting = '参赛未决'; labels.submitted = '已核扣票，赛果待核'; labels.cancelled = '已取消（未扣票）';
+  }
+  if (runtime.feature === 'monthly_shop') {
+    labels.prepared = '兑换已准备'; labels.completed = '已核兑换记录';
+  }
+  if (runtime.feature === 'nationwide_tour' && ['per_venue_tracking','per_venue_completed'].includes(runtime.progress?.phase)) {
+    const p = runtime.progress, c = p.venue_counts || {};
+    const keys = ['planned','start_intent','running','due_unclaimed','claim_uncertain','completed'];
+    if (!Number.isSafeInteger(p.venues_total) || p.venues_total < 1 || p.venues_total > 3 ||
+        !keys.every(key => Number.isSafeInteger(c[key]) && c[key] >= 0) ||
+        keys.reduce((sum,key) => sum + c[key],0) !== p.venues_total ||
+        (p.phase === 'per_venue_completed' && (c.completed !== p.venues_total || runtime.unresolved !== 0 || runtime.next_check_at))) return '巡演场次进度待核实';
+    return '巡演 ' + p.venues_total + ' 场；待开始 ' + c.planned +
+      '，开始待核验 ' + c.start_intent + '，运行中 ' + c.running +
+      '，计时已到 ' + c.due_unclaimed + '（领取状态待现场核验）' +
+      '，领取待核验 ' + c.claim_uncertain + '，已核领取 ' + c.completed +
+      (p.phase === 'per_venue_completed' ? '；原批次已归档' :
+        (c.completed === p.venues_total ? '；批次归档待核验' : '')) +
+      (runtime.next_check_at ? '；预约检查 ' + runtime.next_check_at : '');
+  }
+  // 传奇计数覆盖全部历史，日期和赛果只对应最近一局；混写会把旧完成误当今日结果。
+  const countText = Object.entries(runtime.counts || {}).map(([state,count]) => (labels[state] || '未知状态') + ' ' + count).join('，');
+  let counts = countText && runtime.feature === 'daily_legend' ? '历史累计：' + countText : countText;
+  let progress = isRace && runtime.progress ?
+    (runtime.feature === 'daily_legend' ? '；最近一局：记录游戏日 ' : '；记录游戏日 ') + runtime.progress.game_day + (runtime.progress.target_count > 0 ?
+      (runtime.progress.result_mode === 'batch_summary'
+        ? '；整批汇总 ' + runtime.progress.summary_count + '/' + runtime.progress.target_count + ' 次'
+        : '；' + (runtime.feature === 'daily_legend' ? '本局赛果 ' : '本批赛果 ') + runtime.progress.results_verified + '/' + runtime.progress.target_count) : '') : '';
+  if (isRace && runtime.progress) {
+    const c = runtime.calendar;
+    const relation = c && (c.recorded_game_day === c.current_game_day ? 'current' : c.recorded_game_day < c.current_game_day ? 'past' : 'future');
+    const calendarVerified = c && validDay(c.current_game_day) && validDay(c.recorded_game_day) &&
+        c.recorded_game_day === runtime.progress.game_day && c.relation === relation &&
+        c.refresh_timezone === 'Asia/Shanghai' && c.refresh_hour === 5 && runtime.device_action === false;
+    if (!calendarVerified) {
+      progress += '；记录日期与当前游戏日关系待核实';
+    } else {
+      progress += '；当前游戏日 ' + c.current_game_day + '（北京时间05:00刷新）';
+      if (relation === 'past') progress += runtime.unresolved > 0 ? '；跨日原局未决，保留原记录，不重新报名' : '；历史记录，不代表今天已完成';
+      if (relation === 'future') progress += '；记录日期超前，请核对时钟';
+      progress += '；当前免费票数待现场核验';
+    }
+    if (runtime.feature === 'daily_race') {
+      const p = runtime.progress, races = {moonlight:'月光赏',jupiter:'木星杯'};
+      if (Object.hasOwn(races,p.race) && typeof p.difficulty === 'string' && p.difficulty.trim() && p.difficulty.length <= 80 && !/[\x00-\x1f\x7f]/.test(p.difficulty)) {
+        progress += '；本批赛事 ' + races[p.race] + '，记录难度 ' + (p.difficulty === 'highest' ? '旧最高难度设置（实际难度待核）' : p.difficulty);
+      } else progress += '；本批赛事或难度待核实';
+      const batches = runtime.batches;
+      if (runtime.archive_status === 'needs_review' ||
+          (batches !== undefined && !Array.isArray(batches))) {
+        progress += '；双批归档待复核';
+      } else if (Array.isArray(batches)) {
+        const latest = batches.at(-1);
+        const validBatch = batch => {
+          const rewards = batch?.historical_rewards;
+          return validDay(batch?.game_day) && typeof batch.operation_id === 'string' &&
+            /^[0-9a-f]{32}$/.test(batch.operation_id) &&
+            typeof batch.race === 'string' && Object.hasOwn(races, batch.race) &&
+            typeof batch.difficulty === 'string' && /^[a-z_]+$/.test(batch.difficulty) &&
+            Number.isSafeInteger(batch.summary_count) && batch.summary_count > 0 &&
+            batch.target_count === batch.summary_count && rewards &&
+            Number.isSafeInteger(rewards.tickets_before) && Number.isSafeInteger(rewards.tickets_after) &&
+            rewards.tickets_after >= 0 && rewards.tickets_before <= 3 &&
+            rewards.tickets_before - rewards.tickets_after === batch.summary_count;
+        };
+        // 游戏日以北京时间 05:00 切换，等于将 UTC 完成时间加三小时后取日期。
+        const completedOnGameDay = batch => {
+          if (typeof batch.completed_at !== 'string') return false;
+          const timestamp = Date.parse(batch.completed_at);
+          return Number.isFinite(timestamp) &&
+            new Date(timestamp + 3 * 60 * 60 * 1000).toJSON()?.slice(0, 10) === batch.game_day;
+        };
+        const validPairs = () => {
+          for (let index = batches.length % 2; index < batches.length; index += 2) {
+            const first = batches[index], second = batches[index + 1];
+            if ((index > 0 && batches[index - 1].game_day >= first.game_day) ||
+                first.game_day !== second.game_day || first.race !== second.race ||
+                first.difficulty !== second.difficulty ||
+                !completedOnGameDay(first) || !completedOnGameDay(second) ||
+                Date.parse(first.completed_at) >= Date.parse(second.completed_at) ||
+                first.historical_rewards.tickets_after !== second.historical_rewards.tickets_before) {
+              return false;
+            }
+          }
+          return true;
+        };
+        const valid = batches.length >= 2 &&
+          calendarVerified && relation !== 'future' && runtime.unresolved === 0 &&
+          runtime.counts?.completed === batches.length && p.result_mode === 'batch_summary' &&
+          Array.from(batches).every(validBatch) && new Set(batches.map(batch => batch.operation_id)).size === batches.length &&
+          validPairs() && latest.game_day === p.game_day && latest.race === p.race && latest.difficulty === p.difficulty &&
+          latest.target_count === p.target_count && latest.summary_count === p.summary_count;
+        if (valid) {
+          const rewardsText = ({historical_rewards: r}) => '（历史免费票 ' + r.tickets_before + '→' + r.tickets_after + '）';
+          if (batches.length > 2) {
+            counts = '历史累计：' + countText;
+            progress += '\n' + batches.map(batch =>
+              '分批归档 ' + batch.game_day + ' ' + races[batch.race] + ' ' + batch.difficulty +
+              ' ' + batch.summary_count + '/' + batch.target_count + ' 次' + rewardsText(batch)).join('\n');
+          } else {
+            progress += '；分批归档 ' + batches.map(batch =>
+              batch.summary_count + ' 场' + rewardsText(batch)).join('、');
+          }
+        } else {
+          progress += '；双批归档待复核';
+        }
+      }
+    }
+  }
+  if (runtime.feature === 'monthly_shop' && runtime.progress) {
+    const p = runtime.progress;
+    if (typeof p.recorded_month === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(p.recorded_month) &&
+        Number.isSafeInteger(p.verified_exchanges) && p.verified_exchanges >= 0 &&
+        Number.isSafeInteger(p.verified_quantity) && p.verified_quantity >= 0) {
+      progress = '；记录周期 ' + p.recorded_month + '；该周期已核 ' + p.verified_exchanges + ' 笔，数量 ' + p.verified_quantity;
+    } else progress = '；兑换记录待核实';
+  }
+  if (runtime.feature === 'monthly_shop' && runtime.request) {
+    const r = runtime.request, labels = {saved:'请求已保存，等待核实',prepared:'原计划已准备',
+      submitting:'原付款待核',completed:'原请求已核兑换'};
+    if (!labels[r.state] || !/^[0-9]{4}-(0[1-9]|1[0-2])$/.test(r.month) ||
+        !Number.isSafeInteger(r.quantity) || r.quantity <= 0) return '兑换请求状态待核实';
+    progress += '；' + labels[r.state] + '；月份 ' + r.month + '，数量 ' + r.quantity;
+  }
+  if (runtime.feature === 'story' && runtime.progress) {
+    const p = runtime.progress;
+    const phases = {pending:'队首待办', open_uncertain:'开播结果与流程待核',
+      action_planned:'下一步骤待处理', action_intent:'原动作结果待核',
+      completion_pending:'步骤已核实，最终完成待核', completed:'原任务已归档', needs_review:'原任务待复核'};
+    if (Number.isSafeInteger(p.actions_total) && Number.isSafeInteger(p.actions_verified) &&
+        p.actions_total >= 0 && p.actions_verified >= 0 && p.actions_verified <= p.actions_total && Object.hasOwn(phases, p.phase)) {
+      progress = '；' + phases[p.phase] + (p.actions_total > 0 ? '；已核步骤 ' + p.actions_verified + '/' + p.actions_total : '');
+      if ((p.phase === 'action_planned' || p.phase === 'action_intent') &&
+          Number.isSafeInteger(p.next_ordinal) && p.next_ordinal > 0 && p.next_ordinal <= p.actions_total &&
+          (p.next_kind === 'skip' || p.next_kind === 'reward')) {
+        progress += '；第' + p.next_ordinal + '步' + (p.next_kind === 'skip' ? '跳过' : '领奖');
+      }
+    } else progress = '；剧情进度待核实';
+  }
+  if (runtime.feature === 'story' && runtime.race_handoff) {
+    const h = runtime.race_handoff;
+    const phases = {filtering:'赛事筛选记录未完成', selecting:'选人结果待核，原点击不会重发',
+      awaiting_race:'已记录选人完成，比赛待执行；原剧情动作仍未核销',
+      completed:'赛果与同话返回已读回，原剧情动作待只读核销',
+      needs_review:'赛事交接记录待复核'};
+    progress += '；' + (h.device_action === false && Object.hasOwn(phases, h.phase)
+      ? phases[h.phase] : '赛事交接记录待复核');
+  }
+  const noRecords = character ? '逐话账本暂无记录' : '已初始化，暂无记录';
+  return (counts || noRecords) + progress + character + (runtime.next_check_at ? '；预约检查 ' + runtime.next_check_at : '');
+}
+
+function renderScheduler(s) {
+  const running = !!s.running;
+  const btn = $('btnSchedToggle');
+  btn.textContent = running ? '停止' : '启动';
+  btn.className = 'btn ' + (running ? 'warn' : 'primary');
+  btn.dataset.running = running ? '1' : '';
+
+  renderRunning(s.current || null);
+  const features = $('featureReadiness');
+  if (features) features.textContent = (s.features || []).map(f =>
+    f.label + '：' + (f.configured_enabled ? '已配置，' : '未启用，') + f.reason + '。' + featureRuntimeText(f.runtime)).join('\n');
+  const legend = (s.tasks || []).find(task => task.id === 'daily_legend');
+  const request = legend?.legend_name_request;
+  const row = $('legendNameRequestRow');
+  row.hidden = !request;
+  if (request) {
+    const phases = new Map([
+      ['pending', '待派发'], ['dispatched', '已派发'], ['needs_review', '待核'],
+      ['not_found', '原目录无目标'], ['selected', '已核选中详情'],
+    ]);
+    const identity = request.name && request.request_id ? [request.name, request.request_id] : [];
+    const basis = request.basis === 'registered_binding'
+      ? (request.original_frames === 'not_rechecked' ? '登记已核，原图未重跑' : '登记已核')
+      : null;
+    $('legendNameRequestStatus').textContent =
+      [...identity, phases.get(request.phase) || '待核', ...(basis ? [basis] : [])].join(' · ');
+  } else {
+    $('legendNameRequestStatus').textContent = '';
+  }
+  renderPending(s.pending || []);
+
+  const now = Date.now();
+  WAIT = (s.waiting || []).map((w) => Object.assign({}, w, { _at: now }));
+  renderWaiting();
+  updateNEXT(s, now);
+  renderTaskNext();
+}
+
+function renderRunning(c) {
+  const box = $('segRunning');
+  if (!c) {
+    if (RUN !== null || box.dataset.empty !== '1') {
+      box.innerHTML = '<div class="empty">暂无运行</div>';
+      box.dataset.empty = '1';
+      RUN = null;
+    }
+    return;
+  }
+  if (!RUN || RUN.label !== (c.label || '')) {
+    box.dataset.empty = '';
+    box.innerHTML =
+      '<div class="runrow">' +
+        '<div class="run-top"><i class="run-dot"></i>' +
+          '<span class="run-nm">' + esc(c.label || '') + '</span>' +
+          '<span class="sp"></span>' +
+          '<button class="btn xs ghost" data-stoprun="1">停止当前</button>' +
+        '</div>' +
+        '<div class="run-meta"></div>' +
+        '<div class="progress"><i></i></div>' +
+      '</div>';
+  }
+  RUN = {
+    label: c.label || '',
+    elapsed: Number(c.elapsed) || 0,
+    timeout: Math.max(1, Number(c.timeout) || 600),
+    retries: Number(c.retries_left) || 0,
+    repeat: Number(c.repeat_left) || 0,
+    at: Date.now(),
+  };
+  paintRunning();
+}
+
+function paintRunning() {
+  if (!RUN) return;
+  const box = $('segRunning');
+  const meta = box.querySelector('.run-meta');
+  if (!meta) return;
+  const el = RUN.elapsed + (Date.now() - RUN.at) / 1000;
+  let txt = '已运行 <b>' + fmt(el) + '</b> / 超时 <b>' + fmt(RUN.timeout) + '</b>';
+  if (RUN.retries) txt += ' · 剩余重试 ' + RUN.retries;
+  if (RUN.repeat) txt += ' · 剩余轮次 ' + RUN.repeat;
+  meta.innerHTML = txt;
+  const bar = box.querySelector('.progress i');
+  if (bar) bar.style.width = Math.min(100, (el / RUN.timeout) * 100).toFixed(1) + '%';
+}
+
+function renderPending(list) {
+  const box = $('segPending');
+  if (!list.length) {
+    box.innerHTML = '<div class="empty">暂无排队</div>';
+    return;
+  }
+  box.innerHTML = list.map((t) => {
+    const meta = '已到点' + (t.overdue != null ? ' · 已等待 ' + fmt(t.overdue) : '');
+    return '<div class="row">' +
+      '<div class="grow"><div class="nm">' + esc(t.label || t.id) + '</div>' +
+      '<div class="meta">' + esc(meta) + '</div></div>' +
+      '<button class="btn xs ghost" data-cancel="' + esc(t.id) + '">移除</button>' +
+    '</div>';
+  }).join('');
+}
+
+function renderWaiting() {
+  const box = $('segWaiting');
+  if (!WAIT.length) {
+    box.innerHTML = '<div class="empty">暂无计划</div>';
+    return;
+  }
+  box.innerHTML = WAIT.map((w) => {
+    let left = null;
+    if (w.in_seconds != null) {
+      left = Math.max(0, Number(w.in_seconds) - (Date.now() - (w._at || Date.now())) / 1000);
+    }
+    const t = clockOf(w.next_run);
+    let meta = (t ? '<span class="badge">' + esc(t) + '</span> ' : '') +
+               (left == null ? '' : fmt(left) + ' 后');
+    if (w.id === 'arena') {
+      const rp = rpRecoverHHMM();
+      if (rp) meta += (meta ? ' · ' : '') + '预计 ' + rp + ' 恢复';
+    }
+    return '<div class="row">' +
+      '<div class="grow"><div class="nm">' + esc(w.label || w.id) + '</div>' +
+      '<div class="meta">' + meta + '</div></div>' +
+      '<button class="btn xs ghost" data-cancel="' + esc(w.id) + '">移除</button>' +
+    '</div>';
+  }).join('');
+}
+
+/* 竞技场计划行：metrics.rp_next_at → "预计 HH:MM 恢复"（缺字段返回空） */
+function rpRecoverHHMM() {
+  const v = METRICS ? METRICS.rp_next_at : null;
+  return hhmmOf(v);
+}
+
+/* ---------- 资源：内部记账推算（TP / RP） ---------- */
+function hhmmOf(v) {
+  if (v == null || v === '') return '';
+  if (typeof v === 'number' && isFinite(v) && v > 0) {
+    const d = new Date(v < 1e12 ? v * 1000 : v);
+    if (!isNaN(d.getTime())) return p2(d.getHours()) + ':' + p2(d.getMinutes());
+    return '';
+  }
+  const s = String(v);
+  const m = s.match(/(\d{1,2}):(\d{2})(?::\d{2})?/);
+  if (m) return p2(parseInt(m[1], 10)) + ':' + m[2];
+  const n = Number(s);
+  if (isFinite(n) && n > 0) {
+    const d = new Date(n < 1e12 ? n * 1000 : n);
+    if (!isNaN(d.getTime())) return p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  return '';
+}
+
+/* "42/100" → {n:42, max:100}；"42" → {n:42, max:null}；"-"/空 → null */
+function parseFraction(v) {
+  if (v == null) return null;
+  const s = String(v).trim();
+  if (!s || s === '-' || s === '--') return null;
+  const f = s.match(/^(\d+)\s*\/\s*(\d+)$/);
+  if (f) return { n: parseInt(f[1], 10), max: parseInt(f[2], 10) };
+  const n = Number(s);
+  if (s !== '' && isFinite(n)) return { n: n, max: null };
+  return null;
+}
+
+function syncResourceInputs(force) {
+  const put = (id, v, dirty) => {
+    const el = $(id);
+    if (!el) return;
+    if (!force && (dirty || document.activeElement === el)) return;
+    el.value = v == null ? '' : String(v);
+  };
+  put('tpCurrent', RES.tp, TP_DIRTY);
+  put('rpCurrent', RES.rp, RP_DIRTY);
+}
+
+function updateResourceTexts() {
+  const paint = (id, cur, max, nextRun) => {
+    const el = $(id);
+    if (!el) return;
+    let text = '—', muted = true;
+    if (cur != null && max != null && cur >= max) {
+      text = '已满'; muted = false;
+    } else if (nextRun) {
+      const t = hhmmOf(nextRun);
+      if (t) { text = '约 ' + t + ' 恢复 1 点'; muted = false; }
+    }
+    el.textContent = text;
+    el.className = 'readout' + (muted ? ' muted' : '');
+  };
+  paint('tpNextText', RES.tp, RES.tp_max, RES.tp_next_at);
+  paint('rpNextText', RES.rp, RES.rp_max, RES.rp_next_at);
+}
+
+/* 2 秒轮询的 state.metrics 优先用于刷新显示；"-" 视为未知，不显示也不覆盖已知值 */
+function applyResourcesFromMetrics(m) {
+  if (!m || typeof m !== 'object') return;
+  const tp = parseFraction(m.tp);
+  const rp = parseFraction(m.rp);
+  if (tp) {
+    RES.tp = tp.n;
+    if (tp.max != null) RES.tp_max = tp.max;
+    if ('tp_next_at' in m) RES.tp_next_at = m.tp_next_at;
+  }
+  if (rp) {
+    RES.rp = rp.n;
+    if (rp.max != null) RES.rp_max = rp.max;
+    if ('rp_next_at' in m) RES.rp_next_at = m.rp_next_at;
+  }
+  syncResourceInputs(false);
+  updateResourceTexts();
+}
+
+/* /api/resources 的响应：首次加载与「校准」共用 */
+function applyResourceResponse(d, force) {
+  if (!d) return;
+  if (typeof d.tp === 'number') RES.tp = d.tp;
+  if (typeof d.rp === 'number') RES.rp = d.rp;
+  if (d.tp_max != null) RES.tp_max = Number(d.tp_max);
+  if (d.rp_max != null) RES.rp_max = Number(d.rp_max);
+  if ('tp_next_at' in d) RES.tp_next_at = d.tp_next_at;
+  if ('rp_next_at' in d) RES.rp_next_at = d.rp_next_at;
+  syncResourceInputs(force !== false);
+  updateResourceTexts();
+}
+
+async function loadResources() {
+  try {
+    const d = await api('/api/resources');
+    if (d && d.ok !== false) applyResourceResponse(d);
+  } catch (err) { /* 后端未就绪时静默，等 state.metrics */ }
+}
+
+async function calibrateResource(kind) {
+  const isTp = kind === 'tp';
+  const input = $(isTp ? 'tpCurrent' : 'rpCurrent');
+  const btn = $(isTp ? 'btnTpCalib' : 'btnRpCalib');
+  let v = parseInt(input ? input.value : '', 10);
+  if (!isFinite(v) || v < 0) {
+    toast('请输入有效的' + (isTp ? ' TP ' : ' RP ') + '数量');
+    return;
+  }
+  const max = RES[isTp ? 'tp_max' : 'rp_max'];
+  if (max != null && v > max) v = max;
+  const body = {};
+  body[isTp ? 'tp' : 'rp'] = v;
+  btn.disabled = true;
+  try {
+    const d = await api('/api/resources', body);
+    if (d && d.ok === false) {
+      toast('校准失败' + (d.error ? '：' + d.error : ''));
+    } else {
+      if (isTp) TP_DIRTY = false; else RP_DIRTY = false;
+      applyResourceResponse(d, false);
+      const el = $(isTp ? 'tpCurrent' : 'rpCurrent');
+      const cur = RES[isTp ? 'tp' : 'rp'];
+      if (el && typeof cur === 'number') el.value = String(cur);
+      toast('已校准 ' + (isTp ? 'TP' : 'RP') + ' = ' + (cur == null ? '?' : cur));
+    }
+  } catch (err) {
+    toast('校准失败：' + err.message);
+  }
+  btn.disabled = false;
+}
+
+function updateNEXT(s, now) {
+  NEXT = {};
+  Object.assign(NEXT, {});
+  TrainProgress = null;
+  (s.waiting || []).forEach((w) => {
+    NEXT[w.id] = {
+      kind: 'wait',
+      next_run: w.next_run,
+      until: now + (Number(w.in_seconds) || 0) * 1000,
+    };
+    if (w.id === 'train') TrainProgress = w;
+  });
+  (s.pending || []).forEach((p) => {
+    NEXT[p.id] = { kind: 'pending', next_run: p.next_run, overdue: p.overdue };
+    if (p.id === 'train') TrainProgress = p;
+  });
+}
+
+/* ============================================================
+   设置页：任务行
+   ============================================================ */
+function renderTaskRows(tasks) {
+  const sig = tasks.map((t) => t.id + '|' + t.label + '|' + (t.enabled ? 1 : 0) + '|' + (t.runnable === false ? 0 : 1)).join('~');
+  if (sig === TASK_SIG) return;
+  TASK_SIG = sig;
+
+  const box = $('taskRows');
+  TASK_ROWS.clear();
+  TASK_RAW = {};
+  if (!tasks.length) {
+    box.innerHTML = '<div class="setrow"><div class="lab">' +
+      '<div class="ds">后端未提供任务列表</div></div></div>';
+    return;
+  }
+  box.innerHTML = tasks.map((t) => {
+    const sp = splitLabel(t.label, t.help);
+    TASK_RAW[t.id] = String(t.label == null ? '' : t.label);
+    return '<div class="setrow">' +
+      '<div class="lab"><div class="nm">' + esc(sp.name) + '</div>' +
+        (sp.desc ? '<div class="ds">' + esc(sp.desc) + '</div>' : '') +
+      '</div>' +
+      '<div class="ctl">' +
+        '<span class="nextrun" data-next="' + esc(t.id) + '">' +
+          '<span class="nb idle">未排期</span></span>' +
+        '<label class="switch"><input type="checkbox" data-task="' + esc(t.id) + '" data-noautosave' +
+          (t.enabled ? ' checked' : '') +
+          (t.blocked_reason ? ' disabled title="' + esc(t.blocked_reason) + '"' : ' title="启用"') + '><i></i></label>' +
+        '<button class="btn xs" data-runnow="' + esc(t.id) + '"' +
+          (t.runnable !== true ? ' disabled title="' + (t.blocked_reason ? '执行流程待验证' : '任务未启用') + '"' : '') + '>立即运行</button>' +
+        '<button class="btn xs ghost" data-clear="' + esc(t.id) + '">清空</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  box.querySelectorAll('.setrow').forEach((row) => {
+    const chk = row.querySelector('input[data-task]');
+    if (!chk) return;
+    TASK_ROWS.set(chk.dataset.task, { next: row.querySelector('[data-next]'), chk: chk });
+  });
+  renderTaskNext();
+}
+
+function renderTaskNext() {
+  TASK_ROWS.forEach((row, id) => {
+    if (!row.next) return;
+    const n = NEXT[id];
+    if (!n) {
+      const raw = TASK_RAW[id];
+      const runningLabel = RUN ? RUN.label : '';
+      const isRunning = runningLabel && (raw === runningLabel || cleanLabel(raw) === cleanLabel(runningLabel));
+      row.next.innerHTML = isRunning
+        ? '<span class="nb run">运行中</span>'
+        : '<span class="nb idle">未排期</span>';
+      return;
+    }
+    const t = clockOf(n.next_run);
+    const head = t ? '<span class="badge">' + esc(t) + '</span>' : '';
+    let extra = '';
+    if (id === 'train' && TrainProgress) {
+      const tp = TrainProgress;
+      const done = Number(tp.done_today) || 0;
+      const quota = Number(tp.quota) || 0;
+      const waiting = tp.phase === 'settle';
+      extra = '<span class="nb">' +
+        (waiting ? '育成中 ' : '今日 ') + done +
+        (tp.mode === 'unlimited' ? '/∞' : (quota ? '/' + quota : '')) + '</span>';
+    }
+    if (n.kind === 'wait') {
+      const left = Math.max(0, (n.until - Date.now()) / 1000);
+      row.next.innerHTML = head + extra + '<span class="nb">' + fmt(left) + ' 后</span>';
+    } else {
+      row.next.innerHTML = head + extra + '<span class="nb">已到点</span>';
+    }
+  });
+}
+
+/* ============================================================
+   调度器交互
+   ============================================================ */
+$('btnSchedToggle').addEventListener('click', async () => {
+  const running = !!(ST && ST.sched && ST.sched.running);
+  try {
+    if (running) {
+      await api('/api/sched/stop', {});
+      toast('已请求停止调度');
+    } else {
+      const r = await api('/api/sched/start', {});
+      if (r && r.ok === false) toast('启动失败，请查看日志');
+      else toast('调度已启动');
+    }
+  } catch (err) {
+    toast((running ? '停止' : '启动') + '失败：' + err.message);
+  }
+  refresh();
+});
+
+$('segRunning').addEventListener('click', async (e) => {
+  if (!e.target.closest('[data-stoprun]')) return;
+  try {
+    await api('/api/stop', {});
+    toast('已请求停止当前任务');
+  } catch (err) { toast('停止失败：' + err.message); }
+  refresh();
+});
+
+['segPending', 'segWaiting'].forEach((id) => {
+  $(id).addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-cancel]');
+    if (!b) return;
+    try {
+      await api('/api/sched/cancel', { task_id: b.dataset.cancel });
+    } catch (err) { toast('移除失败：' + err.message); }
+    refresh();
+  });
+});
+
+$('taskRows').addEventListener('change', async (e) => {
+  const chk = e.target.closest('input[data-task]');
+  if (!chk) return;
+  try {
+    await api('/api/sched/toggle', { task_id: chk.dataset.task, enabled: !!chk.checked });
+  } catch (err) { toast('切换失败：' + err.message); }
+  refresh();
+});
+
+$('taskRows').addEventListener('click', async (e) => {
+  const run = e.target.closest('[data-runnow]');
+  if (run) {
+    try {
+      const r = await api('/api/sched/run_now', { task_id: run.dataset.runnow });
+      toast(r && r.ok === false ? '排队失败' : '已加入队列');
+    } catch (err) { toast('排队失败：' + err.message); }
+    refresh();
+    return;
+  }
+  const clr = e.target.closest('[data-clear]');
+  if (clr) {
+    try {
+      await api('/api/sched/cancel', { task_id: clr.dataset.clear });
+    } catch (err) { toast('清空失败：' + err.message); }
+    refresh();
+  }
+});
+
+/* ============================================================
+   设置页：读写与自动保存
+   ============================================================ */
+function valOf(id) { const el = $(id); return el ? String(el.value).trim() : ''; }
+function checkedOf(id) { const el = $(id); return el ? !!el.checked : false; }
+function setVal(id, v) { const el = $(id); if (el) el.value = v == null ? '' : String(v); }
+function setChk(id, v) { const el = $(id); if (el) el.checked = !!v; }
+
+const SHOP_FIELDS = {friend:'shopFriend', trainer:'shopTrainer', clover:'shopClover', rainbow:'shopRainbow', gold:'shopGold', silver:'shopSilver'};
+let SHOP_BASELINE = {};
+let SHOP_CATALOG = null;
+let SHOP_ITEM_IDS = {};
+const shopItemId = (shop, item) => 'shopItem-' + shop + '-' + item;
+function shopItemLabel(item) {
+  return item.title + '（每份 ' + (item.quantity_per_unit == null ? '数量待取证' : item.quantity_per_unit) + '）';
+}
+function renderShopCatalog(config) {
+  if (!SHOP_CATALOG) return;
+  Object.entries(SHOP_FIELDS).forEach(([shop,id]) => {
+    const catalog = SHOP_CATALOG[shop];
+    const selected = (config.shops?.[shop]?.items || []).filter(product =>
+      !(catalog.excluded_item_ids || []).includes(product));
+    SHOP_ITEM_IDS[shop] = [...new Set([...selected, ...catalog.items.map(item => item.id)])];
+    const audit = catalog.integrity;
+    const auditKnown = audit?.status === 'incomplete';
+    const auditText = auditKnown
+      ? '目录尚未完整 · 原行待补 ' + audit.pending_rows + ' · 旧补读绑定待核 ' + audit.historical_binding_unknown
+      : '目录审计状态未知';
+    const auditTimes = auditKnown
+      ? '审计生成：' + audit.generated_at + ' · 来源文件更新：' + audit.source_updated_at + '（非现场库存时间）'
+      : '审计时间与来源时间未知';
+    $(id + 'Items').innerHTML = '<div>' + esc(catalog.title) + ' · ' + esc(auditText) +
+      '<div>' + esc(audit?.details || '审计报告不可用；商品数量配置仍可编辑。') + '</div>' +
+      '<div>' + esc(auditTimes) + '</div>' +
+      '<div>' + esc(catalog.coverage_note || '') + '</div></div>' + SHOP_ITEM_IDS[shop].map(product => {
+      const item = catalog.items.find(entry => entry.id === product);
+      return '<label style="display:block;margin:6px 0"><input type="checkbox" id="' + esc(shopItemId(shop, product)) + '"' +
+        (selected.includes(product) ? ' checked' : '') + '> ' +
+        esc(item ? shopItemLabel(item) : product + '（原白名单，目录尚未取证）') +
+        (item && item.previewable !== true ? '（不可预览）' : '') +
+        ' <span>兑换份数 <input type="number" min="0" max="9" step="1" aria-label="' +
+        esc((item?.title || product) + '兑换份数') + '" id="' + esc(shopItemId(shop, product) + '-quantity') +
+        '" value="' + esc(config.shops?.[shop]?.quantities?.[product] ?? 0) +
+        '" style="width:80px">（0 为不兑换；当前只能预览 1–9 份）</span></label>';
+    }).join('');
+  });
+}
+function shopRequestItem() {
+  const catalog = SHOP_CATALOG?.[valOf('shopRequestShop')];
+  const matches = catalog?.items.filter(item => item.id === valOf('shopRequestProduct') &&
+    !(catalog.excluded_item_ids || []).includes(item.id)) || [];
+  return matches.length === 1 ? matches[0] : null;
+}
+function updateShopRequestInfo() {
+  const product = shopRequestItem(), raw = valOf('shopRequestQuantity'), quantity = Number(raw);
+  let text = !SHOP_CATALOG ? '商品目录不可用，请重新加载。' :
+    !valOf('shopRequestShop') ? '先选择商店。' : !product ? '请选择商品。' :
+      shopItemLabel(product) + (product.previewable !== true ? '（不可预览）' : '');
+  if (product && /^[1-9][0-9]*$/.test(raw) && Number.isSafeInteger(quantity)) {
+    const units = product.quantity_per_unit, total = units * quantity;
+    text += '；本次 ' + quantity + ' 份';
+    text += Number.isSafeInteger(units) && units > 0 && Number.isSafeInteger(total)
+      ? '，合计 ' + total + ' 个' : '，物品合计数量待现场核实';
+  }
+  if (product) text += '；单价、库存和余额将在兑换前核实。';
+  $('shopRequestProductInfo').textContent = text;
+}
+function syncShopRequestProducts() {
+  const shop = valOf('shopRequestShop'), catalog = SHOP_CATALOG?.[shop];
+  const select = $('shopRequestProduct'), previous = select.value;
+  const sameShop = select.dataset.shop === shop;
+  const items = (catalog?.items || []).filter(item => !(catalog.excluded_item_ids || []).includes(item.id));
+  select.innerHTML = '<option value="">请选择商品</option>' + items.map(item =>
+    '<option value="' + esc(item.id) + '">' + esc(shopItemLabel(item)) +
+    (item.previewable !== true ? '（不可预览）' : '') + '</option>').join('');
+  select.value = sameShop && items.some(item => item.id === previous) ? previous : '';
+  select.dataset.shop = shop;
+  select.disabled = !catalog || !items.length;
+  updateShopRequestInfo();
+}
+async function loadShopCatalog() {
+  try {
+    const result = await api('/api/shop/catalog');
+    if (result?.ok !== true || !Object.keys(SHOP_FIELDS).every(shop => {
+      const entry = result.shops?.[shop];
+      return typeof entry?.title === 'string' && Array.isArray(entry.items) && entry.items.every(item =>
+        typeof item.title === 'string' && typeof item.id === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(item.id));
+    })) throw new Error('后端返回的六店商品目录无效');
+    SHOP_CATALOG = result.shops;
+    $('shopCatalogStatus').textContent = '已加载六店已取证目录。未列出的商品需继续取证。兑换份数当前只能预览 1–9 份，超出会在预览时被拒（0 为不兑换）。';
+    renderShopCatalog(SETTINGS?.monthly_shop || {});
+    SHOP_BASELINE = readShopForm();
+  } catch (error) {
+    SHOP_CATALOG = null;
+    $('shopCatalogStatus').textContent = '商品目录加载失败：' + error.message;
+    Object.values(SHOP_FIELDS).forEach(id => $(id + 'Items').innerHTML = '');
+  }
+  syncShopRequestProducts();
+}
+function readShopForm() {
+  return {enabled: checkedOf('shopEnabled'), shops: Object.fromEntries(
+    Object.entries(SHOP_FIELDS).map(([shop,id]) => [shop,{enabled:checkedOf(id), ...(SHOP_CATALOG ? {
+      items: SHOP_ITEM_IDS[shop].filter(product => checkedOf(shopItemId(shop, product))),
+      quantities: Object.fromEntries(SHOP_ITEM_IDS[shop].map(product => {
+        const raw = valOf(shopItemId(shop, product) + '-quantity'), value = Number(raw);
+        if (!Number.isInteger(value) || value < 0 || value > 9)
+          throw new Error('monthly_shop.' + shop + '.quantities.' + product +
+            ' 兑换份数必须是 0 至 9 的整数（预览只认 1–9 份，0 为不兑换）：实际 “' + raw + '”');
+        return [product, value];
+      }))
+    } : {})}]))};
+}
+function applyShopSettings(s) {
+  const config = s.monthly_shop || {};
+  setChk('shopEnabled', config.enabled === true);
+  Object.entries(SHOP_FIELDS).forEach(([shop,id]) => setChk(id, config.shops && config.shops[shop] && config.shops[shop].enabled === true));
+  renderShopCatalog(config);
+  SHOP_BASELINE = readShopForm();
+}
+function collectShopSettings(base) {
+  const current = readShopForm();
+  const patch = diffSettings(current, SHOP_BASELINE);
+  Object.keys(patch.shops || {}).forEach(shop => {
+    // 勾选新商品时也保存0份，不能退回旧的未配置数量语义。
+    patch.shops[shop].quantities = current.shops[shop].quantities;
+  });
+  if (Object.keys(patch).length) base.monthly_shop = mergeSettings(base.monthly_shop || {}, patch);
+}
+
+function collectSettings() {
+  const base = JSON.parse(JSON.stringify(SETTINGS || {}));
+  base.arena_opponent = parseInt(valOf('arenaOpponent') || '1', 10) || 1;
+  const _am = valOf('arenaMode');
+  base.arena_mode = (_am === 'drain' || _am === 'daily') ? _am : 'count';
+  base.arena_count = Math.min(5, Math.max(1, parseInt(valOf('arenaCount'), 10) || 1));
+  base.arena_resume_rp = Math.min(5, Math.max(1, parseInt(valOf('arenaResumeRp'), 10) || 1));
+  base.arena_resume_at = valOf('arenaResumeAt');
+  base.train_script = valOf('trainScript');
+  base.train_mode = ['once', 'unlimited'].includes(valOf('trainMode')) ? valOf('trainMode') : 'daily';
+  base.train_count = Math.min(20, Math.max(1, parseInt(valOf('trainCount'), 10) || 3));
+  base.settle_delay = Math.max(1, parseInt(valOf('settleDelay'), 10) || 50);
+  base.idle_power = ['keep', 'quit_game', 'quit_vm'].includes(valOf('idlePower')) ? valOf('idlePower') : 'keep';
+  base.tp_recover_minutes = Math.max(1, parseInt(valOf('tpRecover'), 10) || 10);
+  base.rp_recover_minutes = Math.max(1, parseInt(valOf('rpRecover'), 10) || 120);
+  /* 资源不足时：saveNow 只发差异字段，所以这里的键必须和 /api/settings 的键一致 */
+  const refillMode = valOf('refillMode');
+  base.refill_mode = ['wait', 'item', 'gem'].includes(refillMode) ? refillMode : 'wait';
+  base.refill_points = Math.min(20, Math.max(1, parseInt(valOf('refillPoints'), 10) || 1));
+  base.refill_allow_gem = checkedOf('refillAllowGem');
+  base.refill_ask = checkedOf('refillAsk');
+  /* 兜底：没开总开关就不许把 gem 存成生效状态（后端也会降级，前端不能让人误会） */
+  if (base.refill_mode === 'gem' && !base.refill_allow_gem) base.refill_mode = 'wait';
+  base.pre_goto_main = checkedOf('preGotoMain');
+  base.notify = {
+    enabled: checkedOf('notifyEnabled'),
+    webhook_url: valOf('webhookUrl'),
+    email: {
+      enabled: checkedOf('emailEnabled'),
+      smtp_host: valOf('smtpHost'),
+      smtp_port: parseInt(valOf('smtpPort'), 10) || 465,
+      ssl: checkedOf('smtpSsl'),
+      user: valOf('smtpUser'),
+      password: valOf('smtpPassword'),
+      to: valOf('smtpTo'),
+    },
+    on_success: checkedOf('onSuccess'),
+    on_failure: checkedOf('onFailure'),
+    on_daily: checkedOf('onDaily'),
+    daily_time: valOf('dailyTime'),
+  };
+  collectDailySettings(base);
+  collectShopSettings(base);
+  return base;
+}
+
+/* 与 daily_race_settings.py 的协议一致；不为旧设置凭空增加新字段，
+   否则改任意旧表单都会触发新字段保存，旧后端还会静默忽略。 */
+const DAILY_DEFAULTS = {
+  nationwide_tour: {enabled:false, venue_mode:'', venue_names:'', character_mode:'lowest_affinity', concurrency:3},
+  story: {enabled: false, mode: 'skip_rewards', main: false, character: false, unlock_queue: false},
+  daily_race: {enabled: false, race: 'moonlight', difficulty: '', character_mode: '', character_name: ''},
+  daily_legend: {enabled: false, mode: '', name: '', character_mode: '', character_name: ''},
+};
+const DAILY_FIELDS = {
+  nationwide_tour: {enabled:'tourEnabled', venue_mode:'tourVenueMode', venue_names:'tourVenueNames', character_mode:'tourCharacterMode', concurrency:'tourConcurrency'},
+  story: {enabled: 'storyEnabled', mode: 'storyMode', main: 'storyMain', character: 'storyCharacter', unlock_queue: 'storyUnlockQueue'},
+  daily_race: {enabled: 'dailyRaceEnabled', race: 'dailyRaceRace', difficulty: 'dailyRaceDifficulty', character_mode: 'dailyRaceCharacterMode', character_name: 'dailyRaceCharacterName'},
+  daily_legend: {enabled: 'dailyLegendEnabled', mode: 'dailyLegendMode', name: 'dailyLegendName', character_mode: 'dailyLegendCharacterMode', character_name: 'dailyLegendCharacterName'},
+};
+const RACE_SECTIONS = ['daily_race', 'daily_legend'];
+/* 巡演目录场名（tour_catalog_ocr.VENUE_NAMES 的键）：必须逐字一致，后端按 ',' 切分后
+   精确查表，未命中就 ValueError 让整批停摆。这里只做界面侧的候选与预校验。 */
+const TOUR_VENUE_NAMES = ['札幌賽場', '函館賽場', '盛岡賽場', '新潟賽場', '福島賽場', '中山賽場',
+  '東京賽場', '船橋賽場', '大井賽場', '川崎賽場', '中京賽場', '京都賽場', '阪神賽場', '小倉賽場'];
+/* NFKC 已把全角逗号折成半角，这里再显式换一次（不动汉字），然后去空白去空项。 */
+function tourVenueItems(raw) {
+  return String(raw).normalize('NFKC').replace(/\uFF0C/g, ',').split(',')
+    .map(item => item.trim()).filter(item => item !== '');
+}
+function normalizeTourVenueText(raw) { return tourVenueItems(raw).join(','); }
+let DAILY_BASELINE = {};
+let DAILY_DIFFICULTY_CATALOGS = {};
+const RACE_NAMES = {moonlight: '月光', jupiter: '木星'};
+function renderDailyDifficulties(selected = valOf('dailyRaceDifficulty'), race = valOf('dailyRaceRace')) {
+  const catalog = DAILY_DIFFICULTY_CATALOGS[race];
+  const available = catalog?.status === 'observed' && catalog.complete === true;
+  const options = available ? catalog.options : [];
+  const legacy = selected === 'highest';
+  const known = options.some(item => item.id === selected);
+  $('dailyRaceDifficulty').innerHTML = '<option value="">请选择实际难度</option>' +
+    (selected && !known ? '<option value="' + esc(selected) + '" disabled>' +
+      esc(legacy ? '原最高难度：待重新选择' : selected + '（原选择，待核实）') + '</option>' : '') +
+    options.map(item => '<option value="' + esc(item.id) + '"' + (item.available ? '' : ' disabled') +
+      '>' + esc(item.label) + (item.available ? '' : '（不可用）') + '</option>').join('');
+  setVal('dailyRaceDifficulty', selected);
+  $('dailyRaceDifficulty').disabled = !available;
+  $('dailyDifficultyStatus').textContent = (legacy ? '原最高难度策略已取消，请重新选择。' : '') +
+    (race === 'jupiter' ? '木星赏的难度标签与页内卡位仍按月光已核的一套，木星实帧未取证。' : '') +
+    (catalog?.reason || '等待完整难度目录取证。') +
+    (catalog?.observed_at ? ' 取证时间：' + catalog.observed_at : '') +
+    (catalog?.expires_at ? ' 目录缓存有效至：' + catalog.expires_at : '');
+}
+async function loadDailyDifficulties() {
+  try {
+    const result = await api('/api/daily/difficulties');
+    if (result?.ok !== true || !result.catalogs || typeof result.catalogs !== 'object') throw Error('目录响应无效');
+    DAILY_DIFFICULTY_CATALOGS = result.catalogs;
+  } catch (error) {
+    DAILY_DIFFICULTY_CATALOGS = {};
+    $('dailyDifficultyStatus').textContent = '目录加载失败：' + error.message;
+  }
+  renderDailyDifficulties();
+}
+$('dailyRaceRace').addEventListener('change', () => {
+  renderDailyDifficulties('');
+  scheduleSave();
+});
+/* 难度目录只有这条取证入口，且采集独占总线设备：POST 立即回 202，这里只轮询状态，
+   done 才重取目录并保留原选择，failed 把后端原文写进状态位。 */
+const DIFFICULTY_REFRESH_POLL_MS = 2000;
+const DIFFICULTY_REFRESH_MAX_POLLS = 150;   // 2s × 150 ≈ 5 分钟
+let difficultyRefreshBusy = false;
+function setDifficultyRefreshBusy(busy) {
+  difficultyRefreshBusy = busy;
+  const button = $('dailyDifficultyRefresh');
+  if (button) button.disabled = busy;
+}
+async function refreshDailyDifficulty() {
+  if (difficultyRefreshBusy) return;
+  const status = $('dailyDifficultyStatus');
+  const keep = valOf('dailyRaceDifficulty');   // 重渲染要保留的选择
+  const race = valOf('dailyRaceRace');         // 采的是当前赛事，不是写死的月光
+  if (!RACE_NAMES[race]) {
+    status.textContent = '请先选择赛事（仅月光或木星）。';
+    return;
+  }
+  setDifficultyRefreshBusy(true);
+  let stamp = '';
+  try {
+    status.textContent = '正在请求重新取证（' + RACE_NAMES[race] + '）…';
+    const started = await api('/api/daily/difficulties', {race});
+    if (started?.status !== 'running' || typeof started.stamp !== 'string') {
+      throw Error('后端未确认采集开始（status=' + String(started && started.status) + '）');
+    }
+    stamp = started.stamp;
+  } catch (error) {
+    setDifficultyRefreshBusy(false);
+    status.textContent = '取证未开始：' + error.message;
+    return;
+  }
+  pollDifficultyRefresh(keep, race, stamp, 0);
+}
+async function pollDifficultyRefresh(keep, race, stamp, polls) {
+  const status = $('dailyDifficultyStatus');
+  let data = null;
+  try {
+    data = await api('/api/daily/difficulties/refresh');
+  } catch (error) {
+    return finishDifficultyRefresh(keep, race, stamp, false, '取证状态读取失败：' + error.message);
+  }
+  if (data?.state === 'running') {
+    if (polls >= DIFFICULTY_REFRESH_MAX_POLLS) {
+      return finishDifficultyRefresh(keep, race, stamp, false,
+        '取证超过 5 分钟仍未结束，前端停止轮询（服务端可能仍在采集，查服务日志）。');
+    }
+    status.textContent = '采集中（已 ' + polls * 2 + ' 秒）：本任务独占总线设备，期间别启动其它任务。';
+    setTimeout(() => pollDifficultyRefresh(keep, race, stamp, polls + 1), DIFFICULTY_REFRESH_POLL_MS);
+    return;
+  }
+  if (data?.state === 'done') return finishDifficultyRefresh(keep, race, stamp, true, '');
+  if (data?.state === 'failed') {
+    return finishDifficultyRefresh(keep, race, stamp, false,
+      '取证失败：' + (data.error || '后端未返回原因'));
+  }
+  return finishDifficultyRefresh(keep, race, stamp, false,
+    '取证状态异常：state=' + String(data && data.state));
+}
+async function finishDifficultyRefresh(keep, race, stamp, reload, message) {
+  setDifficultyRefreshBusy(false);
+  if (!reload) {
+    $('dailyDifficultyStatus').textContent = message || '取证未完成。';
+    return;
+  }
+  await loadDailyDifficulties();
+  // loadDailyDifficulties 已按当前赛事渲染一次；这里按本次采的 race 再渲染，确保原选择
+  // 落在刚取证的那一场上（轮询期间用户可能已切换赛事）。
+  renderDailyDifficulties(keep, race);
+  $('dailyDifficultyStatus').textContent =
+    '已重新取证（' + RACE_NAMES[race] + ' ' + stamp + '）。' + $('dailyDifficultyStatus').textContent;
+}
+/* 每日竞赛的我方参赛马仍只保留（不参与新流程）；每日传奇的参赛马模式参与新流程，
+   所以这里只禁用它自己的名字框，并让名字框跟随“指定名字”联动（与巡演同一套联动）。 */
+function syncRaceCharacterUI(section) {
+  const ids = DAILY_FIELDS[section];
+  const name = $(ids.character_name);
+  const specified = valOf(ids.character_mode) === 'name';
+  if (section === 'daily_race') {
+    $(ids.character_mode).disabled = true;
+    name.disabled = true;
+    name.required = false;
+    return;
+  }
+  $(ids.character_mode).disabled = false;
+  name.disabled = !specified;
+  name.required = specified;
+  if (!specified) name.value = '';
+}
+/* 传奇对手模式：旁注只说明顺序语义与游标行为（活链已接通，游标只在完成一局后推进）。 */
+const LEGEND_MODE_HINT = '顺序：每行左到右，再下一行；末尾回到首项。仅 NEW：选左上角 NEW 对手，无目标跳过。';
+function renderLegendModeHint() {
+  const hint = $('legendModeHint');
+  if (!hint) return;
+  hint.textContent = LEGEND_MODE_HINT;
+}
+/* 指定姓名模式必须先登记 legend_name_binding，否则第二天活链就停摆。
+   目录只读服务端索引（GET /api/legend/catalog），登记走既有
+   POST /api/legend/name/request，后端拒绝时把它的原文写进状态位。 */
+function renderLegendCatalogOptions(catalogs, fallback) {
+  const select = $('legendNameCatalog');
+  select.innerHTML = '<option value="">' + esc(fallback) + '</option>' + catalogs.map(row =>
+    '<option value="' + esc(row.catalog_id) + '">' + esc(row.catalog_id.slice(0, 12)) +
+    '（' + esc(row.status || '状态未知') + (row.first_new ? '，首个 NEW' : '') + '）</option>').join('');
+  select.disabled = !catalogs.length;
+}
+async function loadLegendCatalogs() {
+  const status = $('legendNameRegisterStatus'), button = $('legendNameCatalogLoad');
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const result = await api('/api/legend/catalog');
+    if (result?.ok !== true) throw new Error('目录响应无效');
+    const catalogs = Array.isArray(result.catalogs) ? result.catalogs : [];
+    if (result.installed !== true || !catalogs.length) {
+      renderLegendCatalogOptions([], result.reason || '本游戏日没有可登记的已核原目录');
+      status.textContent = '没有可登记的已核原目录：' + (result.reason || '可信目录来源未装载');
+      return;
+    }
+    renderLegendCatalogOptions(catalogs, '请选择原目录');
+    if (catalogs.length === 1) $('legendNameCatalog').value = catalogs[0].catalog_id;
+    status.textContent = '已加载 ' + catalogs.length + ' 条本游戏日已核原目录（游戏日 ' +
+      String(result.game_day) + '），选一条后按上方名字登记。';
+    syncLegendRegisterUI();
+  } catch (error) {
+    renderLegendCatalogOptions([], '原目录加载失败');
+    status.textContent = '原目录加载失败：' + error.message;
+  } finally { button.disabled = false; }
+}
+async function registerLegendName() {
+  const button = $('legendNameRegister'), status = $('legendNameRegisterStatus');
+  if (button.disabled) return;
+  const name = valOf('dailyLegendName'), catalog_id = valOf('legendNameCatalog');
+  if (!name) { status.textContent = '请先在上方填写对手名字。'; return; }
+  if (!catalog_id) { status.textContent = '请先加载原目录并选一条。'; return; }
+  button.disabled = true;
+  try {
+    const result = await api('/api/legend/name/request', {name, catalog_id});
+    if (result?.ok !== true) throw new Error(result?.error || '后端未确认登记');
+    /* needs_review 且 name 为 null：后端已拒绝但没给请求号，原因必须照抄。 */
+    if (!result.name || !result.request_id) {
+      status.textContent = '未登记：' + (result.reason || '后端未给出拒绝原因');
+      return;
+    }
+    status.textContent = '已登记：' + result.name + ' · ' + result.request_id +
+      (result.phase ? ' · ' + result.phase + '（原请求卡片在下方状态行）' : '');
+    await refresh();
+  } catch (error) {
+    status.textContent = '登记失败：' + error.message;
+  } finally { button.disabled = false; syncLegendRegisterUI(); }
+}
+function syncLegendRegisterUI() {
+  const button = $('legendNameRegister');
+  if (button) button.disabled = !valOf('legendNameCatalog');
+}
+function readDailySettingsForm() {
+  /* 巡演场名以半角逗号存盘：这里先把输入格归一，避免全角逗号或空项落盘后
+     在 tour_configuration 里按 ',' 切不开而让整批停摆。 */
+  const venueInput = $('tourVenueNames');
+  const venue = normalizeTourVenueText(venueInput.value);
+  if (venue !== venueInput.value) venueInput.value = venue;
+  const out = {};
+  Object.entries(DAILY_FIELDS).forEach(([section, ids]) => {
+    const fields = out[section] = {};
+    Object.entries(ids).forEach(([key, id]) => {
+      const defaultType = typeof DAILY_DEFAULTS[section][key];
+      if (defaultType === 'boolean') fields[key] = checkedOf(id);
+      else if (defaultType === 'number') {
+        const value = $(id).value;
+        fields[key] = /^[1-3]$/.test(value) ? Number(value) : '';
+      } else fields[key] = valOf(id);
+    });
+  });
+  return out;
+}
+function collectDailySettings(base) {
+  const current = readDailySettingsForm();
+  Object.keys(DAILY_FIELDS).forEach((section) => {
+    const fields = current[section];
+    /* 只提交用户真正改过的叶字段，未知字段留给后端严格校验。 */
+    Object.keys(fields).forEach((key) => {
+      if (fields[key] !== (DAILY_BASELINE[section] || DAILY_DEFAULTS[section])[key]) {
+        if (!base[section] || typeof base[section] !== 'object' || Array.isArray(base[section])) base[section] = {};
+        base[section][key] = fields[key];
+      }
+    });
+  });
+}
+function validateDailySettings(full, patch) {
+  Object.keys(DAILY_FIELDS).forEach((section) => {
+    if (!Object.prototype.hasOwnProperty.call(patch, section)) return;
+    const raw = full[section];
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error(section + ' 必须是对象');
+    if (Object.keys(raw).some((key) => !Object.prototype.hasOwnProperty.call(DAILY_DEFAULTS[section], key))) {
+      throw new Error(section + ' 包含未知字段');
+    }
+    const fields = Object.assign({}, DAILY_DEFAULTS[section], DAILY_BASELINE[section] || {}, raw);
+    Object.keys(fields).forEach((key) => {
+      if (!Object.prototype.hasOwnProperty.call(DAILY_DEFAULTS[section], key)) throw new Error(section + ' 包含未知字段');
+      const v = fields[key];
+      if (typeof DAILY_DEFAULTS[section][key] === 'boolean') {
+        if (typeof v !== 'boolean') throw new Error(section + '.enabled 必须是布尔值');
+      } else if (typeof DAILY_DEFAULTS[section][key] === 'number') {
+        if (![1, 2, 3].includes(v)) throw new Error(section + '.' + key + ' 必须是整数 1、2 或 3');
+      } else if (typeof v !== 'string' || /[\x00-\x1f\x7f-\x9f]/.test(v) || Array.from(v.trim()).length > 100) {
+        throw new Error(section + '.' + key + ' 必须是100字符内文本且无控制字符');
+      }
+    });
+    if (RACE_SECTIONS.includes(section)) {
+      if (!['', 'new', 'sequence', 'name'].includes(fields.character_mode)) throw new Error('我方参赛马选择方式无效');
+      if (fields.character_mode === 'name' && !fields.character_name.trim()) throw new Error('请填写我方参赛马名字');
+      if (fields.character_mode !== 'name' && fields.character_name !== '') throw new Error('仅指定名字时可填写我方参赛马名字');
+    }
+    if (section === 'daily_race') {
+      if (!['', 'moonlight', 'jupiter'].includes(fields.race)) throw new Error('每日竞赛赛事无效');
+      if (fields.enabled && (!fields.race || !fields.difficulty.trim())) throw new Error('启用每日竞赛前请选择赛事和难度');
+      const changed = patch.daily_race;
+      if (('race' in changed || 'difficulty' in changed || changed.enabled === true) && (fields.difficulty || fields.enabled)) {
+        const catalog = DAILY_DIFFICULTY_CATALOGS[fields.race];
+        if (fields.difficulty === 'highest' || catalog?.status !== 'observed' || catalog.complete !== true ||
+            !catalog.options.some(item => item.id === fields.difficulty && item.available === true))
+          throw new Error('请从已完整取证的可用难度中选择；原最高难度策略已取消');
+      }
+    } else if (section === 'nationwide_tour') {
+      if (!['','specified','sequential'].includes(fields.venue_mode) || !['','game_random','lowest_affinity'].includes(fields.character_mode)) throw new Error('巡演模式无效');
+      if (fields.enabled && (!fields.venue_mode || !fields.character_mode || (fields.venue_mode === 'specified' && !fields.venue_names.trim()))) throw new Error('启用巡演前请填写场地和选人模式');
+      /* 非空即查表：后端只要 venue_names 非空就逐项精确比对，不看是否启用。 */
+      const items = tourVenueItems(fields.venue_names);
+      const unknown = items.filter(item => !TOUR_VENUE_NAMES.includes(item));
+      if (unknown.length) {
+        throw new Error('nationwide_tour.venue_names 有场名与目录完全不一致：' +
+          unknown.map(item => '“' + item + '”').join('、') +
+          '；实际须为半角逗号分隔的目录场名（' + TOUR_VENUE_NAMES.join('、') + '）');
+      }
+      const duplicated = items.filter((item, index) => items.indexOf(item) !== index);
+      if (duplicated.length) {
+        throw new Error('nationwide_tour.venue_names 有重复场名：' + duplicated.map(item => '“' + item + '”').join('、') +
+          '；目录同一场地只能出现一次');
+      }
+    } else if (section === 'story') {
+      if (fields.mode !== 'skip_rewards') throw new Error('剧情方式必须为跳过并领奖');
+      if (fields.enabled && !fields.main && !fields.character && !fields.unlock_queue) throw new Error('启用剧情前请选择处理范围');
+    } else {
+      if (!['', 'sequence', 'name', 'new'].includes(fields.mode)) throw new Error('每日传奇对手选择方式无效');
+      if (fields.enabled && (!fields.mode || (fields.mode === 'name' && !fields.name.trim()))) throw new Error('启用每日传奇前请选择对手选择方式，指定对手时须填写对手名字');
+      /* legend_run / legend_name_run / scheduler 的活链都硬要求 character_mode=="sequence"。 */
+      if (fields.enabled && fields.character_mode !== 'sequence') {
+        throw new Error('daily_legend.character_mode 当前只支持 sequence（我方参赛马顺序选人）：实际 ' +
+          (fields.character_mode ? '“' + fields.character_mode + '”' : '未配置'));
+      }
+    }
+  });
+}
+function applyDailySettings(s) {
+  Object.entries(DAILY_FIELDS).forEach(([section, ids]) => {
+    const raw = s[section];
+    const fields = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    Object.entries(ids).forEach(([key, id]) => {
+      const defaultValue = DAILY_DEFAULTS[section][key];
+      if (typeof defaultValue === 'boolean') setChk(id, fields[key] === true);
+      else if (typeof defaultValue === 'number') {
+        const value = Object.prototype.hasOwnProperty.call(fields, key) ? fields[key] : defaultValue;
+        setVal(id, [1, 2, 3].includes(value) ? value : '');
+      } else setVal(id, typeof fields[key] === 'string' ? fields[key] : (section === 'story' || section === 'nationwide_tour' ? defaultValue : ''));
+    });
+  });
+  renderDailyDifficulties(s.daily_race?.difficulty || '');
+  renderLegendModeHint();
+  RACE_SECTIONS.forEach(syncRaceCharacterUI);
+  DAILY_BASELINE = readDailySettingsForm();
+}
+
+function scheduleSave() {
+  if (!SET_READY) return;
+  LAST_EDIT = Date.now();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveNow, 400);
+}
+
+/* 只把「和上次已知服务端状态不同」的字段发给后端，避免整包覆盖别处的改动 */
+function diffSettings(next, prev) {
+  const out = {};
+  const eq = (a, b) => JSON.stringify(a == null ? null : a) === JSON.stringify(b == null ? null : b);
+  Object.keys(next).forEach((k) => {
+    const a = next[k];
+    const b = prev ? prev[k] : undefined;
+    if (a && typeof a === 'object' && !Array.isArray(a)) {
+      const sub = diffSettings(a, b && typeof b === 'object' ? b : {});
+      if (Object.keys(sub).length) out[k] = sub;
+    } else if (!eq(a, b)) {
+      out[k] = a;
+    }
+  });
+  return out;
+}
+
+function mergeSettings(base, patch) {
+  const out = JSON.parse(JSON.stringify(base || {}));
+  Object.keys(patch || {}).forEach((k) => {
+    const v = patch[k];
+    if (v && typeof v === 'object' && !Array.isArray(v)) out[k] = mergeSettings(out[k] || {}, v);
+    else out[k] = v;
+  });
+  return out;
+}
+
+async function saveNow() {
+  saveTimer = null;
+  if (!SET_READY) return;
+  try {
+    const full = collectSettings();
+    const patch = diffSettings(full, SETTINGS);
+    RACE_SECTIONS.forEach((section) => {
+      if (!patch[section] || !Object.prototype.hasOwnProperty.call(patch[section], 'character_mode')) return;
+      if (patch[section].character_mode !== 'name') full[section].character_name = patch[section].character_name = '';
+    });
+    validateDailySettings(full, patch);
+    if (!Object.keys(patch).length) { flashFlag('已保存'); return; }
+    const submittedDailyForm = readDailySettingsForm();
+    const r = await api('/api/settings', patch);
+    if (r && r.ok === false) throw new Error(r.error || '后端拒绝保存');
+    const dailyKeys = [...Object.keys(DAILY_FIELDS), 'monthly_shop'].filter((key) => key in patch);
+    /* 旧后端忽略未知字段：必须核对真实回传，禁止用本地 merge 假装已保存。 */
+    const unconfirmed = dailyKeys.filter((key) => !r || !r.settings ||
+      Object.keys(diffSettings({[key]: full[key]}, r.settings)).length);
+    SETTINGS = (r && r.settings) ? r.settings : mergeSettings(SETTINGS, patch);
+    dailyKeys.filter((key) => !unconfirmed.includes(key)).forEach((key) => {
+      if (key === 'monthly_shop') SHOP_BASELINE = readShopForm();
+      else DAILY_BASELINE[key] = submittedDailyForm[key];
+    });
+    if (unconfirmed.length) {
+      unconfirmed.forEach((key) => {
+        if (!r || !r.settings) {
+          if (key === 'monthly_shop') SETTINGS.monthly_shop = mergeSettings({}, SHOP_BASELINE);
+          if (key in full && DAILY_BASELINE[key]) SETTINGS[key] = Object.assign({}, DAILY_BASELINE[key]);
+        }
+      });
+      $('dailySettingsStatus').textContent = '后端尚未支持或未确认每日挑战设置：未保存；不会自动执行。';
+      flashFlag('每日挑战未保存');
+      toast('每日挑战设置未获后端确认，尚未保存');
+      return;
+    }
+    if (dailyKeys.length) $('dailySettingsStatus').textContent = '设置已由后端确认；运行时尚未接入，不会自动执行。';
+    flashFlag('已保存');
+  } catch (err) {
+    flashFlag('保存失败');
+    toast('设置保存失败：' + err.message);
+  }
+}
+
+function flashFlag(text) {
+  const el = $('saveFlag');
+  if (!el) return;
+  el.textContent = text;
+  el.classList.add('show');
+  clearTimeout(flagTimer);
+  flagTimer = setTimeout(() => el.classList.remove('show'), 1600);
+}
+
+function syncArenaUI() {
+  const mode = $('arenaMode').value;
+  const drain = mode === 'drain';
+  const daily = mode === 'daily';
+  $('arenaCount').disabled = drain;
+  $('arenaResumeRp').disabled = !drain;
+  $('arenaModeDesc').textContent = drain
+    ? '打到 RP 用光，等 RP 恢复到设定点数后自动接着打'
+    : daily
+      ? '每天固定打 N 场，打完自动排到次日 05:00（RP 不足就等恢复）'
+      : '按场次连续打，RP 不足会停下';
+}
+
+function syncTrainUI() {
+  const once = $('trainMode').value === 'once';
+  const unlimited = $('trainMode').value === 'unlimited';
+  $('trainCount').disabled = unlimited;
+  $('trainModeDesc').textContent = unlimited
+    ? '无限育成：一直运行，TP 不足就等自然恢复后继续，不使用宝石或恢复道具'
+    : once
+      ? '单次育成：跑满次数后自动停用，等你下次手动「立即运行」'
+      : '每日育成：跑满次数后等次日 05:00 数据刷新再继续';
+}
+
+function syncIdleUI() {
+  const v = $('idlePower').value;
+  $('idlePowerDesc').textContent = v === 'quit_vm'
+    ? '空闲 3 分钟后退出整个模拟器（最省资源），任务到点自动启动模拟器+游戏'
+    : (v === 'quit_game'
+      ? '空闲 3 分钟后退出游戏（模拟器保留），任务到点自动拉起游戏'
+      : '什么都不做，游戏一直开着（切换任务最快，但一直占内存）');
+}
+
+function syncEmailUI() {
+  $('emailBox').hidden = !checkedOf('emailEnabled');
+}
+
+/* 资源不足时：只做显示同步（改写值一律交给 guardRefillGem，避免来回打架） */
+function syncRefillUI() {
+  const mode = valOf('refillMode');
+  const allow = checkedOf('refillAllowGem');
+  const pts = $('refillPoints');
+  if (pts) pts.disabled = mode === 'wait';       /* 等待自然恢复时这个数用不到 */
+  const desc = $('refillModeDesc');
+  if (desc) {
+    desc.textContent = mode === 'gem'
+      ? '宝石是抽卡资源：勾了下面的开关也只是「可能花」，每次还得在概览页点允许'
+      : (mode === 'item'
+        ? '用恢复道具补够再跑；默认还会先问一次，等你点「允许补充」'
+        : '等到自然恢复够再跑，不花任何资源（最安全）');
+  }
+  const row = $('refillGemRow');
+  if (row) row.classList.toggle('alert', allow);  /* 勾上就整行米黄警示 */
+}
+
+/* 选了「用宝石补充」却没开总开关 → 直接回落等待，并说清原因 */
+function guardRefillGem() {
+  if (valOf('refillMode') !== 'gem' || checkedOf('refillAllowGem')) return false;
+  setVal('refillMode', 'wait');
+  syncRefillUI();
+  toast('没勾「允许用宝石补充」，已回落到「等待自然恢复」');
+  return true;
+}
+
+$('refillMode').addEventListener('change', () => {
+  if (!guardRefillGem() && valOf('refillMode') === 'gem') {
+    toast('⚠ 已选宝石补充：每次仍会先问你一次');
+  }
+  syncRefillUI();
+});
+$('refillAllowGem').addEventListener('change', () => {
+  guardRefillGem();        /* 取消勾选而模式还停在 gem：就地回落到等待 */
+  syncRefillUI();
+});
+
+$('tab-settings').addEventListener('input', (e) => {
+  if (e.target.closest('[data-noautosave]')) return;
+  scheduleSave();
+});
+$('tab-settings').addEventListener('change', (e) => {
+  if (e.target.closest('[data-noautosave]')) return;
+  scheduleSave();
+});
+RACE_SECTIONS.forEach((section) => {
+  $(DAILY_FIELDS[section].character_mode).addEventListener('change', () => syncRaceCharacterUI(section));
+});
+$('dailyLegendMode').addEventListener('change', renderLegendModeHint);
+$('legendNameCatalog').addEventListener('change', syncLegendRegisterUI);
+$('tourVenueNames').addEventListener('change', () => {
+  /* 手动退出时也归一半角逗号，别把全角逗号留到存盘 */
+  const input = $('tourVenueNames'), venue = normalizeTourVenueText(input.value);
+  if (venue !== input.value) input.value = venue;
+});
+$('shopRequestShop').addEventListener('change', syncShopRequestProducts);
+$('shopRequestProduct').addEventListener('change', updateShopRequestInfo);
+$('shopRequestQuantity').addEventListener('input', updateShopRequestInfo);
+$('arenaMode').addEventListener('change', syncArenaUI);
+$('trainMode').addEventListener('change', syncTrainUI);
+$('idlePower').addEventListener('change', syncIdleUI);
+$('emailEnabled').addEventListener('change', syncEmailUI);
+
+/* 资源校准：输入框不参与设置自动保存，单独标记 dirty，避免轮询覆盖正在输入的值 */
+$('tpCurrent').addEventListener('input', () => { TP_DIRTY = true; });
+$('rpCurrent').addEventListener('input', () => { RP_DIRTY = true; });
+/* 失焦就解除锁定：否则用户输入过又没点校准，输入框会永远不再跟随账本刷新 */
+$('tpCurrent').addEventListener('blur', () => { TP_DIRTY = false; });
+$('rpCurrent').addEventListener('blur', () => { RP_DIRTY = false; });
+$('btnResSync').addEventListener('click', async () => {
+  const b = $('btnResSync');
+  const old = b.textContent;
+  b.disabled = true; b.textContent = '读取中…';
+  try {
+    const d = await api('/api/resources/sync', {});
+    if (d && d.ok === false) {
+      toast('读取失败' + (d.error ? '：' + d.error : ''));
+    } else {
+      TP_DIRTY = false; RP_DIRTY = false;
+      applyResourceResponse(d, true);          /* force：一定覆盖输入框 */
+      toast('已从游戏读取：TP ' + d.tp + '、RP ' + d.rp);
+    }
+  } catch (err) {
+    toast('读取失败：' + err.message);
+  }
+  b.disabled = false; b.textContent = old;
+});
+$('btnTpCalib').addEventListener('click', () => calibrateResource('tp'));
+$('btnRpCalib').addEventListener('click', () => calibrateResource('rp'));
+
+$('btnNotifyTest').addEventListener('click', async () => {
+  const b = $('btnNotifyTest');
+  b.disabled = true;
+  try {
+    const r = await api('/api/notify_test', {});
+    const detail = r && r.detail ? '：' + r.detail : '';
+    toast(r && r.ok === false ? ('测试推送失败' + detail) : ('测试推送已发送' + detail));
+  } catch (err) {
+    toast('测试推送失败：' + err.message);
+  }
+  b.disabled = false;
+});
+
+$('btnReportNow').addEventListener('click', async () => {
+  const b = $('btnReportNow');
+  b.disabled = true;
+  try {
+    const r = await api('/api/report_now', {});
+    if (r && r.text) {
+      $('reportRow').hidden = false;
+      $('reportOut').value = String(r.text);
+    } else if (r && r.ok === false) {
+      toast('汇总失败：' + (r.detail || r.error || '未知错误'));
+    } else {
+      toast('已生成汇总');
+    }
+  } catch (err) {
+    toast('汇总失败：' + err.message);
+  }
+  b.disabled = false;
+});
+
+$('btnRestartGame').addEventListener('click', async () => {
+  try {
+    await api('/api/restart_game', {});
+    toast('正在重启游戏…');
+  } catch (err) {
+    toast('重启失败：' + err.message);
+  }
+});
+
+function renderTrainScripts(list) {
+  const sel = $('trainScript');
+  let items = Array.isArray(list) && list.length ? list : null;
+  if (!items) {
+    items = [
+      { value: 'ura', label: 'URA' },
+      { value: 'other', label: '其他剧本（待实测）', disabled: true },
+    ];
+  }
+  sel.innerHTML = items.map((o) => {
+    const v = o && o.value != null ? o.value : '';
+    const lb = o && o.label != null ? o.label : v;
+    const dis = o && o.disabled ? ' disabled' : '';
+    return '<option value="' + esc(v) + '"' + dis + '>' + esc(lb) + '</option>';
+  }).join('');
+  if (!items.some((o) => o && o.value === 'ura')) {
+    const opt = document.createElement('option');
+    opt.value = 'ura';
+    opt.textContent = 'URA';
+    sel.insertBefore(opt, sel.firstChild);
+  }
+}
+
+function applySettings(s) {
+  if (!s || typeof s !== 'object') return;
+  SETTINGS = s;
+  applyDailySettings(s);
+  applyShopSettings(s);
+  const mode = s.arena_mode === 'drain' ? 'drain' : 'count';
+  setVal('arenaMode', mode);
+  setVal('arenaOpponent', s.arena_opponent == null ? 1 : s.arena_opponent);
+  setVal('arenaCount', s.arena_count == null ? 1 : s.arena_count);
+  setVal('arenaResumeRp', s.arena_resume_rp == null ? 1 : s.arena_resume_rp);
+  setVal('arenaResumeAt', s.arena_resume_at || '');
+  setVal('trainMode', ['once', 'unlimited'].includes(s.train_mode) ? s.train_mode : 'daily');
+  setVal('trainCount', s.train_count == null ? 3 : s.train_count);
+  if (s.train_script) {
+    const has = Array.prototype.some.call($('trainScript').options, (o) => o.value === s.train_script);
+    if (has) setVal('trainScript', s.train_script);
+  }
+  setVal('settleDelay', s.settle_delay == null ? 50 : s.settle_delay);
+  setVal('idlePower', ['keep', 'quit_game', 'quit_vm'].includes(s.idle_power) ? s.idle_power : 'keep');
+  syncArenaUI();
+  syncTrainUI();
+  syncIdleUI();
+  setVal('tpRecover', s.tp_recover_minutes == null ? 10 : s.tp_recover_minutes);
+  setVal('rpRecover', s.rp_recover_minutes == null ? 120 : s.rp_recover_minutes);
+  setChk('preGotoMain', s.pre_goto_main !== false);
+
+  /* 资源不足时：后端已经把「gem 但没开开关」降级成 wait；这里显示也不要骗人 */
+  setVal('refillMode', ['wait', 'item', 'gem'].includes(s.refill_mode) ? s.refill_mode : 'wait');
+  setVal('refillPoints', s.refill_points == null ? 1 : s.refill_points);
+  setChk('refillAllowGem', !!s.refill_allow_gem);
+  setChk('refillAsk', s.refill_ask !== false);
+  if (valOf('refillMode') === 'gem' && !checkedOf('refillAllowGem')) setVal('refillMode', 'wait');
+  syncRefillUI();
+
+  const n = s.notify || {};
+  const em = n.email || {};
+  setChk('notifyEnabled', n.enabled);
+  setVal('webhookUrl', n.webhook_url || '');
+  setChk('emailEnabled', em.enabled);
+  setVal('smtpHost', em.smtp_host || '');
+  setVal('smtpPort', em.smtp_port == null ? '' : em.smtp_port);
+  setChk('smtpSsl', em.ssl);
+  setVal('smtpUser', em.user || '');
+  setVal('smtpPassword', em.password || '');
+  setVal('smtpTo', em.to || '');
+  setChk('onSuccess', n.on_success);
+  setChk('onFailure', n.on_failure);
+  setChk('onDaily', n.on_daily);
+  setVal('dailyTime', n.daily_time || '');
+
+  syncArenaUI();
+  syncEmailUI();
+  SET_READY = true;
+}
+
+async function loadSettings() {
+  try {
+    const d = await api('/api/settings');
+    renderTrainScripts(d && d.train_scripts);
+    applySettings((d && d.settings) || d || {});
+  } catch (err) {
+    renderTrainScripts(null);
+    try {
+      const st = await api('/api/state');
+      if (st && st.sched && st.sched.settings) applySettings(st.sched.settings);
+    } catch (err2) { /* 离线：保留页面默认值，轮询会再试 */ }
+  }
+}
+
+/* ============================================================
+   日志（SSE）
+   ============================================================ */
+function logCls(level, text) {
+  const l = String(level == null ? '' : level).toLowerCase();
+  const t = String(text == null ? '' : text);
+  if (l === 'err' || l === 'error' || /❌|失败|错误/.test(t)) return 'err';
+  if (l === 'warn' || l === 'warning' || /⚠|超时|中止/.test(t)) return 'warn';
+  if (l === 'ok' || l === 'success' || /✅|完成/.test(t)) return 'ok';
+  if (l === 'node') return 'node';
+  return '';
+}
+
+function addLog(text, level, ts) {
+  const box = $('log');
+  if (!box) return;
+  const div = document.createElement('div');
+  div.className = 'ln ' + logCls(level, text);
+  div.innerHTML = '<span class="ts">' + esc(ts || clockNow()) + '</span>' +
+                  '<span class="tx">' + esc(text == null ? '' : text) + '</span>';
+  box.appendChild(div);
+  while (box.childElementCount > 800) box.removeChild(box.firstChild);
+  if ($('followLog').checked) box.scrollTop = box.scrollHeight;
+}
+
+function seedLog(events) {
+  if (SEEDED || !Array.isArray(events) || !events.length) return;
+  SEEDED = true;
+  events.slice(-60).forEach((ev) => addLog(ev.text, ev.level, ev.ts));
+}
+
+function connectSSE() {
+  if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+  let es;
+  try {
+    es = new EventSource('/api/events');
+  } catch (err) {
+    reconnectTimer = setTimeout(() => { reconnectTimer = null; connectSSE(); }, 3000);
+    return;
+  }
+  es.onmessage = (ev) => {
+    let d;
+    try { d = JSON.parse(ev.data); } catch (err) { return; }
+    if (!d || !d.type) return;
+    if (d.type === 'log') addLog(d.text, d.level, d.ts);
+    else if (d.type === 'node') addLog('· ' + (d.node || ''), 'node');
+    else if (d.type === 'metrics') { METRICS = d.metrics || METRICS; applyResourcesFromMetrics(METRICS); }
+    else if (d.type === 'state') {
+      const st = ST || {};
+      if (d.status) st.status = d.status;
+      if (d.current !== undefined) st.current = d.current;
+      applyStatus(st, st.sched || {});
+    }
+  };
+  es.onerror = () => {
+    try { es.close(); } catch (err) { /* ignore */ }
+    if (!reconnectTimer) {
+      reconnectTimer = setTimeout(() => { reconnectTimer = null; connectSSE(); }, 3000);
+    }
+  };
+}
+
+/* ============================================================
+   最近育成（GET /api/runs，只读留档）
+   ============================================================ */
+let RUNS_SIG = '';             /* 数据签名：没变化就不重绘，避免 2 秒一次的表格闪动 */
+const MISSING = '—';           /* 缺失值统一显示这个，绝不拿 0 冒充数据 */
+
+/* 只对真实数字做格式化；null / 非数字一律 — */
+const intTxt = (v) => (typeof v === 'number' && isFinite(v))
+  ? Math.round(v).toLocaleString('zh-CN') : MISSING;
+
+/* ISO 时间 → "11-01 12:07"；解析不了的按原样给（空则 —） */
+function runTime(v) {
+  const s = String(v == null ? '' : v);
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/);
+  return m ? m[2] + '-' + m[3] + ' ' + m[4] + ':' + m[5] : (s || MISSING);
+}
+
+function renderRuns(d) {
+  const body = $('runsBody');
+  if (!body) return;
+  const rows = (d && Array.isArray(d.runs)) ? d.runs : [];
+  const st = (d && d.stats && typeof d.stats === 'object') ? d.stats : {};
+  const sig = JSON.stringify([rows, st]);
+  if (sig === RUNS_SIG) return;
+  RUNS_SIG = sig;
+
+  const days = (typeof st.days === 'number' && st.days > 0) ? st.days : 7;
+  const total = (typeof st.total === 'number') ? st.total : rows.length;
+  const rate = (typeof st.success_rate === 'number')
+    ? Math.round(st.success_rate * 100) + '%' : MISSING;
+  const avg = (typeof st.avg_score === 'number') ? intTxt(st.avg_score) : MISSING;
+  $('runsStat').textContent =
+    '近 ' + days + ' 天 ' + total + ' 局 · 成功率 ' + rate + ' · 平均评价 ' + avg +
+    ' · 本日新增粉丝 ' + intTxt(st.fans_gained_today) +
+    ' · 本月新增粉丝 ' + intTxt(st.fans_gained_month) + '（仅已记录育成）' +
+    (typeof st.tp_spent_unknown_count === 'number'
+      ? ' · 已知TP消耗小计 ' + intTxt(st.tp_spent_total) + '（未知 ' + st.tp_spent_unknown_count + ' 局）'
+      : '');
+
+  /* 没有记录就只留一句话，不画空表格 */
+  if (!rows.length) {
+    body.innerHTML = '<div class="empty">还没有育成记录，跑完一局就会出现在这里</div>';
+    return;
+  }
+  const td = (html, cls) => '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + html + '</td>';
+  const trs = rows.map((r) => {
+    const it = (r && typeof r === 'object') ? r : {};
+    const name = it.uma_name ? esc(it.uma_name) : '<span class="dim">' + MISSING + '</span>';
+    const result = it.ok
+      ? '✅ 成功'
+      : '❌ 失败' + (it.fail_reason ? '<span class="rs"> · ' + esc(it.fail_reason) + '</span>' : '');
+    return '<tr>' +
+      td('<span class="tm">' + esc(runTime(it.ts)) + '</span>') +
+      td(name) +
+      td(intTxt(it.score), 'num') +
+      td(intTxt(it.fans), 'num') +
+      td(intTxt(it.fans_gained), 'num') +
+      td(result) +
+    '</tr>';
+  }).join('');
+  body.innerHTML =
+    '<table class="runs-tbl">' +
+      '<thead><tr><th>时间</th><th>赛马娘</th><th class="num">评价分</th>' +
+      '<th class="num">累计粉丝数</th><th class="num">本局新增粉丝</th><th>结果</th></tr></thead>' +
+      '<tbody>' + trs + '</tbody>' +
+    '</table>';
+}
+
+async function loadRuns() {
+  let d = null;
+  try {
+    d = await api('/api/runs?limit=5&days=7');
+  } catch (err) {
+    return;                    /* 接口暂时不可用：保持上一屏，别把空态当成「没有记录」 */
+  }
+  renderRuns(d);
+}
+
+/* ============================================================
+   资源补充：待确认请求卡片（GET /api/refill）
+   红线：TP/RP 允许脚本花；宝石只有在界面上显式打开开关后才可能花。
+   ============================================================ */
+function refillKindText(k) {
+  return String(k == null ? '' : k).toLowerCase() === 'rp' ? 'RP' : 'TP';
+}
+function refillModeText(m) {
+  const v = String(m == null ? '' : m).toLowerCase();
+  if (v === 'gem') return '宝石';
+  if (v === 'item') return '道具';
+  return '等待自然恢复';
+}
+
+/* pending 为 null → 整块隐藏；内容一变就重绘（签名相同则跳过，避免轮询闪动） */
+function renderRefill(pending, force) {
+  const box = $('refillBox');
+  if (!box) return;
+  if (REFILL_BUSY && !force) return;   /* 执行中：保持按钮「执行中…」的样子 */
+  const p = (pending && typeof pending === 'object') ? pending : null;
+  REFILL = p;
+
+  if (!p) {                     /* 没有待确认请求：整块消失，不留空壳 */
+    REFILL_SIG = '';
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+
+  const sig = JSON.stringify([p.kind, p.need, p.cur, p.points, p.mode, p.at, p.task]);
+  if (sig === REFILL_SIG && !force) return;
+  REFILL_SIG = sig;
+
+  const gem = String(p.mode == null ? '' : p.mode).toLowerCase() === 'gem';
+  const kind = refillKindText(p.kind);
+  const mode = refillModeText(p.mode);
+  const need = p.need == null ? '—' : esc(p.need);
+  const cur = p.cur == null ? '—' : esc(p.cur);
+  const pts = p.points == null ? '—' : esc(p.points);
+  const meta = [
+    p.at ? '触发于 ' + esc(p.at) : '',
+    p.task ? '任务 ' + esc(p.task) : '',
+  ].filter(Boolean).join(' · ');
+
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="rl-card' + (gem ? ' gem' : '') + '">' +
+      '<div class="rl-top">' +
+        '<span class="rl-ic">' + (gem ? '⚠' : '❓') + '</span>' +
+        '<div class="rl-tx">' +
+          '<b>需要补充 ' + kind + '</b>：当前 <span class="badge">' + cur + '</span>' +
+          ' / 需要 <span class="badge">' + need + '</span>，' +
+          '是否用<b>' + mode + '</b>补 <span class="badge">' + pts + '</span> 点？' +
+        '</div>' +
+      '</div>' +
+      (gem
+        ? '<div class="rl-gem">⚠ 将花费宝石（抽卡资源），不可退回——点了才真的花</div>'
+        : '') +
+      (meta ? '<div class="rl-meta">' + meta + '</div>' : '') +
+      '<div class="rl-act">' +
+        '<button class="btn xs primary" id="btnRefillApprove">允许补充</button>' +
+        '<button class="btn xs ghost" id="btnRefillReject">拒绝，改为等待</button>' +
+      '</div>' +
+    '</div>';
+}
+
+async function loadRefill() {
+  let d = null;
+  try {
+    d = await api('/api/refill');
+  } catch (err) {
+    return;                    /* 接口暂时不可用：保持上一屏，别把「有待确认」误判成没有 */
+  }
+  if (d && d.ok === false) return;
+  renderRefill((d && d.pending) || null);
+}
+
+/* 执行中：两个按钮一起变灰，主按钮显示「执行中…」 */
+function refillBusyUI(on) {
+  const ok = $('btnRefillApprove');
+  const no = $('btnRefillReject');
+  if (ok) {
+    ok.disabled = !!on;
+    if (on) ok.textContent = '执行中…';
+    else ok.textContent = '允许补充';
+  }
+  if (no) {
+    no.disabled = !!on;
+    if (on) no.textContent = '处理中…';
+    else no.textContent = '拒绝，改为等待';
+  }
+}
+
+async function approveRefill() {
+  if (REFILL_BUSY) return;
+  const p = REFILL || {};
+  const gem = String(p.mode == null ? '' : p.mode).toLowerCase() === 'gem';
+  /* 宝石是红线：即使总开关开着，也再问一次，避免误点 */
+  if (gem && !window.confirm('这次补充会花宝石（抽卡资源），确定执行？')) return;
+  REFILL_BUSY = true;
+  refillBusyUI(true);
+  let msg = '';
+  try {
+    const r = await api('/api/refill/approve', {});
+    if (r && r.ok) {
+      msg = '已补充 ' + (r.points == null ? '' : r.points) + ' 点 ' +
+            refillKindText(r.kind || p.kind);
+    } else {
+      msg = '补充失败：' + ((r && (r.error || r.detail)) || '这次没补成') + '，改为等自然恢复';
+    }
+  } catch (err) {
+    msg = '补充失败：' + err.message + '，改为等自然恢复';
+  }
+  REFILL_BUSY = false;
+  refillBusyUI(false);         /* 兜底还原按钮；随后 loadRefill 会按最新 pending 重绘 */
+  toast(msg);
+  REFILL_SIG = '';             /* 强制重绘：即使 pending 没变也把按钮恢复成可用 */
+  await loadRefill();
+  refresh();
+}
+
+async function rejectRefill() {
+  if (REFILL_BUSY) return;
+  REFILL_BUSY = true;
+  refillBusyUI(true);
+  try {
+    await api('/api/refill/reject', {});
+    toast('已拒绝补充，改为等自然恢复');
+  } catch (err) {
+    toast('操作失败：' + err.message);
+  }
+  REFILL_BUSY = false;
+  refillBusyUI(false);
+  REFILL_SIG = '';
+  await loadRefill();
+  refresh();
+}
+
+$('refillBox').addEventListener('click', (e) => {
+  if (e.target.closest('#btnRefillApprove')) { approveRefill(); return; }
+  if (e.target.closest('#btnRefillReject')) { rejectRefill(); }
+});
+
+/* ============================================================
+   轮询 / 计时
+   ============================================================ */
+let REFRESH_BUSY = false;      /* 上一轮还没回来就跳过本轮，避免请求叠加、界面抖动 */
+async function refresh() {
+  if (REFRESH_BUSY) return;
+  REFRESH_BUSY = true;
+  try {
+    await refreshInner();
+  } catch (err) {
+    /* 单轮渲染出错不能把轮询卡死 */
+  } finally {
+    REFRESH_BUSY = false;
+  }
+}
+async function refreshInner() {
+  let st;
+  try {
+    st = await api('/api/state');
+  } catch (err) {
+    applyStatus({ status: 'error' }, null);
+    $('statusText').textContent = '连接中断';
+    // 服务重启/页面加载时服务没起来，都会让页面停在「死」状态：点任何按钮都没反应。
+    // 连续失败几次就自动刷新，让窗口自己恢复，用户不需要知道发生了什么。
+    POLL_FAIL++;
+    if (POLL_FAIL === 4) toast('与后台服务断开，正在自动重连…');
+    if (POLL_FAIL >= 8) { location.reload(); return; }
+    return;
+  }
+  if (POLL_FAIL >= 4) {
+    toast('已重新连上后台服务');
+    if (!SET_READY) loadSettings();
+  }
+  POLL_FAIL = 0;
+  ST = st;
+  METRICS = st.metrics || {};
+  const s = st.sched || {};
+  applyStatus(st, s);
+  renderScheduler(s);
+  renderTaskRows(s.tasks || []);
+  seedLog(s.events);
+  applyResourcesFromMetrics(METRICS);
+  await loadRuns();              /* 最近育成卡片跟随轮询刷新（REFRESH_BUSY 依然只放一轮进来） */
+  await loadRefill();            /* 待确认补充请求卡片：pending 为空时整块隐藏 */
+  if (!SET_READY && s.settings) applySettings(s.settings);
+  // 服务端才是权威：空闲（没有待保存的编辑、且用户没在设置页输入）时静默采纳服务端改动
+  if (SET_READY && s.settings && !saveTimer &&
+      Date.now() - LAST_EDIT > 3000 &&
+      !(document.activeElement && document.activeElement.closest &&
+        document.activeElement.closest('#tab-settings'))) {
+    if (JSON.stringify(s.settings) !== JSON.stringify(SETTINGS)) applySettings(s.settings);
+  }
+}
+
+function tick() {
+  paintRunning();
+  if (WAIT.length) renderWaiting();
+  renderTaskNext();
+}
+
+/* ============================================================
+   启动
+   ============================================================ */
+(async function boot() {
+  await loadSettings();
+  await loadDailyDifficulties();
+  await loadShopCatalog();
+  await loadResources();
+  await refresh();
+  connectSSE();
+  setInterval(refresh, 2000);
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>

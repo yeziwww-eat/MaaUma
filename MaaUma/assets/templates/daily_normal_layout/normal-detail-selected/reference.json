@@ -1,0 +1,42 @@
+{
+  "frame_shape": [
+    1280,
+    720,
+    3
+  ],
+  "regions": {
+    "267,225,187,96": {
+      "bytes": 29686,
+      "crop": "267-225-187-96.png",
+      "sha256": "677c9bb444d28823278c8eec6a0271a1516d6cc0690dd39b2b21d860497107cb",
+      "shape": [
+        96,
+        187,
+        3
+      ]
+    },
+    "270,1070,181,47": {
+      "bytes": 9627,
+      "crop": "270-1070-181-47.png",
+      "sha256": "47c64f0f7f71a731e3bedf094c75f21f1b3f9676444ca09d570e746c4305f01d",
+      "shape": [
+        47,
+        181,
+        3
+      ]
+    },
+    "378,1145,278,73": {
+      "bytes": 12855,
+      "crop": "378-1145-278-73.png",
+      "sha256": "8300fb29e5778e32e5da461cfc3817d29223a17c8ef8c1adf29dc3bded8a82ef",
+      "shape": [
+        73,
+        278,
+        3
+      ]
+    }
+  },
+  "schema": "daily-normal-layout-reference/1",
+  "source": "_debug/daily-normal-detail/2026-12-07/0cab2bbd838944378a0d00cea5e7d5dd/805488458a1e44ef8c9886473491329a/selected-detail.png",
+  "source_sha256": "2f3fddd8d37b51097e1c0f6aafe2857ab8538981d4d17f32ba46f20fe9bd19cb"
+}
